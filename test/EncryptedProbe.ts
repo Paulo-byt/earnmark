@@ -109,10 +109,7 @@ void describe('EncryptedProbe (mock FHEVM)', async function () {
       const { probe } = await deploy();
       // Encrypted for `outsider`, but sent by `owner`: the input verifier must refuse it.
       const enc = await encryptPair(probe.address, outsider.account.address, 1n, 2n);
-      await rejectsWithProtocolError(
-        probe.write.submit([enc.aHandle, enc.bHandle, enc.inputProof]),
-        /InvalidSigner/,
-      );
+      await rejectsWithProtocolError(probe.write.submit([enc.aHandle, enc.bHandle, enc.inputProof]), /InvalidSigner/);
     });
 
     void it('refuses a second submission while a round is open', async function () {

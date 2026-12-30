@@ -56,7 +56,8 @@ async function simulate(label: string, to: Address, data: `0x${string}`, from: A
 const w = ADDRESSES.cUSDCMock;
 const implSlot = await client.getStorageAt({ address: w, slot: IMPL_SLOT });
 const impl = getAddress(`0x${(implSlot ?? '0x').slice(-40)}`);
-const read = <T>(fn: string) => client.readContract({ address: w, abi: wrapperAbi, functionName: fn as never }) as Promise<T>;
+const read = <T>(fn: string) =>
+  client.readContract({ address: w, abi: wrapperAbi, functionName: fn as never }) as Promise<T>;
 
 const underlying = await read<Address>('underlying');
 console.log('cUSDCMock (ERC-7984 wrapper)');
@@ -69,9 +70,16 @@ const code = ((await client.getCode({ address: underlying })) ?? '0x').toLowerCa
 const has = (sig: string) => code.includes(`63${toFunctionSelector(`function ${sig}`).slice(2)}`);
 console.log(`\nUnderlying ERC-20 ${underlying} (${(code.length - 2) / 2} bytes of code, not a proxy)`);
 const ur = <T>(fn: string, args: unknown[] = []) =>
-  client.readContract({ address: underlying, abi: erc20Abi, functionName: fn as never, args: args as never }) as Promise<T>;
+  client.readContract({
+    address: underlying,
+    abi: erc20Abi,
+    functionName: fn as never,
+    args: args as never,
+  }) as Promise<T>;
 const decimals = await ur<number>('decimals');
-console.log(`  name "${await ur('name')}"  symbol ${await ur('symbol')}  decimals ${decimals}  totalSupply ${await ur('totalSupply')}`);
+console.log(
+  `  name "${await ur('name')}"  symbol ${await ur('symbol')}  decimals ${decimals}  totalSupply ${await ur('totalSupply')}`,
+);
 for (const sig of ['mint(address,uint256)', 'owner()', 'hasRole(bytes32,address)', 'paused()']) {
   console.log(`  ${has(sig) ? 'has   ' : 'lacks '} ${sig}`);
 }
@@ -89,12 +97,18 @@ for (const sel of ['0x239c70ae', '0xbea5a5fa'] as const) {
 
 console.log(`\nDry runs (eth_call from a fresh, unfunded address ${stranger}):`);
 const unit = 10n ** BigInt(decimals);
-const mintData = (amount: bigint) => encodeFunctionData({ abi: erc20Abi, functionName: 'mint', args: [stranger, amount] });
+const mintData = (amount: bigint) =>
+  encodeFunctionData({ abi: erc20Abi, functionName: 'mint', args: [stranger, amount] });
 const small = await simulate(`mint(stranger, 1,000 USDCMock)`, underlying, mintData(1_000n * unit), stranger);
 await simulate(`mint(stranger, 1,000,000 USDCMock)`, underlying, mintData(1_000_000n * unit), stranger);
 await simulate(`mint(stranger, 1,000,001 USDCMock)`, underlying, mintData(1_000_001n * unit), stranger);
 const wrapData = encodeFunctionData({ abi: wrapperAbi, functionName: 'wrap', args: [stranger, 1n * unit] });
-await simulate(`cUSDCMock.wrap(stranger, 1 USDCMock) with no balance/approval (expected to revert)`, w, wrapData, stranger);
+await simulate(
+  `cUSDCMock.wrap(stranger, 1 USDCMock) with no balance/approval (expected to revert)`,
+  w,
+  wrapData,
+  stranger,
+);
 
 const bal = await ur<bigint>('balanceOf', [stranger]);
 console.log(`\nState unchanged: stranger's USDCMock balance is still ${bal}.`);

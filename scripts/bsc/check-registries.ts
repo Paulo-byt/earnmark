@@ -57,8 +57,18 @@ async function inspect(name: string, proxy: `0x${string}`, sigs: string[]) {
   return impl;
 }
 
-const versionAbi = [{ type: 'function', name: 'getVersion', stateMutability: 'pure', inputs: [], outputs: [{ type: 'string' }] }] as const;
-const idRegAbi = [{ type: 'function', name: 'getIdentityRegistry', stateMutability: 'view', inputs: [], outputs: [{ type: 'address' }] }] as const;
+const versionAbi = [
+  { type: 'function', name: 'getVersion', stateMutability: 'pure', inputs: [], outputs: [{ type: 'string' }] },
+] as const;
+const idRegAbi = [
+  {
+    type: 'function',
+    name: 'getIdentityRegistry',
+    stateMutability: 'view',
+    inputs: [],
+    outputs: [{ type: 'address' }],
+  },
+] as const;
 
 console.log(`RPC ${RPC_URL}, chainId ${await client.getChainId()}, block ${await client.getBlockNumber()}`);
 await inspect('IdentityRegistry', ADDRESSES.identityRegistry, identitySigs);

@@ -1,5 +1,5 @@
 {
-  "name": "fhevm-hardhat-template",
+  "name": "verified-spend-reviews",
   "version": "0.0.0",
   "description": "Hardhat v3 based template for developing FHEVM Solidity smart contracts",
   "private": true,
@@ -41,10 +41,21 @@
     "prettier:write": "prettier --write \"**/*.{js,json,md,ts,yml}\"",
     "test": "hardhat test",
     "test:coverage": "hardhat test --coverage",
-    "verify:sepolia": "hardhat verify --network sepolia"
+    "verify:sepolia": "hardhat verify --network sepolia",
+    "bsc:check-registries": "tsx scripts/bsc/check-registries.ts",
+    "bsc:check-cusdc": "tsx scripts/bsc/check-cusdc.ts",
+    "bsc:deploy-probe": "tsx scripts/bsc/deploy-probe.ts",
+    "bsc:register-agent": "tsx scripts/bsc/register-agent.ts",
+    "bsc:probe-run": "tsx scripts/bsc/probe-run.ts",
+    "bsc:read-registry": "tsx scripts/bsc/read-registry.ts",
+    "bsc:estimate-extras": "tsx scripts/bsc/estimate-extras.ts",
+    "mock-gas": "hardhat run scripts/mock-gas.ts",
+    "env:check": "tsx scripts/env-check.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",
+    "@zama-fhe/sdk": "^3.10.0",
+    "dotenv": "^18.0.10",
     "encrypted-types": "^0.0.4"
   },
   "devDependencies": {
@@ -60,9 +71,10 @@
     "hardhat": "^3.20.0",
     "prettier": "^3.9.10",
     "rimraf": "^6.1.3",
+    "tsx": "^4.23.16",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.72.0",
-    "viem": "2.55.19"
+    "viem": "2.58.16"
   },
   "overrides": {
     "ws@>=8.0.0 <8.23.0": "^8.23.0"
