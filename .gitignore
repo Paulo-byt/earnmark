@@ -53,6 +53,17 @@ ignition/deployments
 *.[aA][iI][fF][fF]
 *.[aA][iI][fF]
 
+# --- generated test wallets (sybil / customer private keys) ---------------
+# Created by scripts/bsc/*.ts in .keys/. Never committed.
+.keys/
+*.keys.json
+
+# --- web app (Next.js in web/) ------------------------------------------
+.next
+out
+.vercel
+next-env.d.ts
+
 # --- misc ----------------------------------------------------------------
 *.log
 .DS_Store
