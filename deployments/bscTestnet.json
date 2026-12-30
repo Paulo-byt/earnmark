@@ -1,0 +1,87 @@
+{
+  "chainId": 97,
+  "runs": [
+    {
+      "round": "1",
+      "a": "1500",
+      "b": "1000",
+      "submitTx": "0x2f44bfaf74ff0599d15a8e2d980c9ea68cfc88a5560d8a27864a69ec6999c9d6",
+      "bandHandle": "0x540029281054251066f3fd620af5bb4f2395fded2dff00000000000000610200",
+      "band": 1,
+      "finalizeTx": "0x8dae4a654aca453703dc53a92ddfc0157c5a211d966f7ccf370d5dc53dd1ef27",
+      "postTx": "0x88656c7495a15fb24aa753e0b305c269dfbdc4d69aa081d66d7e75f4549d6955",
+      "agentId": "3523",
+      "feedbackIndex": "1"
+    }
+  ],
+  "txs": [
+    {
+      "label": "deploy EncryptedProbe",
+      "hash": "0x9330fc123c014ba93741d6d7c815be9d62e414d71069f9441f3a3215aa815f67",
+      "block": "151536607",
+      "gasUsed": "2025612",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0002025612",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x9330fc123c014ba93741d6d7c815be9d62e414d71069f9441f3a3215aa815f67",
+      "at": "2026-12-30T17:54:04.926Z"
+    },
+    {
+      "label": "IdentityRegistry.register \"Demo Trading Agent\"",
+      "hash": "0x675cd516d61afcc42cd9dead13042d3b89469b0b515b4bdc3324f83377f0183c",
+      "block": "151536663",
+      "gasUsed": "592224",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000592224",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x675cd516d61afcc42cd9dead13042d3b89469b0b515b4bdc3324f83377f0183c",
+      "at": "2026-12-30T17:54:26.898Z"
+    },
+    {
+      "label": "probe.submit",
+      "hash": "0x2f44bfaf74ff0599d15a8e2d980c9ea68cfc88a5560d8a27864a69ec6999c9d6",
+      "block": "151536816",
+      "gasUsed": "648300",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.00006483",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x2f44bfaf74ff0599d15a8e2d980c9ea68cfc88a5560d8a27864a69ec6999c9d6",
+      "at": "2026-12-30T17:55:35.483Z"
+    },
+    {
+      "label": "probe.finalize (KMS proof checked on chain)",
+      "hash": "0x8dae4a654aca453703dc53a92ddfc0157c5a211d966f7ccf370d5dc53dd1ef27",
+      "block": "151536837",
+      "gasUsed": "389569",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000389569",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x8dae4a654aca453703dc53a92ddfc0157c5a211d966f7ccf370d5dc53dd1ef27",
+      "at": "2026-12-30T17:55:44.929Z"
+    },
+    {
+      "label": "probe.postToRegistry -> ERC-8004 giveFeedback",
+      "hash": "0x88656c7495a15fb24aa753e0b305c269dfbdc4d69aa081d66d7e75f4549d6955",
+      "block": "151536842",
+      "gasUsed": "227803",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000227803",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x88656c7495a15fb24aa753e0b305c269dfbdc4d69aa081d66d7e75f4549d6955",
+      "at": "2026-12-30T17:55:47.210Z"
+    }
+  ],
+  "probe": {
+    "address": "0x5b1658e83c61a05dc39da41f20851801634f0b74",
+    "deployer": "0x2C10309b391779D764e620e2eec2F0E8609ffA30",
+    "deployTx": "0x9330fc123c014ba93741d6d7c815be9d62e414d71069f9441f3a3215aa815f67",
+    "block": "151536607"
+  },
+  "agent": {
+    "agentId": "3523",
+    "owner": "0x2C10309b391779D764e620e2eec2F0E8609ffA30",
+    "registerTx": "0x675cd516d61afcc42cd9dead13042d3b89469b0b515b4bdc3324f83377f0183c",
+    "agentURIBytes": 613,
+    "registrationFile": "docs/agent-registration.json"
+  }
+}

@@ -40,6 +40,10 @@ export async function main(fn: () => Promise<void>) {
     }
     process.exitCode = 1;
   }
+  // The Zama SDK's Node transport leaves worker threads alive after sdk.terminate(), which keeps
+  // the process open forever (seen on the first testnet run). Every step is done and recorded by
+  // now, so exit explicitly.
+  process.exit(process.exitCode ?? 0);
 }
 
 export const publicClient = createPublicClient({ chain: bscTestnet, transport: http(RPC_URL) });

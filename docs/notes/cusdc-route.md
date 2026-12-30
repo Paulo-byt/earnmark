@@ -13,14 +13,14 @@ Anyone can get cUSDCMock in three transactions from any funded wallet:
 
 ## Evidence
 
-| Item | Value |
-| --- | --- |
-| cUSDCMock proxy | `0xbD875FBC6048461f703691793049Da082CeF9e78` ("Confidential USDC (Mock)", 6 decimals) |
+| Item                     | Value                                                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| cUSDCMock proxy          | `0xbD875FBC6048461f703691793049Da082CeF9e78` ("Confidential USDC (Mock)", 6 decimals)                                                                                                           |
 | cUSDCMock implementation | `0xc2200ccdB8900A7678F0223528536332c2496795`: Sourcify exact match, `ConfidentialWrapper` built on OpenZeppelin Confidential Contracts 0.5.3 `ERC7984ERC20Wrapper` and `@fhevm/solidity` 0.13.0 |
-| Listed by Zama | `BNB_CONFIDENTIAL_USDC_MOCK` in [zama-ai/protocol-registry](https://github.com/zama-ai/protocol-registry) `testnet.json`, with underlying `0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC` |
-| Underlying token | `0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC`, "USD Coin (Mock)" / USDCMock, 6 decimals, not a proxy |
-| Wrapper owner | `0xE3c1b892…8d17` = Zama `BNB_TESTNET_DAO` (it can pause the wrapper) |
-| `paused()` | `false` |
+| Listed by Zama           | `BNB_CONFIDENTIAL_USDC_MOCK` in [zama-ai/protocol-registry](https://github.com/zama-ai/protocol-registry) `testnet.json`, with underlying `0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC`          |
+| Underlying token         | `0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC`, "USD Coin (Mock)" / USDCMock, 6 decimals, not a proxy                                                                                             |
+| Wrapper owner            | `0xE3c1b892…8d17` = Zama `BNB_TESTNET_DAO` (it can pause the wrapper)                                                                                                                           |
+| `paused()`               | `false`                                                                                                                                                                                         |
 
 The cUSDCMock implementation has **no mint or faucet function**. Its only way in is `wrap()`. The
 verified code is:
@@ -39,11 +39,11 @@ bytecode was checked directly:
 - The zero-argument view `0x239c70ae` returns `1000000000000` (1,000,000 tokens): the per-call cap.
 - Dry runs from a freshly generated, unfunded address:
 
-| Dry run (`eth_call`) | Result |
-| --- | --- |
-| `mint(stranger, 1,000 USDCMock)` | OK |
-| `mint(stranger, 1,000,000 USDCMock)` | OK |
-| `mint(stranger, 1,000,001 USDCMock)` | reverts `0x3a91f045(requested, cap = 1e12)` |
+| Dry run (`eth_call`)                           | Result                                                           |
+| ---------------------------------------------- | ---------------------------------------------------------------- |
+| `mint(stranger, 1,000 USDCMock)`               | OK                                                               |
+| `mint(stranger, 1,000,000 USDCMock)`           | OK                                                               |
+| `mint(stranger, 1,000,001 USDCMock)`           | reverts `0x3a91f045(requested, cap = 1e12)`                      |
 | `cUSDCMock.wrap(stranger, 1)` with no approval | reverts `ERC20InsufficientAllowance` (`0xfb8f41b2`), as expected |
 
 ## Gates that could close the route

@@ -7,10 +7,10 @@ source in [erc-8004/erc-8004-contracts](https://github.com/erc-8004/erc-8004-con
 
 ## Contracts
 
-| Registry | Proxy (use this) | Implementation | `getVersion()` | Verified source |
-| --- | --- | --- | --- | --- |
-| IdentityRegistry | `0x8004A818BFB912233c491871b3d84c89A494BD9e` | `0x7274e874CA62410a93Bd8bf61c69d8045E399c02` | `2.0.0` | Sourcify exact match, `IdentityRegistryUpgradeable` (solc 0.8.24) |
-| ReputationRegistry | `0x8004B663056A597Dffe9eCcC1965A193B7388713` | `0x16e0FA7f7C56B9a767E34B192B51f921BE31dA34` | `2.0.0` | Sourcify exact match, `ReputationRegistryUpgradeable` (solc 0.8.24) |
+| Registry           | Proxy (use this)                             | Implementation                               | `getVersion()` | Verified source                                                     |
+| ------------------ | -------------------------------------------- | -------------------------------------------- | -------------- | ------------------------------------------------------------------- |
+| IdentityRegistry   | `0x8004A818BFB912233c491871b3d84c89A494BD9e` | `0x7274e874CA62410a93Bd8bf61c69d8045E399c02` | `2.0.0`        | Sourcify exact match, `IdentityRegistryUpgradeable` (solc 0.8.24)   |
+| ReputationRegistry | `0x8004B663056A597Dffe9eCcC1965A193B7388713` | `0x16e0FA7f7C56B9a767E34B192B51f921BE31dA34` | `2.0.0`        | Sourcify exact match, `ReputationRegistryUpgradeable` (solc 0.8.24) |
 
 - Both are ERC-1967 UUPS proxies (130 bytes of code). The implementation is read from slot
   `0x3608…2bbc`.

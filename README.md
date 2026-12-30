@@ -1,85 +1,62 @@
-# FHEVM Hardhat template
+# Verified-Spend Agent Reviews: Phase 0
 
-Hardhat 3 template for building confidential smart contracts with [FHEVM](https://docs.zama.org/protocol). Uses Viem,
-`node:test`, Ignition, and [`@fhevm/hardhat-plugin-v3`](https://www.npmjs.com/package/@fhevm/hardhat-plugin-v3).
+A review score for ERC-8004 AI agents on BNB Smart Chain.
 
-Docs: [FHEVM Hardhat guide](https://docs.zama.org/protocol/solidity-guides/hardhat/overview).
+- Only paying customers can review, one review per payment.
+- Each review is weighted by the reviewer's encrypted spend, capped per payer, and computed with
+  Zama FHE.
+- Only a coarse score band is publicly decrypted and posted to the ERC-8004 Reputation Registry.
 
-## Requirements
+Built for the BNB Privacy Hackathon, Zama track ("Confidential Onchain Finance"), on BSC testnet
+(chain 97).
 
-- Node.js 22.23.4 or later
+**Phase 0** proves the risky chain on BSC testnet. It is complete; the results are in
+[`docs/PHASE0_REPORT.md`](docs/PHASE0_REPORT.md).
 
-## Install and test
+```text
+encrypt -> compute on ciphertexts -> public decryption with Zama's KMS proof -> ERC-8004 feedback
+```
 
-```bash
+## Layout
+
+| Path                                        | What it is                         |
+| ------------------------------------------- | ---------------------------------- |
+| `contracts/probe/EncryptedProbe.sol`        | The Phase 0 probe                  |
+| `contracts/test/MockReputationRegistry.sol` | Test-only ERC-8004 registry mock   |
+| `test/EncryptedProbe.ts`                    | Mock-mode tests                    |
+| `scripts/bsc/`                              | BSC testnet scripts                |
+| `deployments/bscTestnet.json`               | Testnet addresses and transactions |
+| `docs/`                                     | Report, gas log, notes             |
+
+## Commands
+
+```powershell
 npm install
-npm run compile
-npm test
+npm test                                   # mock FHEVM tests (no network, no key)
+npm run env:check                          # is the key in .env usable? (never prints it)
+
+npm run bsc:check-registries               # read-only
+npm run bsc:check-cusdc                    # read-only
+npm run bsc:deploy-probe -- --dry-run      # estimate only
+npm run bsc:deploy-probe                   # 1 transaction
+npm run bsc:register-agent                 # 1 transaction
+npm run bsc:probe-run -- --a 1500 --b 1000 # 3 transactions (submit, finalize, post)
+npm run bsc:read-registry                  # read-only
+npm run bsc:estimate-extras                # read-only
 ```
 
-## Local node
+Every testnet script:
 
-Start the node:
+- prints the balance and the estimated cost first;
+- aborts if the balance is below the estimate plus a 30% margin;
+- test-runs each transaction off-chain (`eth_call`) before sending it.
 
-```bash
-npm run chain
-```
+## Secrets
 
-In a second terminal, deploy `FHECounter`:
+1. Copy `.env.example` to `.env`; `.env` is git-ignored.
+2. Paste a **test** key after `DEPLOYER_PRIVATE_KEY=`.
 
-```bash
-npm run deploy:localhost
-```
+## Credits
 
-## Tasks
-
-Replace `<ADDRESS>` with the address printed by `deploy:localhost` (`FHECounterModule#FHECounter - 0x…`).
-
-```bash
-npx hardhat --network localhost counter increment <ADDRESS> 2
-npx hardhat --network localhost counter decrement <ADDRESS> 1
-npx hardhat --network localhost counter decrypt-count <ADDRESS>
-npx hardhat --network localhost accounts
-```
-
-## Deploy to a public network
-
-`FHECounter` inherits `ZamaMultiChainConfig`, so it can be deployed to any
-[supported FHEVM network](https://docs.zama.org/protocol/solidity-guides/confidential-smart-contracts/configure) without
-changing the contract.
-
-Sepolia is pre-configured in `hardhat.config.ts`. Store your credentials in the Hardhat keystore:
-
-```bash
-npx hardhat keystore set SEPOLIA_RPC_URL
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
-npx hardhat keystore set ETHERSCAN_API_KEY
-```
-
-Deploy and verify:
-
-```bash
-npm run deploy:sepolia
-npm run verify:sepolia -- <ADDRESS>
-```
-
-To deploy to another supported network, add a network entry to `hardhat.config.ts` and run
-`npx hardhat ignition deploy --network <NETWORK> ignition/modules/FHECounter.ts`.
-
-> The plugin's encryption and decryption work on development networks only: in-process Hardhat, `hardhat node`, and
-> anvil.
-
-## Scripts
-
-| Script                  | Description                        |
-| ----------------------- | ---------------------------------- |
-| `npm run compile`       | Compile contracts                  |
-| `npm test`              | Run tests                          |
-| `npm run test:coverage` | Run tests with coverage            |
-| `npm run lint`          | Run ESLint and Prettier checks     |
-| `npm run build:ts`      | Type-check TypeScript              |
-| `npm run clean`         | Remove build and deployment output |
-
-## License
-
-[BSD-3-Clause-Clear](LICENSE)
+Built on [zama-ai/fhevm-hardhat-template](https://github.com/zama-ai/fhevm-hardhat-template)
+(BSD-3-Clause-Clear, see `LICENSE`).
