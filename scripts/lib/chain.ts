@@ -197,23 +197,27 @@ export function saveDeployments(d: Deployments) {
 
 type Call = {
   address: Address;
-  abi: Abi;
+  abi: Abi | readonly unknown[];
   functionName: string;
   args?: readonly unknown[];
 };
+
+/** Where a transaction record goes: deployments/bscTestnet.json by default, or another log (the eval state). */
+export type TxLog = { txs: TxRecord[] };
+export type Saver = () => void;
 
 /**
  * Simulates (eth_call), estimates, re-checks funds, sends with a 20% gas margin and records the receipt.
  * A simulated revert throws before any gas is spent.
  */
-export async function sendCall(d: Deployments, label: string, account: PrivateKeyAccount, call: Call) {
+export async function sendCall(d: TxLog, label: string, account: PrivateKeyAccount, call: Call, save?: Saver) {
   const wallet = walletClientFor(account);
   await publicClient.simulateContract({ ...call, account } as never);
   const gas = await publicClient.estimateContractGas({ ...call, account } as never);
   const gasPrice = await publicClient.getGasPrice();
   await ensureFunds(account.address, gas, gasPrice, label);
   const hash = await wallet.writeContract({ ...call, gas: (gas * 12n) / 10n, gasPrice } as never);
-  return waitAndRecord(d, label, hash);
+  return waitAndRecord(d, label, hash, save);
 }
 
 /** Deploys bytecode + constructor args after an on-chain estimate; returns the address and receipt. */
@@ -237,17 +241,19 @@ export async function deployContract(
   return { address: receipt.contractAddress, receipt };
 }
 
-/** Plain tBNB transfer (funding a generated wallet). */
-export async function sendValue(d: Deployments, label: string, account: PrivateKeyAccount, to: Address, value: bigint) {
+/** Plain tBNB transfer (funding or sweeping a generated wallet). Simulated first like every other send. */
+export async function sendValue(d: TxLog, label: string, account: PrivateKeyAccount, to: Address, value: bigint, save?: Saver) {
   const wallet = walletClientFor(account);
   const gasPrice = await publicClient.getGasPrice();
-  await ensureFunds(account.address, 21_000n, gasPrice, label);
+  await publicClient.call({ account, to, value });
+  const balance = await publicClient.getBalance({ address: account.address });
+  if (balance < value + 21_000n * gasPrice) throw new Abort(`${label}: balance ${formatEther(balance)} tBNB is too low. Stopping.`);
   const hash = await wallet.sendTransaction({ to, value, gas: 21_000n, gasPrice } as never);
-  return waitAndRecord(d, label, hash);
+  return waitAndRecord(d, label, hash, save);
 }
 
 /** Waits for the receipt, records gas and cost, and fails loudly on a revert. */
-export async function waitAndRecord(d: Deployments, label: string, hash: Hash): Promise<TransactionReceipt> {
+export async function waitAndRecord(d: TxLog, label: string, hash: Hash, save: Saver = () => saveDeployments(d as Deployments)): Promise<TransactionReceipt> {
   console.log(`  sent ${label}: ${txLink(hash)}`);
   const receipt = await publicClient.waitForTransactionReceipt({ hash, timeout: 180_000 });
   const cost = receipt.gasUsed * receipt.effectiveGasPrice;
@@ -262,7 +268,7 @@ export async function waitAndRecord(d: Deployments, label: string, hash: Hash): 
     link: txLink(hash),
     at: new Date().toISOString(),
   });
-  saveDeployments(d);
+  save();
   console.log(
     `  mined in block ${receipt.blockNumber}: status ${receipt.status}, gas ${receipt.gasUsed}, cost ${formatEther(cost)} tBNB`,
   );
