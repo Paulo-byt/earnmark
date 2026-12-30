@@ -50,10 +50,13 @@
     "bsc:read-registry": "tsx scripts/bsc/read-registry.ts",
     "bsc:estimate-extras": "tsx scripts/bsc/estimate-extras.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",
+    "phase1-gas": "hardhat run scripts/phase1-gas.ts",
+    "test:phase1": "hardhat test test/ReviewSystem.ts test/BandEquivalence.ts",
     "env:check": "tsx scripts/env-check.ts"
   },
   "dependencies": {
     "@fhevm/solidity": "^0.14.9",
+    "@openzeppelin/confidential-contracts": "0.5.3",
     "@zama-fhe/sdk": "^3.10.0",
     "dotenv": "^18.0.10",
     "encrypted-types": "^0.0.4"
@@ -77,6 +80,9 @@
     "viem": "2.58.16"
   },
   "overrides": {
-    "ws@>=8.0.0 <8.23.0": "^8.23.0"
+    "ws@>=8.0.0 <8.23.0": "^8.23.0",
+    "@openzeppelin/confidential-contracts": {
+      "@fhevm/solidity": "$@fhevm/solidity"
+    }
   }
 }
