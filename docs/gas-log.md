@@ -69,4 +69,6 @@ Read from `HCULimit` `0x7bDfa66E82659de3e47C6bc69E97B82f7142441E`:
 | `getMaxHCUDepthPerTx`     |                           5,000,000 |
 | `getGlobalHCUCapPerBlock` | 2^48 − 1 (effectively no block cap) |
 
-The probe's `submit` stays far below these limits.
+The probe's HCU use was not measured in Phase 0. `submit` (2 input imports, 1 `ge`, 2 trivial
+encryptions, 1 `select`) was accepted on chain, so it is under these limits. Measure the HCU of the
+product's review function in Phase 1, before adding more thresholds.
