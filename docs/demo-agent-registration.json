@@ -1,0 +1,18 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Kestrel Trend Agent (demo)",
+  "description": "A demo momentum-trading agent used to show verified-spend reviews on BNB testnet.",
+  "image": "",
+  "services": [],
+  "x402Support": false,
+  "active": false,
+  "registrations": [
+    {
+      "agentId": 3524,
+      "agentRegistry": "eip155:97:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}

@@ -179,6 +179,17 @@
       "status": "success",
       "link": "https://testnet.bscscan.com/tx/0x7d70ffe6c19e5855ae802a0e8de4b201d35567c229ba226dfbfb1a6ae03d744f",
       "at": "2026-12-30T19:47:48.145Z"
+    },
+    {
+      "label": "IdentityRegistry.register \"Kestrel Trend Agent (demo)\" (Phase 2 demo agent)",
+      "hash": "0xf2a055c8808784e8fc57e04619502bd426eba44c98082dea6ffbb2004886d4c0",
+      "block": "151552659",
+      "gasUsed": "529204",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000529204",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xf2a055c8808784e8fc57e04619502bd426eba44c98082dea6ffbb2004886d4c0",
+      "at": "2026-12-30T19:54:37.074Z"
     }
   ],
   "probe": {
@@ -263,5 +274,12 @@
     "receiptAmount": "1000000",
     "balanceAfter": "1980000",
     "result": "PASS: handles pass from cUSDCMock into ReviewCheckout"
+  },
+  "demoAgent": {
+    "agentId": "3524",
+    "owner": "0x2C10309b391779D764e620e2eec2F0E8609ffA30",
+    "registerTx": "0xf2a055c8808784e8fc57e04619502bd426eba44c98082dea6ffbb2004886d4c0",
+    "agentURIBytes": 561,
+    "name": "Kestrel Trend Agent (demo)"
   }
 }

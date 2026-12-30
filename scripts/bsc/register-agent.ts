@@ -1,4 +1,4 @@
-// Registers the Phase 2 demo agent "Demo Trading Agent" in the ERC-8004 IdentityRegistry on BSC testnet.
+// Registers the Phase 2 demo agent "Kestrel Trend Agent (demo)" in the ERC-8004 IdentityRegistry on BSC testnet.
 // (Phase 0 used this script for agent 3523, which carries probe feedback and is never reused for the demo;
 // its record stays in deployments/bscTestnet.json under "agent". The Phase 2 agent goes under "demoAgent".)
 //
@@ -12,7 +12,7 @@
 // registry's next id from storage (ERC-7201 slot of IdentityRegistryStorage._lastId) and checks
 // the id in the Registered event afterwards.
 //
-// The agent has no agentWallet set, so ReviewCheckout pays its owner (the deployer).
+// register() sets agentWallet to the registering address (the deployer), so ReviewCheckout pays the deployer.
 //
 //   npm run bsc:register-agent            # prints the batch, sends nothing
 //   npm run bsc:register-agent -- --yes   # sends 1 transaction
@@ -45,14 +45,14 @@ const identityAbi = parseAbi([
 // keccak256(abi.encode(uint256(keccak256("erc8004.identity.registry")) - 1)) & ~bytes32(uint256(0xff))
 // First field of IdentityRegistryStorage is `uint256 _lastId` (the next agentId to mint).
 const LAST_ID_SLOT = '0xa040f782729de4970518741823ec1276cbcd41a0c7493f62d173341566a04e00';
-const NAME = 'Demo Trading Agent';
+// Not "Demo Trading Agent": agent 3523 already carries that name, and a duplicate would look like a lookalike agent.
+const NAME = 'Kestrel Trend Agent (demo)';
 
 function registrationFile(agentId: bigint) {
   return {
     type: 'https://eips.ethereum.org/EIPS/eip-8004#registration-v1',
     name: NAME,
-    description:
-      'Demo agent for Verified-Spend Agent Reviews (BNB Privacy Hackathon, BSC testnet). Customers pay it in confidential cUSDC and review it; reviews are weighted by encrypted spend. Not a real trading service.',
+    description: 'A demo momentum-trading agent used to show verified-spend reviews on BNB testnet.',
     image: '',
     services: [],
     x402Support: false,
