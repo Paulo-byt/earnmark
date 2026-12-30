@@ -242,10 +242,11 @@ export async function deployContract(
 }
 
 /** Plain tBNB transfer (funding or sweeping a generated wallet). Simulated first like every other send. */
-export async function sendValue(d: TxLog, label: string, account: PrivateKeyAccount, to: Address, value: bigint, save?: Saver) {
+export async function sendValue(d: TxLog, label: string, account: PrivateKeyAccount, to: Address, value: bigint, save?: Saver, fixedGasPrice?: bigint) {
   const wallet = walletClientFor(account);
-  const gasPrice = await publicClient.getGasPrice();
-  await publicClient.call({ account, to, value });
+  // A sweep computes `value` from one gas price reading; it must send with that same price.
+  const gasPrice = fixedGasPrice ?? (await publicClient.getGasPrice());
+  await publicClient.call({ account, to, value, gas: 21_000n, gasPrice });
   const balance = await publicClient.getBalance({ address: account.address });
   if (balance < value + 21_000n * gasPrice) throw new Abort(`${label}: balance ${formatEther(balance)} tBNB is too low. Stopping.`);
   const hash = await wallet.sendTransaction({ to, value, gas: 21_000n, gasPrice } as never);

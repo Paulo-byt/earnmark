@@ -84,7 +84,15 @@ export async function snapshot(label: string): Promise<Snapshot> {
   const agentId = BigInt(d.demoAgent!.agentId);
   const pub = d.product!.contracts.ScorePublisher!.address;
   const book = d.product!.contracts.ReviewBook!.address;
-  const block = await publicClient.getBlockNumber();
+  // The public RPC is load-balanced and a node can lag a block or two: wait until it has seen the last
+  // transaction we recorded, or a snapshot right after a publish can still show the old state.
+  const ev = existsSync(EVAL_FILE) ? loadEval() : null;
+  const minBlock = ev?.txs.reduce((m, t) => (BigInt(t.block) > m ? BigInt(t.block) : m), 0n) ?? 0n;
+  let block = await publicClient.getBlockNumber({ cacheTime: 0 });
+  for (let i = 0; i < 30 && block <= minBlock; i++) {
+    await new Promise((r) => setTimeout(r, 2_000));
+    block = await publicClient.getBlockNumber({ cacheTime: 0 });
+  }
   const clients = await publicClient.readContract({ address: ADDRESSES.reputationRegistry, abi: reputationAbi, functionName: 'getClients', args: [agentId], blockNumber: block });
   let rawAverage: number | null = null;
   let rawEntries = 0;

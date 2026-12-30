@@ -63,6 +63,28 @@ await main(async () => {
     rec.band = Number(value);
     save();
     console.log(`  band = ${rec.band}`);
+
+    // Scenario 6, forged proof (simulation only, while a real request is pending): a different band with the
+    // real proof, and the real band with a tampered proof, must both be rejected by FHE.checkSignatures.
+    const forged: { name: string; got: string; pass: boolean }[] = [];
+    const tampered = `${proof.slice(0, -4)}${proof.slice(-4) === 'ffff' ? '0000' : 'ffff'}` as Hex;
+    for (const [name, band, pf] of [
+      [`claimed band ${(rec.band + 1) % 10} with the real proof`, (rec.band + 1) % 10, proof],
+      ['real band with a tampered proof', rec.band, tampered],
+    ] as const) {
+      let got = 'NOT REJECTED';
+      try {
+        await publicClient.simulateContract({ address: pub, abi: pubAbi, functionName: 'finalizePublish', args: [agentId, band, pf], account: me });
+      } catch (e) {
+        got = ((e as { shortMessage?: string }).shortMessage ?? String(e)).split('\n').slice(0, 2).join(' ');
+      }
+      forged.push({ name, got, pass: got !== 'NOT REJECTED' });
+      console.log(`  forged-proof check (simulated): ${name}: ${got === 'NOT REJECTED' ? 'NOT REJECTED' : `rejected (${got.slice(0, 140)})`}`);
+    }
+    (rec as { forgedChecks?: unknown }).forgedChecks = forged;
+    save();
+    if (forged.some((f) => !f.pass)) throw new Abort('a forged proof was NOT rejected in simulation; not finalizing.');
+
     const r = await sendCall(s, `${label}: finalizePublish`, deployer, { address: pub, abi: pubAbi, functionName: 'finalizePublish', args: [agentId, rec.band, proof] }, save);
     rec.finalizeTx = r.transactionHash;
     for (const l of r.logs.filter((x) => x.address.toLowerCase() === pub.toLowerCase())) {

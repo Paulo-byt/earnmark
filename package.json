@@ -55,6 +55,8 @@
     "bsc:customers": "tsx scripts/bsc/customers.ts",
     "bsc:sybil": "tsx scripts/bsc/sybil.ts",
     "bsc:publish": "tsx scripts/bsc/publish-keeper.ts",
+    "bsc:snapshot": "tsx scripts/bsc/eval-snapshot.ts",
+    "bsc:eval-checks": "tsx scripts/bsc/eval-checks.ts",
     "export-web": "tsx scripts/export-web-config.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",
     "phase1-gas": "hardhat run scripts/phase1-gas.ts",

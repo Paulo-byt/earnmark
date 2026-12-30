@@ -200,5 +200,5 @@ async function sweep(s: ReturnType<typeof loadEval>, name: string, to: Address, 
   const bal = await publicClient.getBalance({ address: acct.address });
   const keep = 21_000n * gasPrice;
   if (bal <= keep * 2n) return 'nothing' as `0x${string}`;
-  return (await sendValue(s, `${name}: sweep`, acct, to, bal - keep, save)).transactionHash;
+  return (await sendValue(s, `${name}: sweep`, acct, to, bal - keep, save, gasPrice)).transactionHash;
 }
