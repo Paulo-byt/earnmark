@@ -1,4 +1,4 @@
-# Verified-Spend Agent Reviews: Phase 0
+# Verified-Spend Agent Reviews
 
 A review score for ERC-8004 AI agents on BNB Smart Chain.
 
@@ -17,13 +17,23 @@ Built for the BNB Privacy Hackathon, Zama track ("Confidential Onchain Finance")
 encrypt -> compute on ciphertexts -> public decryption with Zama's KMS proof -> ERC-8004 feedback
 ```
 
+**Phase 1** builds the product contracts and tests them in local mock mode; nothing has been deployed
+yet. It is complete; the results are in [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) and the
+design is in [`docs/design/phase1-contracts.md`](docs/design/phase1-contracts.md).
+
 ## Layout
 
-| Path                                        | What it is                         |
-| ------------------------------------------- | ---------------------------------- |
-| `contracts/probe/EncryptedProbe.sol`        | The Phase 0 probe                  |
-| `contracts/test/MockReputationRegistry.sol` | Test-only ERC-8004 registry mock   |
-| `test/EncryptedProbe.ts`                    | Mock-mode tests                    |
+| Path                                        | What it is                                                     |
+| ------------------------------------------- | -------------------------------------------------------------- |
+| `contracts/ReviewCheckout.sol`              | Pays an agent in cUSDC (98% agent, 2% fee vault), issues receipts |
+| `contracts/FeeVault.sol`                    | Holds fees; nobody can decrypt them                            |
+| `contracts/ReviewBook.sol`                  | One encrypted, spend-weighted review per receipt              |
+| `contracts/ScorePublisher.sol`              | Reveals only the band and posts it to ERC-8004                 |
+| `contracts/test/`                           | Test-only token and ERC-8004 registry copies                   |
+| `contracts/probe/EncryptedProbe.sol`        | The Phase 0 probe                                              |
+| `test/ReviewSystem.ts`                      | Phase 1 tests: flows, attacks, weights, privacy                |
+| `test/BandEquivalence.ts`                   | 200 random scenarios vs a plain-number model                   |
+| `test/EncryptedProbe.ts`                    | Phase 0 mock-mode tests                                        |
 | `scripts/bsc/`                              | BSC testnet scripts                |
 | `deployments/bscTestnet.json`               | Testnet addresses and transactions |
 | `docs/`                                     | Report, gas log, notes             |
@@ -32,7 +42,10 @@ encrypt -> compute on ciphertexts -> public decryption with Zama's KMS proof -> 
 
 ```powershell
 npm install
-npm test                                   # mock FHEVM tests (no network, no key)
+npm test                                   # all mock FHEVM tests (no network, no key), ~5 min
+npm run test:phase1                        # only the Phase 1 tests
+npm run phase1-gas                         # Phase 1 gas + HCU in mock mode
+                                           # -> docs/phase1-gas-mock.json
 npm run env:check                          # is the key in .env usable? (never prints it)
 
 npm run bsc:check-registries               # read-only
