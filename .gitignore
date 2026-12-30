@@ -1,25 +1,61 @@
-# fhevm
-fhevmTemp
+# --- secrets -------------------------------------------------------------
+# Every .env file is ignored except the committed template.
+.env
+.env.*
+*.env
+!.env.example
 
-# directories
+# --- dependencies and build output --------------------------------------
+node_modules
+artifacts
+cache
+coverage
+coverage.json
 .coverage_artifacts
 .coverage_cache
 .coverage_contracts
-artifacts
-build
-cache
-coverage
-dist
-node_modules
+typechain
+typechain-types
 types
-deployments
+build
+dist
 tmp
+fhevmTemp
+ignition/deployments
+*.tsbuildinfo
 
-# files
-*.env
+# deployments/ is tracked on purpose: deployments/bscTestnet.json records the
+# public testnet addresses that the report links to.
+
+# --- media: video and audio, any letter case ----------------------------
+# Bracket patterns match every case combination, so they work the same with
+# core.ignorecase=true (Windows) and false (Linux/macOS clones).
+*.[mM][pP]4
+*.[mM]4[vV]
+*.[mM][oO][vV]
+*.[wW][eE][bB][mM]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[wW][mM][vV]
+*.[fF][lL][vV]
+*.[mM][pP][gG]
+*.[mM][pP][eE][gG]
+*.3[gG][pP]
+*.[wW][aA][vV]
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[aA][aA][cC]
+*.[oO][gG][gG]
+*.[oO][gG][aA]
+*.[oO][pP][uU][sS]
+*.[fF][lL][aA][cC]
+*.[wW][mM][aA]
+*.[aA][iI][fF][fF]
+*.[aA][iI][fF]
+
+# --- misc ----------------------------------------------------------------
 *.log
 .DS_Store
 .pnp.*
-coverage.json
 pnpm-lock.yaml
 yarn.lock
