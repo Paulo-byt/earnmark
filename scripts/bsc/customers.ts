@@ -8,7 +8,7 @@
 //
 //   npm run bsc:customers -- s1          # prints the batch and its cost, sends nothing
 //   npm run bsc:customers -- s1 --yes    # sends
-import { type Address, decodeEventLog, encodeAbiParameters, formatEther, parseAbi, parseUnits } from 'viem';
+import { type Address, decodeEventLog, encodeAbiParameters, formatEther, parseAbi, parseGwei, parseUnits } from 'viem';
 
 import { ADDRESSES } from '../lib/config.js';
 import { Abort, DRY_RUN, type Step, loadAccount, loadDeployments, main, preflight, publicClient, readArtifact, sendCall, sendValue } from '../lib/chain.js';
@@ -197,7 +197,16 @@ await main(async () => {
 async function sweep(s: ReturnType<typeof loadEval>, name: string, to: Address, save: () => void) {
   const acct = wallet(name);
   const gasPrice = await publicClient.getGasPrice();
-  const bal = await publicClient.getBalance({ address: acct.address });
+  // The public RPC is load-balanced: a node that has not seen this wallet's last transaction reports a stale,
+  // higher balance, and sweeping that much is rejected (seen twice). Nothing else touches this wallet, so its
+  // true balance is exactly: what the deployer funded minus the gas of its own recorded transactions.
+  const c = s.customers[name];
+  const funded = (await publicClient.getTransaction({ hash: c.fundTx! })).value;
+  const own = s.txs.filter((t) => t.label.startsWith(`${name} #`) && t.status === 'success');
+  const spentWei = own.reduce((a, t) => a + BigInt(t.gasUsed) * parseGwei(t.gasPriceGwei), 0n);
+  const expected = funded - spentWei;
+  const latest = await publicClient.getBalance({ address: acct.address });
+  const bal = latest < expected ? latest : expected;
   const keep = 21_000n * gasPrice;
   if (bal <= keep * 2n) return 'nothing' as `0x${string}`;
   return (await sendValue(s, `${name}: sweep`, acct, to, bal - keep, save, gasPrice)).transactionHash;
