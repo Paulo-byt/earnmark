@@ -11,6 +11,7 @@ import {
   type TransactionReceipt,
   createPublicClient,
   createWalletClient,
+  encodeDeployData,
   formatEther,
   formatGwei,
   http,
@@ -21,7 +22,9 @@ import { bscTestnet } from 'viem/chains';
 import { CHAIN_ID, RPC_URL, txLink } from './config.js';
 
 export const ROOT = path.resolve(import.meta.dirname, '..', '..');
-export const DRY_RUN = process.argv.includes('--dry-run');
+/** Phase 2 scripts only send transactions with --yes (given after the user approved the printed batch). */
+export const CONFIRMED = process.argv.includes('--yes');
+export const DRY_RUN = process.argv.includes('--dry-run') || !CONFIRMED;
 
 /** Gas is estimated, then multiplied by this before comparing with the balance. */
 const SAFETY = 1.3;
@@ -158,11 +161,25 @@ export type RunRecord = {
   feedbackIndex?: string;
 };
 
+export type DeployedContract = { address: Address; deployTx: Hash; block: string; args: string[] };
+
 export type Deployments = {
   chainId: number;
+  /** Phase 0 probe and its agent (agent 3523 carries probe feedback: never reuse it for the demo). */
   probe?: { address: Address; deployer: Address; deployTx: Hash; block: string };
   agent?: { agentId: string; owner: Address; registerTx: Hash; agentURIBytes: number; registrationFile: string };
   runs: RunRecord[];
+  /** Phase 2 product deployment. */
+  product?: {
+    token: Address;
+    tokenKind: 'cUSDCMock' | 'own';
+    deployer: Address;
+    params: Record<string, string>;
+    contracts: Partial<Record<'FeeVault' | 'ReviewCheckout' | 'ReviewBook' | 'ScorePublisher' | 'TestCUSD', DeployedContract>>;
+    wiring: { setReviewBook?: Hash; setScorePublisher?: Hash };
+  };
+  demoAgent?: { agentId: string; owner: Address; registerTx: Hash; agentURIBytes: number; name: string };
+  tokenCheck?: Record<string, string>;
   txs: TxRecord[];
 };
 
@@ -176,6 +193,57 @@ export function loadDeployments(): Deployments {
 export function saveDeployments(d: Deployments) {
   mkdirSync(path.dirname(DEPLOYMENTS_FILE), { recursive: true });
   writeFileSync(DEPLOYMENTS_FILE, `${JSON.stringify(d, null, 2)}\n`);
+}
+
+type Call = {
+  address: Address;
+  abi: Abi;
+  functionName: string;
+  args?: readonly unknown[];
+};
+
+/**
+ * Simulates (eth_call), estimates, re-checks funds, sends with a 20% gas margin and records the receipt.
+ * A simulated revert throws before any gas is spent.
+ */
+export async function sendCall(d: Deployments, label: string, account: PrivateKeyAccount, call: Call) {
+  const wallet = walletClientFor(account);
+  await publicClient.simulateContract({ ...call, account } as never);
+  const gas = await publicClient.estimateContractGas({ ...call, account } as never);
+  const gasPrice = await publicClient.getGasPrice();
+  await ensureFunds(account.address, gas, gasPrice, label);
+  const hash = await wallet.writeContract({ ...call, gas: (gas * 12n) / 10n, gasPrice } as never);
+  return waitAndRecord(d, label, hash);
+}
+
+/** Deploys bytecode + constructor args after an on-chain estimate; returns the address and receipt. */
+export async function deployContract(
+  d: Deployments,
+  label: string,
+  account: PrivateKeyAccount,
+  art: { abi: Abi; bytecode: Hex },
+  args: readonly unknown[],
+) {
+  const wallet = walletClientFor(account);
+  const gas = await publicClient.estimateGas({
+    account,
+    data: encodeDeployData({ abi: art.abi, bytecode: art.bytecode, args }),
+  });
+  const gasPrice = await publicClient.getGasPrice();
+  await ensureFunds(account.address, gas, gasPrice, label);
+  const hash = await wallet.deployContract({ abi: art.abi, bytecode: art.bytecode, args, gas: (gas * 12n) / 10n, gasPrice } as never);
+  const receipt = await waitAndRecord(d, label, hash);
+  if (!receipt.contractAddress) throw new Abort(`${label}: no contract address in the receipt.`);
+  return { address: receipt.contractAddress, receipt };
+}
+
+/** Plain tBNB transfer (funding a generated wallet). */
+export async function sendValue(d: Deployments, label: string, account: PrivateKeyAccount, to: Address, value: bigint) {
+  const wallet = walletClientFor(account);
+  const gasPrice = await publicClient.getGasPrice();
+  await ensureFunds(account.address, 21_000n, gasPrice, label);
+  const hash = await wallet.sendTransaction({ to, value, gas: 21_000n, gasPrice } as never);
+  return waitAndRecord(d, label, hash);
 }
 
 /** Waits for the receipt, records gas and cost, and fails loudly on a revert. */

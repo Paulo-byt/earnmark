@@ -16,6 +16,8 @@ export const ADDRESSES = {
   reputationRegistry: getAddress('0x8004B663056A597Dffe9eCcC1965A193B7388713'),
   // Zama protocol registry (github.com/zama-ai/protocol-registry testnet.json, bsc_testnet)
   cUSDCMock: getAddress('0xbD875FBC6048461f703691793049Da082CeF9e78'),
+  // cUSDCMock.underlying(): USDCMock, public mint(address,uint256), max 1,000,000 tokens per call (docs/notes/cusdc-route.md)
+  usdcMock: getAddress('0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC'),
   zamaAcl: getAddress('0x9Adac873Ae2f737AF011f0778305Cff0B220ac36'),
   zamaKmsVerifier: getAddress('0x1F7CAD0c05fDED5F988683AdfDB4F242b310cdcB'),
   zamaHcuLimit: getAddress('0x7bDfa66E82659de3e47C6bc69E97B82f7142441E'),
@@ -24,6 +26,16 @@ export const ADDRESSES = {
 
 export const FEEDBACK_TAG1 = 'verified-spend';
 export const FEEDBACK_TAG2 = 'phase0-probe';
+export const PRODUCT_TAG2 = 'fhe-band-v1';
+
+/** Phase 1 default parameters (docs/design/phase1-contracts.md). */
+export const PARAMS = {
+  feeBps: 200n,
+  cap: 1_000_000_000n, // 1,000 cUSDC (6 decimals)
+  minPayment: 1_000_000n, // 1 cUSDC
+  minReal: 3,
+  publishEvery: 3n,
+} as const;
 
 export const txLink = (hash: string) => `${EXPLORER}/tx/${hash}`;
 export const addrLink = (addr: string) => `${EXPLORER}/address/${addr}`;

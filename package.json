@@ -49,6 +49,8 @@
     "bsc:probe-run": "tsx scripts/bsc/probe-run.ts",
     "bsc:read-registry": "tsx scripts/bsc/read-registry.ts",
     "bsc:estimate-extras": "tsx scripts/bsc/estimate-extras.ts",
+    "bsc:deploy-product": "tsx scripts/bsc/deploy-product.ts",
+    "bsc:token-check": "tsx scripts/bsc/token-check.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",
     "phase1-gas": "hardhat run scripts/phase1-gas.ts",
     "test:phase1": "hardhat test test/ReviewSystem.ts test/BandEquivalence.ts",
