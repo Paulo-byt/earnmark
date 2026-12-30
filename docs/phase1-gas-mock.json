@@ -1,0 +1,63 @@
+{
+  "note": "Mock-mode numbers (Hardhat in-process FHEVM, cleartext backend, default solc profile without optimizer). HCU is exact for the operations used; gas is mock gas, not testnet gas.",
+  "generatedAt": "2026-12-30T19:15:46.341Z",
+  "params": {
+    "feeBps": "200",
+    "cap": "1000000000",
+    "minPayment": "1000000",
+    "minReal": "3",
+    "publishEvery": "3"
+  },
+  "hcuLimitsBscTestnet": {
+    "maxHCUPerTx": 20000000,
+    "maxHCUDepthPerTx": 5000000
+  },
+  "deployGas": {
+    "FeeVault": "215214",
+    "ReviewCheckout": "1922243",
+    "ReviewBook": "2336146",
+    "ScorePublisher": "3758746"
+  },
+  "calls": {
+    "pay (first payment of this payer to this agent)": {
+      "gas": "3277630",
+      "hcu": 4806320,
+      "hcuDepth": 3093000
+    },
+    "pay (repeat payer)": {
+      "gas": "3223946",
+      "hcu": 4806192,
+      "hcuDepth": 3093000
+    },
+    "submitReview (payer first review: cap initialised)": {
+      "gas": "2072515",
+      "hcu": 1819258,
+      "hcuDepth": 1032032
+    },
+    "submitReview (repeat payer)": {
+      "gas": "1773836",
+      "hcu": 1819098,
+      "hcuDepth": 1032000
+    },
+    "requestPublish": {
+      "gas": "2318582",
+      "hcu": 5248220,
+      "hcuDepth": 662932
+    },
+    "finalizePublish (first post: giveFeedback)": {
+      "gas": "637869",
+      "hcu": 0,
+      "hcuDepth": 0
+    },
+    "finalizePublish (re-post: revokeFeedback + giveFeedback)": {
+      "gas": "531072",
+      "hcu": 0,
+      "hcuDepth": 0
+    },
+    "finalizePublish (band 0: InsufficientData, no post)": {
+      "gas": "266098",
+      "hcu": 0,
+      "hcuDepth": 0
+    }
+  }
+}

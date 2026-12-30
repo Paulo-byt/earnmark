@@ -1,4 +1,9 @@
-# Gas log: BSC testnet (chain 97), Phase 0
+# Gas log: BSC testnet (chain 97)
+
+- Phase 0 (below): real testnet transactions.
+- [Phase 1](#phase-1-mock-mode-measurements-and-phase-2-estimates): mock-mode measurements and Phase 2 estimates. No testnet transactions were sent in Phase 1.
+
+## Phase 0
 
 Every row below comes from a mined receipt recorded by the scripts in `deployments/bscTestnet.json`.
 All transactions were sent on 30 Dec 2026 from `0x2C10309b391779D764e620e2eec2F0E8609ffA30` at a gas
@@ -70,5 +75,62 @@ Read from `HCULimit` `0x7bDfa66E82659de3e47C6bc69E97B82f7142441E`:
 | `getGlobalHCUCapPerBlock` | 2^48 − 1 (effectively no block cap) |
 
 The probe's HCU use was not measured in Phase 0. `submit` (2 input imports, 1 `ge`, 2 trivial
-encryptions, 1 `select`) was accepted on chain, so it is under these limits. Measure the HCU of the
-product's review function in Phase 1, before adding more thresholds.
+encryptions, 1 `select`) was accepted on chain, so it is under these limits. Phase 1 measures the
+product's HCU below.
+
+## Phase 1: mock-mode measurements and Phase 2 estimates
+
+Source: `npm run phase1-gas`, which writes [`phase1-gas-mock.json`](phase1-gas-mock.json). It ran on the in-process mock FHEVM with the default solc profile (no optimizer) and the parameters fee 200 bps, cap 1,000 cUSDC, min payment 1 cUSDC, min real payers 3, publish every 3.
+
+- **HCU** comes from the plugin's `fhevm.computeTransactionHCU`, which prices each FHE operation in the receipt with Zama's HCU table. It is the same count the testnet `HCULimit` contract applies.
+- **Gas** is mock gas. Phase 0 showed mock gas is about 1.5× the real figure for FHE-heavy calls (submit: 1.01M mock vs 648k real). For finalize it is lower than real: 280k mock vs 390k real, because of the real KMS signature check.
+
+### Measured (mock)
+
+| Call | Mock gas | HCU | HCU depth | Limit check |
+| --- | ---: | ---: | ---: | --- |
+| `pay` (token `confidentialTransferAndCall` → checkout callback), first payer | 3,277,630 | 4,806,320 | 3,093,000 | 24% of 20M; depth 62% of 5M |
+| `pay`, repeat payer | 3,223,946 | 4,806,192 | 3,093,000 | same |
+| `submitReview`, payer's first review of this agent | 2,072,515 | 1,819,258 | 1,032,032 | 9%; depth 21% |
+| `submitReview`, repeat payer | 1,773,836 | 1,819,098 | 1,032,000 | same |
+| `requestPublish` (9 thresholds + payer threshold) | 2,318,582 | 5,248,220 | 662,932 | 26%; depth 13%. One transaction is enough, no split needed. |
+| `finalizePublish`, first post (`giveFeedback`) | 637,869 | 0 | 0 | — |
+| `finalizePublish`, re-post (`revokeFeedback` + `giveFeedback`) | 531,072 | 0 | 0 | — |
+| `finalizePublish`, band 0 (`InsufficientData`) | 266,098 | 0 | 0 | — |
+
+Deployment gas (mock; constructors do no FHE work, so this should be close to real):
+
+| Contract | Gas |
+| --- | ---: |
+| FeeVault | 215,214 |
+| ReviewCheckout | 1,922,243 |
+| ReviewBook | 2,336,146 |
+| ScorePublisher | 3,758,746 |
+| **Total** | **8,232,349** |
+
+Where the HCU goes:
+- **Payment.** The fee's `FHE.mulDiv` (1.92M) plus three token transfers (the payer's, the agent's and the vault's), each a balance check, select, sub and add. The longest chain of dependent operations (depth) is the payer transfer followed by `mulDiv` and the agent transfer.
+- **Review.** Clamping (min, max), `ge`, `min`, `select`, `sub`, a 64-bit `mul` for weight × score, three adds, plus `and`, `not`, `or` for the distinct-payer flag. The flag added about 49k HCU.
+- **Publish.** One 64-bit `mul` by 2 and nine `mul`s by k (about 3.3M together), nine `ge` comparisons, `sum`, `ge` and `select`.
+
+### Phase 2 estimates (BSC testnet, 0.1 gwei)
+
+The FHE-heavy rows are a range, from Phase 0's real/mock ratio (×0.64) up to the full mock figure. Finalize is mock gas plus Phase 0's observed extra cost for the real KMS check (+110k) and the real registry's first-client append (+80k).
+
+| Item | Gas estimate | tBNB at 0.1 gwei |
+| --- | ---: | ---: |
+| One payment | 2.1M – 3.3M | 0.00021 – 0.00033 |
+| One review | 1.2M – 2.1M | 0.00012 – 0.00021 |
+| One publish request | 1.5M – 2.3M | 0.00015 – 0.00023 |
+| One finalize (first post) | 0.65M – 0.83M | 0.000065 – 0.000083 |
+| One plain fresh-wallet `giveFeedback` for the sybil demo (Phase 0 estimate 175,794 + 21,000 funding) | 196,794 | 0.0000197 |
+| 20-wallet sybil demo | 3,935,880 | 0.00039 |
+| Deploy FeeVault + checkout + book + publisher (no optimizer) | 8.2M | 0.00082 |
+
+Example Phase 2 demo budget, using the upper ends:
+- deploy: 0.00082
+- 6 payments and 6 reviews (at least 3 distinct payers; 2 rounds need 2 × `PUBLISH_EVERY` reviews): 0.0032
+- 2 publish and finalize rounds: 0.00062
+- 20 sybil wallets: 0.00039
+
+That totals about **0.005 tBNB**. The deployer holds 0.0196 tBNB. Every testnet batch will still be estimated on chain and shown before sending.
