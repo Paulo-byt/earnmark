@@ -242,4 +242,4 @@ Honest conclusion: for a young agent with little honest volume, buying half a st
 | Band equals the plain-number model in every random scenario (count shown) | **PASS** | **200 scenarios, 258 band checks, 0 mismatches** (seed 20261230); hidden totals also equal. |
 | Privacy tests pass: no one decrypts what they shouldn't | **PASS** | 5 privacy tests and 4 distinct-payer tests pass, including the FeeVault test. |
 | Fee split exactly 98/2 | **PASS** | 13 fee tests: exact 98%/2% for every multiple of 50 units; the fee rounds down by less than 1 unit otherwise (approved). |
-| Pushed to GitHub, .env not tracked | *pending until the push below* | |
+| Pushed to GitHub, .env not tracked | **PASS** | Pushed `04b5955..a8176ef` to https://github.com/Paulo-byt/verified-spend-reviews (`main`). `git ls-tree -r origin/main` shows only `.env.example`. `git check-ignore -v .env` gives `.gitignore:5:*.env`. The key's value is in 0 tracked files and 0 history lines (checked without printing it). This report line was added in the next commit. |
