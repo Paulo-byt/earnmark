@@ -69,6 +69,116 @@
       "status": "success",
       "link": "https://testnet.bscscan.com/tx/0x88656c7495a15fb24aa753e0b305c269dfbdc4d69aa081d66d7e75f4549d6955",
       "at": "2026-12-30T17:55:47.210Z"
+    },
+    {
+      "label": "deploy FeeVault",
+      "hash": "0xc393d0d63246f0b87d200771ef8d2c1d0f82ed8a663746d608d225bae581cb1f",
+      "block": "151551534",
+      "gasUsed": "215214",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000215214",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xc393d0d63246f0b87d200771ef8d2c1d0f82ed8a663746d608d225bae581cb1f",
+      "at": "2026-12-30T19:46:10.130Z"
+    },
+    {
+      "label": "deploy ReviewCheckout",
+      "hash": "0xe97c25b11323ec94777e24456c2d88e22dfd7700d071122d459494a5de84a4ad",
+      "block": "151551540",
+      "gasUsed": "1922220",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.000192222",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xe97c25b11323ec94777e24456c2d88e22dfd7700d071122d459494a5de84a4ad",
+      "at": "2026-12-30T19:46:12.737Z"
+    },
+    {
+      "label": "deploy ReviewBook",
+      "hash": "0x757948745a7d072a72540b7f1c7e795e0781d4a11c02472346908850e441f4d5",
+      "block": "151551546",
+      "gasUsed": "2336135",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0002336135",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x757948745a7d072a72540b7f1c7e795e0781d4a11c02472346908850e441f4d5",
+      "at": "2026-12-30T19:46:15.435Z"
+    },
+    {
+      "label": "deploy ScorePublisher",
+      "hash": "0x85a3eef92ab2431fd92436855410af62d5dc034e8b9d7df3cec424ea5f1a88d7",
+      "block": "151551552",
+      "gasUsed": "3758723",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0003758723",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x85a3eef92ab2431fd92436855410af62d5dc034e8b9d7df3cec424ea5f1a88d7",
+      "at": "2026-12-30T19:46:18.091Z"
+    },
+    {
+      "label": "checkout.setReviewBook",
+      "hash": "0x2e05d3da02c308fb65ebe4626c37ba4f5fe1734e07f85019b631381d601d6676",
+      "block": "151551558",
+      "gasUsed": "45584",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000045584",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x2e05d3da02c308fb65ebe4626c37ba4f5fe1734e07f85019b631381d601d6676",
+      "at": "2026-12-30T19:46:20.816Z"
+    },
+    {
+      "label": "book.setScorePublisher",
+      "hash": "0x3de8ead48c0f1dcef9f2714ac8de3b7ca8fe1e51e21342141a00bcdcc89fec35",
+      "block": "151551564",
+      "gasUsed": "45606",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000045606",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x3de8ead48c0f1dcef9f2714ac8de3b7ca8fe1e51e21342141a00bcdcc89fec35",
+      "at": "2026-12-30T19:46:23.526Z"
+    },
+    {
+      "label": "token check: USDCMock.mint",
+      "hash": "0x11cbe91a928b4dd145e889fa869589da906a73a733a575f2b73a14ebe8caeff1",
+      "block": "151551657",
+      "gasUsed": "52575",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000052575",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x11cbe91a928b4dd145e889fa869589da906a73a733a575f2b73a14ebe8caeff1",
+      "at": "2026-12-30T19:47:05.636Z"
+    },
+    {
+      "label": "token check: USDCMock.approve",
+      "hash": "0xdb3e5727bcde2ae9d9c454660f79d86f9891594b55569e63bfd8f65aea9bfd36",
+      "block": "151551663",
+      "gasUsed": "46892",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000046892",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xdb3e5727bcde2ae9d9c454660f79d86f9891594b55569e63bfd8f65aea9bfd36",
+      "at": "2026-12-30T19:47:08.403Z"
+    },
+    {
+      "label": "token check: cUSDCMock.wrap",
+      "hash": "0x8985867ce3e0b2afa18833f42f59fbb9a7afa076c1fdd88abc03821aff384dd9",
+      "block": "151551670",
+      "gasUsed": "374961",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000374961",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x8985867ce3e0b2afa18833f42f59fbb9a7afa076c1fdd88abc03821aff384dd9",
+      "at": "2026-12-30T19:47:11.166Z"
+    },
+    {
+      "label": "token check: pay 1 cUSDC (cUSDCMock -> ReviewCheckout)",
+      "hash": "0x7d70ffe6c19e5855ae802a0e8de4b201d35567c229ba226dfbfb1a6ae03d744f",
+      "block": "151551751",
+      "gasUsed": "1831833",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001831833",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x7d70ffe6c19e5855ae802a0e8de4b201d35567c229ba226dfbfb1a6ae03d744f",
+      "at": "2026-12-30T19:47:48.145Z"
     }
   ],
   "probe": {
@@ -83,5 +193,75 @@
     "registerTx": "0x675cd516d61afcc42cd9dead13042d3b89469b0b515b4bdc3324f83377f0183c",
     "agentURIBytes": 613,
     "registrationFile": "docs/agent-registration.json"
+  },
+  "product": {
+    "token": "0xbD875FBC6048461f703691793049Da082CeF9e78",
+    "tokenKind": "cUSDCMock",
+    "deployer": "0x2C10309b391779D764e620e2eec2F0E8609ffA30",
+    "params": {
+      "feeBps": "200",
+      "cap": "1000000000",
+      "minPayment": "1000000",
+      "minReal": "3",
+      "publishEvery": "3"
+    },
+    "contracts": {
+      "FeeVault": {
+        "address": "0xc1a1dd6b2ee238c55055a0934b6ab6e0599362dd",
+        "deployTx": "0xc393d0d63246f0b87d200771ef8d2c1d0f82ed8a663746d608d225bae581cb1f",
+        "block": "151551534",
+        "args": [
+          "0xbD875FBC6048461f703691793049Da082CeF9e78"
+        ]
+      },
+      "ReviewCheckout": {
+        "address": "0x3b591acf2c6aaa95ae7e836669fbd88f9b29e4e9",
+        "deployTx": "0xe97c25b11323ec94777e24456c2d88e22dfd7700d071122d459494a5de84a4ad",
+        "block": "151551540",
+        "args": [
+          "0xbD875FBC6048461f703691793049Da082CeF9e78",
+          "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "0xc1a1dd6b2ee238c55055a0934b6ab6e0599362dd",
+          "200"
+        ]
+      },
+      "ReviewBook": {
+        "address": "0x49455cdb1eec9be6e77dc15f8d3c069b275650fe",
+        "deployTx": "0x757948745a7d072a72540b7f1c7e795e0781d4a11c02472346908850e441f4d5",
+        "block": "151551546",
+        "args": [
+          "0x3b591acf2c6aaa95ae7e836669fbd88f9b29e4e9",
+          "1000000000",
+          "1000000"
+        ]
+      },
+      "ScorePublisher": {
+        "address": "0x06c79919309ed4a5e96e18c5dc29077c919e9642",
+        "deployTx": "0x85a3eef92ab2431fd92436855410af62d5dc034e8b9d7df3cec424ea5f1a88d7",
+        "block": "151551552",
+        "args": [
+          "0x49455cdb1eec9be6e77dc15f8d3c069b275650fe",
+          "0x8004B663056A597Dffe9eCcC1965A193B7388713",
+          "0x8004A818BFB912233c491871b3d84c89A494BD9e",
+          "3",
+          "3"
+        ]
+      }
+    },
+    "wiring": {
+      "setReviewBook": "0x2e05d3da02c308fb65ebe4626c37ba4f5fe1734e07f85019b631381d601d6676",
+      "setScorePublisher": "0x3de8ead48c0f1dcef9f2714ac8de3b7ca8fe1e51e21342141a00bcdcc89fec35"
+    }
+  },
+  "tokenCheck": {
+    "mint": "0x11cbe91a928b4dd145e889fa869589da906a73a733a575f2b73a14ebe8caeff1",
+    "approve": "0xdb3e5727bcde2ae9d9c454660f79d86f9891594b55569e63bfd8f65aea9bfd36",
+    "wrap": "0x8985867ce3e0b2afa18833f42f59fbb9a7afa076c1fdd88abc03821aff384dd9",
+    "pay": "0x7d70ffe6c19e5855ae802a0e8de4b201d35567c229ba226dfbfb1a6ae03d744f",
+    "payGas": "1831833",
+    "receiptId": "1",
+    "receiptAmount": "1000000",
+    "balanceAfter": "1980000",
+    "result": "PASS: handles pass from cUSDCMock into ReviewCheckout"
   }
 }
