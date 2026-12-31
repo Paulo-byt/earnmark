@@ -1,6 +1,6 @@
 # Phase 2 report — one complete journey live on BSC testnet
 
-Status: **all on-chain work done; two gate items wait for the user's own checks** (browser journey, Vercel).
+Status: **complete. All 7 gate items PASS** (section 8). Live app: <https://verified-spend-reviews.vercel.app>.
 Functional only: plain screens with browser default styles. Design is Phase 3.
 
 ## 1. Deployed contracts (BSC testnet, chain 97)
@@ -53,7 +53,14 @@ Next.js + wagmi example). One agent page (`/` = demo agent, `/agent/<id>` = any 
 - Every contract call is **simulated before the wallet sees it**; errors are turned into plain sentences (e.g. "Receipt #2 was already used").
 
 Checked: `next build` clean; headless Edge render of the live page shows agent name, raw score 4.15 (35 entries, 33 clients) next to
-"3.5 to 4.0 stars, band 6 of 9", and the no-wallet state. Wallet flows: see gate item 2 (user check).
+"3.5 to 4.0 stars, band 6 of 9", and the no-wallet state.
+
+**The user's own journey** (normal browser, MetaMask, test account 0xCe04D02ab63131809454CabE94Fd7D4f6f14Ee5f, on the Vercel deployment):
+connect ✓, get test cUSDC ✓, decrypt balance ✓, pay ✓ (receipt #18), review ✓, publish ✓, new band shown 3.5–4.0★; no errors.
+Confirmed on chain: receipt #18 payer = that account, agent 3524, used = true; the account sent exactly 7 transactions (mint, approve,
+wrap, pay, review, requestPublish, finalizePublish) and used 0.000463 tBNB of the 0.0008 sent to it; ScorePublisher
+`lastPublishedCount` 14 → 17, pending band cleared, `liveFeedbackIndex` 4 → 5 (a fifth band posting), `publishedBand` = 6.
+(The public RPC refuses `eth_getLogs` even over 500 blocks, so the publish was confirmed from contract state rather than events.)
 
 ## 4. Evaluation (full table with tx links: [`docs/eval/results.md`](eval/results.md))
 
@@ -106,10 +113,11 @@ Problems met and fixed (no transaction reverted on chain in Phase 2):
 | Evaluation S1–S5 incl. 20 sybils (134 txs, customers' own gas, leftovers swept back) | 0.005593 |
 | Dust left in 20 sybil wallets (5% gas margin, not worth sweeping) | 0.000023 |
 | Two helper customers | 0.000646 |
-| Sent to the user's browser-test wallet (its gas for the journey) | 0.000802 |
+| Sent to the user's browser-test wallet (its gas for the journey; it used 0.000463, 0.000337 is still in that wallet) | 0.000802 |
 | **Total Phase 2** | **0.008179 of the 0.012 budget** |
 
-Deployer balance: 0.0196116 at the start → **0.0114323 tBNB now** (0.0038 of the budget unused, kept for the demo recording).
+Deployer balance: 0.0196116 at the start → **0.0114323 tBNB now** (0.0038 of the budget unused, kept for the demo recording;
+the browser-test wallet also still holds 0.000337 tBNB, enough for about one more pay + review).
 Measured gas: pay ≈ 1.79M, encrypted review ≈ 0.96M, wrap ≈ 0.39M, requestPublish ≈ 0.76–0.78M, finalizePublish ≈ 0.65–0.74M,
 raw giveFeedback ≈ 0.17–0.19M. Real FHE gas came in at 0.5–0.95× of the Phase 1 mock numbers (review is about half).
 
@@ -117,7 +125,8 @@ raw giveFeedback ≈ 0.17–0.19M. Real FHE gas came in at 0.5–0.95× of the P
 
 - **Public RPC lag**: reads can be a block behind for a few seconds. The app re-reads on "Refresh" and after each action; a dedicated RPC
   (e.g. a free provider key) would remove it. Never a key in the frontend: use a key-less public endpoint or a server-side proxy.
-- **Browser encryption speed on phones** (single-threaded WASM): measured in the user's phone check (gate 6). COOP/COEP would enable threads
+- **Wallet actions on a phone are untested**: the phone check confirmed the page loads; connecting and paying from the MetaMask app's
+  browser (single-threaded WASM encryption on a phone CPU) should be tried before the demo recording. COOP/COEP would enable threads
   but can break wallets' in-app browsers.
 - **cUSDCMock is owned and pausable by the Zama DAO.** Fallback token is ready (section 2).
 - **Wash trading is priced, not blocked**: 3 × 1,000 cUSDC moved the band 2 → 6 for 60 cUSDC in fees. A higher fee, a smaller cap, or
@@ -133,9 +142,9 @@ raw giveFeedback ≈ 0.17–0.19M. Real FHE gas came in at 0.5–0.95× of the P
 | Gate | Status | Evidence |
 |---|---|---|
 | All contracts deployed and source-verified on BSC testnet | **PASS** | Section 1: 4 × Sourcify `exact_match` (API `match/creationMatch/runtimeMatch = exact_match`) |
-| I can complete get cUSDC → pay → review → publish myself in a normal browser | **PENDING (user)** | Wallet 0xCe04…Ee5f funded with 0.0008 tBNB; 2 helper reviews in place so the user's review makes 3 new |
+| I can complete get cUSDC → pay → review → publish myself in a normal browser | **PASS** | User report: every step ✓, no errors, band shown 3.5–4.0★. On chain: receipt #18 paid and used by 0xCe04…Ee5f; 7 txs from that account; `lastPublishedCount` 17, `liveFeedbackIndex` 5, `publishedBand` 6 (section 3) |
 | Sybil flood raised the raw score while our band stayed the same | **PASS** | Raw 3.66 → 4.69 (6 → 26 entries), band 7 → 7, reviews 5 → 5 |
 | Three new 2-star paying customers moved our band down | **PASS** | Band 7 → 5, [publish tx](https://testnet.bscscan.com/tx/0xb0117d29d179e37b9babdcc2f9c13adc40893ecbed87bd6e062a73f9be157bf4) |
 | Evaluation table exists with real testnet results (mock-only items labelled) | **PASS** | `docs/eval/results.md`, all rows on testnet, none mock-only |
-| App deployed on Vercel and works in an incognito window and on my phone | **PENDING (user)** | Steps in `docs/DEPLOY_VERCEL.md`; no environment variables needed |
+| App deployed on Vercel and works in an incognito window and on my phone | **PASS** | <https://verified-spend-reviews.vercel.app> (HTTP 200, no environment variables). User report: incognito ✓, phone: page loads ✓. Wallet actions on the phone were not tried (open risk, section 7) |
 | Spent within the 0.012 tBNB budget; generated keys not in git | **PASS** | 0.008179 tBNB spent. `git check-ignore -v .keys/bscTestnet-wallets.json` → `.gitignore:58:.keys/`; 0 tracked files and 0 commits in the whole history touch `.keys/` or `*.keys.json`; the key file (35 wallets) exists only locally |

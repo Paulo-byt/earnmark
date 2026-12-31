@@ -674,6 +674,16 @@
       "rawClients": 33,
       "publishedBand": 6,
       "reviewCount": 16
+    },
+    {
+      "label": "after user browser journey",
+      "at": "2026-12-31T00:24:59.424Z",
+      "block": "151588634",
+      "rawAverage": 4.15,
+      "rawEntries": 35,
+      "rawClients": 33,
+      "publishedBand": 6,
+      "reviewCount": 17
     }
   ],
   "txs": [
