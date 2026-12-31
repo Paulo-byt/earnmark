@@ -21,7 +21,9 @@ const CYCLE_MS = 4600;
 const ROW_H = 58;
 
 type StageItem = Extract<FeedItem, { kind: 'review' } | { kind: 'unpaid' }>;
-type Live = { item: StageItem; uid: number; phase: 'idle' | 'enter' | 'leave' };
+// idle/enter: visible; leave: fading out in place; hidden: the one spare row kept just below the last slot, so
+// when a REJECTED row leaves, the spare slides up into the gap and the feed always shows SLOTS real rows.
+type Live = { item: StageItem; uid: number; phase: 'idle' | 'enter' | 'leave' | 'hidden' };
 
 /** Real events, interleaved two reviews to one unpaid post so the replay shows both outcomes. */
 function buildSequence(): StageItem[] {
@@ -71,8 +73,10 @@ function HeroVisual() {
   const allowed = useMotionAllowed();
   const seq = useMemo(buildSequence, []);
   const uid = useRef(0);
-  const [rows, setRows] = useState<Live[]>(() => seq.slice(0, SLOTS).map((item) => ({ item, uid: uid.current++, phase: 'idle' })));
-  const cursor = useRef(SLOTS);
+  const [rows, setRows] = useState<Live[]>(() =>
+    seq.slice(0, SLOTS + 1).map((item, i) => ({ item, uid: uid.current++, phase: i < SLOTS ? 'idle' : 'hidden' })),
+  );
+  const cursor = useRef(SLOTS + 1);
   const visualRef = useRef<HTMLDivElement>(null);
   const sealRef = useRef<HTMLDivElement>(null);
   const sparkRef = useRef<HTMLSpanElement>(null);
@@ -140,11 +144,12 @@ function HeroVisual() {
       const id = uid.current++;
       setRows((prev) => {
         const keep = prev.filter((p) => p.phase !== 'leave');
-        const next: Live[] = [{ item, uid: id, phase: 'enter' }, ...keep.map((p) => ({ ...p, phase: 'idle' as const }))];
-        return next.map((p, i) => (i >= SLOTS ? { ...p, phase: 'leave' } : p));
+        // new row on top; the row pushed past the last slot becomes the hidden spare; older rows drop off
+        return [{ item, uid: id, phase: 'enter' as const }, ...keep]
+          .slice(0, SLOTS + 1)
+          .map((p, i) => (i === 0 ? p : { ...p, phase: i < SLOTS ? ('idle' as const) : ('hidden' as const) }));
       });
       timers.push(
-        window.setTimeout(() => setRows((prev) => prev.filter((p, i) => i < SLOTS || p.phase !== 'leave')), 520),
         window.setTimeout(() => {
           const el = rowRefs.current.get(id);
           if (!el) return;
@@ -157,14 +162,24 @@ function HeroVisual() {
             );
             shake.onfinish = () => {
               setRows((prev) => prev.map((p) => (p.uid === id ? { ...p, phase: 'leave' } : p)));
-              timers.push(window.setTimeout(() => setRows((prev) => prev.filter((p) => p.uid !== id)), 460));
+              // once it has faded, drop it: rows below move up and the hidden spare comes back into view
+              timers.push(
+                window.setTimeout(
+                  () => setRows((prev) => prev.filter((p) => p.uid !== id).map((p, i) => (p.phase === 'hidden' && i < SLOTS ? { ...p, phase: 'idle' } : p))),
+                  460,
+                ),
+              );
             };
           }
         }, 620),
       );
     };
-    const first = window.setTimeout(tick, 1400);
-    const iv = window.setInterval(tick, CYCLE_MS);
+    // first event after 1.4 s, then one every CYCLE_MS, evenly spaced
+    let iv = 0;
+    const first = window.setTimeout(() => {
+      tick();
+      iv = window.setInterval(tick, CYCLE_MS);
+    }, 1400);
     return () => {
       window.clearTimeout(first);
       window.clearInterval(iv);
@@ -190,7 +205,13 @@ function HeroVisual() {
             const y = i * ROW_H;
             const weighted = r.item.kind === 'review';
             return (
-              <li key={r.uid} className={s.feedSlot} style={{ transform: `translate3d(0, ${y}px, 0)` }} data-phase={r.phase}>
+              <li
+                key={r.uid}
+                className={s.feedSlot}
+                style={{ transform: `translate3d(0, ${y}px, 0)` }}
+                data-phase={r.phase}
+                aria-hidden={r.phase === 'hidden' || r.phase === 'leave' || undefined}
+              >
                 <div
                   className={`${s.feedRow} ${weighted ? '' : s.feedRowBad}`}
                   ref={(el) => {

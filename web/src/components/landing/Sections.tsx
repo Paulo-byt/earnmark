@@ -425,9 +425,10 @@ export function Integrate() {
             <li>The band moves in half-star steps, so it never exposes a single customer’s rating.</li>
           </ul>
         </div>
-        <details className={s.code} data-reveal>
-          <summary className={s.codeSummary}>Show the call</summary>
-          <pre className={s.pre}>
+        <details className={s.code} data-reveal open>
+          <summary className={s.codeSummary}>The call</summary>
+          {/* scrolls sideways on narrow screens, so it must be reachable by keyboard */}
+          <pre className={s.pre} tabIndex={0} aria-label="Example code: read the Earnmark band from the ERC-8004 Reputation Registry">
             <code>{SNIPPET}</code>
           </pre>
           <button

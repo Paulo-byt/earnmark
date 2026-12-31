@@ -3,9 +3,8 @@
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: color-mix(in oklch, var(--bg) 86%, transparent);
-  backdrop-filter: blur(14px) saturate(1.2);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  /* opaque: page text must never show through behind the nav buttons (and no costly backdrop blur on phones) */
+  background-color: var(--bg);
   border-bottom: 1px solid var(--hairline);
   padding-top: env(safe-area-inset-top);
 }

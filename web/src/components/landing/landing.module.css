@@ -236,12 +236,25 @@
 .feedSlot[data-phase='enter'] .feedRow {
   animation: rowIn 420ms var(--ease-out) both;
 }
-.feedSlot[data-phase='leave'] .feedRow {
+.feedSlot[data-phase='leave'] .feedRow,
+.feedSlot[data-phase='hidden'] .feedRow {
   opacity: 0;
   transform: translate3d(10px, 0, 0);
   transition:
     opacity 420ms var(--ease-out),
     transform 420ms var(--ease-out);
+}
+/* the spare row fading back in after a REJECTED row leaves */
+.feedSlot[data-phase='idle'] .feedRow {
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+.feedSlot[data-phase='hidden'] {
+  visibility: hidden;
+  transition:
+    transform 460ms var(--ease-out),
+    visibility 0s 420ms;
 }
 .feedWho {
   grid-area: who;
