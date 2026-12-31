@@ -79,17 +79,17 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
               {loading ? (
                 <span className={s.sealSpace} aria-hidden="true" />
               ) : (
-                <Seal compact band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} centerRef={centerRef} ringRef={ringRef} />
+                <Seal compact label="★ out of 5" band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} centerRef={centerRef} ringRef={ringRef} />
               )}
             </div>
             <p className={s.scoreNote}>
               {loading ? (
                 <span className={s.skel} aria-hidden="true">
-                  Paying customers only, weighted by sealed spend (capped at 1000 cUSDC per payer). 17 reviews so far.
+                  Paying customers only, weighted by sealed spend (at most 1000 cUSDC each). 17 reviews so far.
                 </span>
               ) : range ? (
                 <>
-                  Paying customers only, weighted by sealed spend (capped at {Number(PARAMS.capPerPayer) / 1e6} cUSDC per payer).{' '}
+                  Paying customers only, weighted by sealed spend (at most {Number(PARAMS.capPerPayer) / 1e6} cUSDC each).{' '}
                   <span className="tnum">{d!.reviewCount.toString()}</span> reviews so far.
                 </>
               ) : (

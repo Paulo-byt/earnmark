@@ -74,11 +74,10 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
-.compact .sealLabel {
-  display: none;
-}
+/* a parent may set --seal-band to make the band the loudest number around it */
 .compact .sealBand {
-  font-size: calc(var(--seal, 200px) * 0.17);
+  font-size: var(--seal-band, calc(var(--seal, 200px) * 0.17));
+  letter-spacing: -0.02em;
 }
 /* larger ring letters on small seals, so the ring stays readable (the path length is fixed; spacing adapts) */
 .compact .sealText {

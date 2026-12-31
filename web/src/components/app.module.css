@@ -171,14 +171,15 @@
 }
 /* the verified band leads: the hallmark carries its value */
 .scoreCardVerified {
-  --seal: 184px;
+  --seal: 216px;
+  --seal-band: calc(var(--seal) * 0.167); /* louder than the raw average next to it */
   display: flex;
   flex-direction: column;
 }
+/* level, so the band reads straight; the ring text still turns around it */
 .cardSeal {
   align-self: center;
-  margin: 6px 0 18px;
-  transform: rotate(-6deg);
+  margin: 0 0 14px;
 }
 .sealSpace {
   display: block;
@@ -190,7 +191,7 @@
 }
 @media (max-width: 479px) {
   .scoreCardVerified {
-    --seal: 168px;
+    --seal: 200px;
   }
 }
 .scoreGap {
@@ -222,7 +223,8 @@
 .scoreValue {
   margin: 0 0 10px !important;
   font-family: var(--font-display);
-  font-size: clamp(40px, 7vw, 56px);
+  /* the raw average is context: it stays quieter than the verified band in the seal */
+  font-size: clamp(30px, 3vw, 34px);
   font-weight: 500;
   line-height: 1;
 }
@@ -235,6 +237,7 @@
 .scoreNote {
   color: var(--muted);
   font-size: 15px;
+  text-wrap: pretty;
 }
 
 /* ---------- journey panels ---------- */

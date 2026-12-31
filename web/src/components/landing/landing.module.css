@@ -605,7 +605,8 @@
 }
 .proofRow {
   display: grid;
-  grid-template-columns: 110px 130px minmax(0, 1fr) 150px auto;
+  /* fixed outer columns: every row lines up, whatever its link says (View tx / View payer) */
+  grid-template-columns: 110px 130px minmax(0, 1fr) 150px 96px;
   align-items: center;
   gap: 16px;
   min-height: 56px;
@@ -648,6 +649,7 @@
 .proofWhen {
   color: var(--muted);
   font-size: 13px;
+  text-align: right;
 }
 .proofLink {
   display: inline-flex;
@@ -658,6 +660,7 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  justify-self: end;
 }
 .proofLink:hover {
   text-decoration: underline;
@@ -862,7 +865,7 @@
     border-top: 1px solid var(--hairline);
   }
   .proofRow {
-    grid-template-columns: 100px 120px minmax(0, 1fr) auto;
+    grid-template-columns: 100px 120px minmax(0, 1fr) 96px;
     row-gap: 0;
   }
   .proofStatus,
@@ -876,6 +879,7 @@
     grid-column: 3;
     grid-row: 2;
     font-size: 12.5px;
+    text-align: left;
   }
 }
 @media (max-width: 899px) {

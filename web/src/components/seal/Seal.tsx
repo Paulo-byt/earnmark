@@ -12,6 +12,7 @@ export function Seal({
   band,
   words,
   compact = false,
+  label,
   className,
   sealRef,
   ringRef,
@@ -23,6 +24,8 @@ export function Seal({
   words: string;
   /** small seals (on cards) show the band only: the label wouldn't fit, and the card names it already */
   compact?: boolean;
+  /** the small line under the band; compact seals show it only when one is given */
+  label?: string;
   className?: string;
   sealRef?: React.Ref<HTMLDivElement>;
   ringRef?: React.Ref<SVGCircleElement>;
@@ -55,9 +58,11 @@ export function Seal({
         <span className={`${s.sealBand} tnum`} aria-hidden="true">
           {band ?? 'Soon'}
         </span>
-        <span className={s.sealLabel} aria-hidden="true">
-          ★ Verified band
-        </span>
+        {!compact || label ? (
+          <span className={s.sealLabel} aria-hidden="true">
+            {label ?? '★ Verified band'}
+          </span>
+        ) : null}
         <span className="sr-only">Earnmark verified band: {words}.</span>
       </div>
     </div>
