@@ -151,7 +151,8 @@
   text-wrap: balance;
 }
 .agentDesc {
-  max-width: 40em;
+  max-width: 34em; /* other agents' descriptions can be long: keep about 70 characters a line */
+  text-wrap: balance; /* even lines, no stray last words */
   color: var(--muted);
   font-size: 18px;
 }
@@ -258,9 +259,10 @@
 .panel[data-done] {
   border-color: color-mix(in oklch, var(--good) 40%, transparent);
 }
+/* readable measure in wide panels: at most about 70 characters a line (VF-4, RS-4; measured) */
 .panel > p,
 .panel > div > p {
-  max-width: 44em;
+  max-width: 30em;
 }
 .panel :global(.btn) {
   white-space: normal;

@@ -813,7 +813,7 @@
 }
 .creditsText {
   margin: 0;
-  max-width: 38em;
+  max-width: 30em; /* at most about 70 characters a line (VF-4) */
   color: var(--muted);
 }
 .creditsSub {
