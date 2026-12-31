@@ -3,9 +3,11 @@
 Still frames of the landing's motion, captured on 2026-12-31 in headless Microsoft Edge from a local production
 build. The number after the index is the time in milliseconds since capture started.
 
-- `cycle-desk-*.png`: 26 frames, about 9.5 s of the hero signature cycle at 1440 px (dark theme): a WEIGHTED
+- `cycle-desk-*.png`: 32 frames, about 9.5 s of the hero signature cycle at 1440 px (dark theme): a WEIGHTED
   feed row sends a gold spark into the seal, which stamps and brightens; a REJECTED row shakes and fades out.
-- `cycle-phone-*.png`: 21 frames of the same cycle at 390 px.
+- `cycle-phone-*.png`: 28 frames of the same cycle at 390 px.
+- `cycle-trace/`: the cycle measured every 50 ms for 14 s (desktop, phone, reduced motion, paused): when each row
+  lands, the spark's closest distance to the seal centre (0–2 px), the stamp, and how many rows are shown.
 - `theme-switch/`: the theme switch, paused with the Web Animations API at 0%, 50% and 100%, in both directions,
   plus the test logs. The switch is one hard-edged top-to-bottom wipe (280 ms, View Transitions API): above the
   edge is the complete new theme, below it the complete old one, and no pixel is ever a blend of the two.
