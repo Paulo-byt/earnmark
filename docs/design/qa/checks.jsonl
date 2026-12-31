@@ -7,7 +7,7 @@
 {"check":"landing-keyboard","stops":29,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
 {"check":"agent-keyboard","stops":28,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
 {"check":"landing-reduced-motion=true","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":0,"runningAnimations":0,"motionToggleShown":false}
-{"check":"landing-reduced-motion=false","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":22,"runningAnimations":8,"motionToggleShown":true}
+{"check":"landing-reduced-motion=false","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":22,"runningAnimations":9,"motionToggleShown":true}
 {"check":"pause-motion","motion":"paused","pressed":"true","rowsShownWhilePaused":4,"feedFrozen":true,"before":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W","after":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
 {"check":"theme-memory","switchedTo":"light","onOtherPageAfterReload":"light","themeColorMeta":"#f6f2ea"}
-{"done":true,"seconds":80,"consoleErrors":[]}
+{"done":true,"seconds":78,"consoleErrors":[]}

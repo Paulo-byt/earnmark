@@ -1,13 +1,8 @@
-{"job":"landing-light-1440","ok":true,"attempt":1,"ms":11890,"at":"16.8s","files":["landing-light-1440-fold.png","landing-light-1440.png"],"overflowX":false,"h":6565,"dsf":1}
-{"job":"landing-light-768","ok":true,"attempt":1,"ms":7911,"at":"24.7s","files":["landing-light-768-fold.png","landing-light-768.png"],"overflowX":false,"h":8160,"dsf":1}
-{"job":"landing-light-375","ok":true,"attempt":1,"ms":7116,"at":"31.8s","files":["landing-light-375-fold.png","landing-light-375.png"],"overflowX":false,"h":10690,"dsf":1}
-{"job":"landing-dark-1440","ok":true,"attempt":1,"ms":8156,"at":"40.0s","files":["landing-dark-1440-fold.png","landing-dark-1440.png"],"overflowX":false,"h":6565,"dsf":1}
-{"job":"landing-dark-768","ok":true,"attempt":1,"ms":7278,"at":"47.2s","files":["landing-dark-768-fold.png","landing-dark-768.png"],"overflowX":false,"h":8160,"dsf":1}
-{"job":"landing-dark-375","ok":true,"attempt":1,"ms":7040,"at":"54.3s","files":["landing-dark-375-fold.png","landing-dark-375.png"],"overflowX":false,"h":10690,"dsf":1}
-{"job":"agent-light-1440","ok":true,"attempt":1,"ms":6953,"at":"61.2s","files":["agent-light-1440-fold.png","agent-light-1440.png"],"overflowX":false,"h":2194,"dsf":1}
-{"job":"agent-light-768","ok":true,"attempt":1,"ms":5184,"at":"66.4s","files":["agent-light-768-fold.png","agent-light-768.png"],"overflowX":false,"h":2799,"dsf":1}
-{"job":"agent-light-375","ok":true,"attempt":1,"ms":6067,"at":"72.5s","files":["agent-light-375-fold.png","agent-light-375.png"],"overflowX":false,"h":3789,"dsf":2}
-{"job":"agent-dark-1440","ok":true,"attempt":1,"ms":5373,"at":"77.9s","files":["agent-dark-1440-fold.png","agent-dark-1440.png"],"overflowX":false,"h":2194,"dsf":1}
-{"job":"agent-dark-768","ok":true,"attempt":1,"ms":5103,"at":"83.0s","files":["agent-dark-768-fold.png","agent-dark-768.png"],"overflowX":false,"h":2799,"dsf":1}
-{"job":"agent-dark-375","ok":true,"attempt":1,"ms":5073,"at":"88.0s","files":["agent-dark-375-fold.png","agent-dark-375.png"],"overflowX":false,"h":3789,"dsf":2}
-{"done":true,"total":"88.0s","consoleErrors":[]}
+{"job":"landing-light-1440","ok":true,"attempt":1,"ms":8963,"at":"10.6s","files":["landing-light-1440-fold.png","landing-light-1440.png"],"overflowX":false,"h":6565,"dsf":1}
+{"job":"landing-light-768","ok":true,"attempt":1,"ms":7470,"at":"18.1s","files":["landing-light-768-fold.png","landing-light-768.png"],"overflowX":false,"h":8160,"dsf":1}
+{"job":"landing-light-375","ok":true,"attempt":1,"ms":27211,"at":"45.3s","files":["landing-light-375-fold.png","landing-light-375.png"],"overflowX":false,"h":10690,"dsf":1}
+{"job":"landing-dark-1440","ok":true,"attempt":1,"ms":7898,"at":"53.2s","files":["landing-dark-1440-fold.png","landing-dark-1440.png"],"overflowX":false,"h":6565,"dsf":1}
+{"job":"landing-dark-768","ok":false,"attempt":1,"ms":25245,"at":"78.5s","error":"chain data still loading after 25 s"}
+{"job":"landing-dark-768","ok":true,"attempt":2,"ms":8568,"at":"88.9s","files":["landing-dark-768-fold.png","landing-dark-768.png"],"overflowX":false,"h":8160,"dsf":1}
+{"job":"landing-dark-375","ok":true,"attempt":1,"ms":8047,"at":"96.9s","files":["landing-dark-375-fold.png","landing-dark-375.png"],"overflowX":false,"h":10690,"dsf":1}
+{"done":true,"total":"96.9s","consoleErrors":[]}
