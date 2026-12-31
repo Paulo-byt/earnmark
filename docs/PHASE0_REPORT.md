@@ -1,4 +1,4 @@
-# Phase 0 report: Verified-Spend Agent Reviews
+# Phase 0 report: Earnmark (then named Verified-Spend Agent Reviews)
 
 BNB Privacy Hackathon, Zama track. BSC testnet (chain 97). Completed 30 Dec 2026.
 

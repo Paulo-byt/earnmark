@@ -1,7 +1,7 @@
 {
-  "name": "verified-spend-reviews",
+  "name": "earnmark",
   "version": "0.0.0",
-  "description": "Hardhat v3 based template for developing FHEVM Solidity smart contracts",
+  "description": "Earnmark: only paying customers leave a mark. Spend-weighted, FHE-sealed reviews for ERC-8004 agents (contracts, tests, BSC testnet scripts). Built on the Zama FHEVM Hardhat template.",
   "private": true,
   "license": "BSD-3-Clause-Clear",
   "type": "module",

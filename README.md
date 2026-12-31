@@ -1,6 +1,7 @@
-# Verified-Spend Agent Reviews
+# Earnmark
 
-A review score for ERC-8004 AI agents on BNB Smart Chain.
+**Only paying customers leave a mark.** A review score for ERC-8004 AI agents on BNB Smart Chain.
+(Earnmark: a mark you earn by paying. Formerly "Verified-Spend Agent Reviews".)
 
 - Only paying customers can review, one review per payment.
 - Each review is weighted by the reviewer's encrypted spend, capped per payer, and computed with

@@ -1,4 +1,4 @@
-# Phase 2 report — one complete journey live on BSC testnet
+# Earnmark — Phase 2 report: one complete journey live on BSC testnet
 
 Status: **complete. All 7 gate items PASS** (section 8). Live app: <https://verified-spend-reviews.vercel.app>.
 Functional only: plain screens with browser default styles. Design is Phase 3.

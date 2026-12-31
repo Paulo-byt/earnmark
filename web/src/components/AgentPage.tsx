@@ -23,7 +23,7 @@ export function AgentPage({ agentId }: { agentId: string }) {
   return (
     <main>
       <p>
-        Verified-Spend Agent Reviews — BNB Smart Chain testnet. Test money only.{' '}
+        <strong>Earnmark</strong> — only paying customers leave a mark. BNB Smart Chain testnet. Test money only.{' '}
         {id !== DEMO_AGENT_ID ? <a href="/">Go to the demo agent</a> : null}
       </p>
       <AgentHeader agentId={id} />

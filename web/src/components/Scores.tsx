@@ -42,7 +42,7 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
         <thead>
           <tr>
             <th>Raw ERC-8004 score</th>
-            <th>Verified-spend score</th>
+            <th>Earnmark verified band</th>
           </tr>
         </thead>
         <tbody>

@@ -1,4 +1,4 @@
-# Phase 1 report: product contracts in mock mode
+# Earnmark — Phase 1 report: product contracts in mock mode
 
 **Status: complete.**
 - Local mock mode only: no testnet transaction was sent in Phase 1.

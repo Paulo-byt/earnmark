@@ -1,8 +1,8 @@
 {
-  "name": "verified-spend-reviews-web",
+  "name": "earnmark-web",
   "version": "0.0.0",
   "private": true,
-  "description": "Functional Phase 2 web app for Verified-Spend Agent Reviews (BSC testnet). No styling yet.",
+  "description": "Earnmark web app (BSC testnet): only paying customers leave a mark.",
   "scripts": {
     "dev": "next dev -p 3000",
     "build": "next build",

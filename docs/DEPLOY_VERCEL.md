@@ -1,7 +1,10 @@
-# Put the web app online with Vercel (free)
+# Earnmark — put the web app online with Vercel (free)
 
 The app lives in the `web/` folder of the GitHub repo. Vercel builds it from GitHub and gives it a public
 address like `https://verified-spend-reviews.vercel.app`. Every later push to `main` updates it automatically.
+
+The GitHub repo was renamed from `verified-spend-reviews` to `earnmark` in Phase 3. Vercel follows the rename
+automatically; the existing project and its `verified-spend-reviews.vercel.app` address keep working.
 
 **No secrets are involved.** The app needs no environment variables: the contract addresses and ABIs are public
 and already in `web/src/generated/deployment.ts`. Never add a private key, or anything named like one, to Vercel.
@@ -10,9 +13,9 @@ Everything that signs runs in the visitor's own MetaMask.
 ## Your steps (about 5 minutes)
 
 1. Open <https://vercel.com/signup> and choose **Continue with GitHub**. Sign in with the GitHub account that owns
-   `Paulo-byt/verified-spend-reviews`. Pick the free **Hobby** plan if asked.
+   `Paulo-byt/earnmark`. Pick the free **Hobby** plan if asked.
 2. On the Vercel dashboard, click **Add New…** (top right) → **Project**.
-3. Under **Import Git Repository**, find `verified-spend-reviews` and click **Import**.
+3. Under **Import Git Repository**, find `earnmark` and click **Import**.
    If it is not listed, click **Adjust GitHub App Permissions**, allow Vercel to see that repository, and come back.
 4. On the **Configure Project** screen:
    - **Root Directory**: click **Edit**, choose the `web` folder, click **Continue**. *(This is the one setting that matters.)*

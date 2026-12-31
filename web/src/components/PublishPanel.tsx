@@ -92,7 +92,7 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
 
   return (
     <section>
-      <h2>Publish the verified-spend score</h2>
+      <h2>Publish the Earnmark verified band</h2>
       <p>
         Anyone can do this. Only a coarse band (half-star steps) is ever decrypted; individual scores, amounts and weights stay encrypted. A new
         publish needs {PARAMS.publishEvery.toString()} new reviews since the last one.

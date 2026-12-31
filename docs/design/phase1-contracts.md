@@ -1,4 +1,4 @@
-# Phase 1 contracts: design
+# Earnmark — Phase 1 contracts: design
 
 Four contracts on the Zama FHEVM (BSC testnet in Phase 2, local mock in Phase 1):
 
