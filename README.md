@@ -17,9 +17,15 @@ Built for the BNB Privacy Hackathon, Zama track ("Confidential Onchain Finance")
 encrypt -> compute on ciphertexts -> public decryption with Zama's KMS proof -> ERC-8004 feedback
 ```
 
-**Phase 1** builds the product contracts and tests them in local mock mode; nothing has been deployed
-yet. It is complete; the results are in [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) and the
-design is in [`docs/design/phase1-contracts.md`](docs/design/phase1-contracts.md).
+**Phase 1** builds the product contracts and tests them in local mock mode. It is complete; the
+results are in [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) and the design is in
+[`docs/design/phase1-contracts.md`](docs/design/phase1-contracts.md).
+
+**Phase 2** deploys the contracts to BSC testnet (source-verified on Sourcify), registers the demo
+agent 3524 "Kestrel Trend Agent (demo)", adds a plain functional web app (`web/`), and runs the
+evaluation on testnet: results in [`docs/eval/results.md`](docs/eval/results.md), report in
+[`docs/PHASE2_REPORT.md`](docs/PHASE2_REPORT.md), hosting steps in
+[`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
 
 ## Layout
 
@@ -36,7 +42,9 @@ design is in [`docs/design/phase1-contracts.md`](docs/design/phase1-contracts.md
 | `test/EncryptedProbe.ts`                    | Phase 0 mock-mode tests                                        |
 | `scripts/bsc/`                              | BSC testnet scripts                |
 | `deployments/bscTestnet.json`               | Testnet addresses and transactions |
-| `docs/`                                     | Report, gas log, notes             |
+| `deployments/eval.json`                     | Evaluation state: customers, receipts, tx hashes (no keys) |
+| `web/`                                      | Next.js app (wagmi + Zama SDK in the browser), deployable on Vercel |
+| `docs/`                                     | Reports, evaluation results, gas log, notes |
 
 ## Commands
 
@@ -50,19 +58,32 @@ npm run env:check                          # is the key in .env usable? (never p
 
 npm run bsc:check-registries               # read-only
 npm run bsc:check-cusdc                    # read-only
-npm run bsc:deploy-probe -- --dry-run      # estimate only
-npm run bsc:deploy-probe                   # 1 transaction
-npm run bsc:register-agent                 # 1 transaction
-npm run bsc:probe-run -- --a 1500 --b 1000 # 3 transactions (submit, finalize, post)
 npm run bsc:read-registry                  # read-only
-npm run bsc:estimate-extras                # read-only
+npm run bsc:show-demo-agent                # read-only: the demo agent as stored on chain
+npm run bsc:snapshot -- "label"            # read-only: raw score, our band, review count
+npm run bsc:eval-checks                    # rule-breaking simulations + privacy refusals (no transactions)
+npm run bsc:eval-report                    # writes docs/eval/results.md (no transactions)
+
+# These send transactions ONLY with --yes; without it they print the batch and its cost.
+npm run bsc:deploy-product -- --yes        # FeeVault, ReviewCheckout, ReviewBook, ScorePublisher + wiring
+npm run bsc:token-check -- --yes           # one real cUSDCMock payment through the checkout
+npm run bsc:register-agent -- --yes        # the demo agent
+npm run bsc:customers -- s1 --yes          # a plan from scripts/bsc/eval-plan.ts
+npm run bsc:sybil -- --count 20 --yes      # sybil flood of raw ERC-8004 feedback
+npm run bsc:publish -- s1 --yes            # request -> public decrypt -> finalize
+
+npm run export-web                         # copy addresses + ABIs into web/src/generated/
+cd web; npm install; npm run dev           # the app on http://localhost:3000
 ```
 
 Every testnet script:
 
-- prints the balance and the estimated cost first;
+- prints the balance, the estimated cost and the Phase 2 budget line first, and sends only with `--yes`;
 - aborts if the balance is below the estimate plus a 30% margin;
 - test-runs each transaction off-chain (`eth_call`) before sending it.
+
+Generated test wallets (customers, sybils) keep their keys only in `.keys/` (git-ignored; the scripts
+refuse to write a key unless `git check-ignore` confirms it).
 
 ## Secrets
 
