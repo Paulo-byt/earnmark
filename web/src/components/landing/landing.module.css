@@ -62,6 +62,10 @@
 .heroKicker :global(.live-dot) {
   color: var(--good);
 }
+/* the kicker wraps between its parts, never inside one ("ERC-8004" stays whole) */
+.kickerParts > span {
+  white-space: nowrap;
+}
 .h1 {
   margin: 0;
   font-family: var(--font-display);
@@ -904,6 +908,11 @@
   }
   .sub {
     font-size: 17px;
+  }
+  /* phones: both hero actions full width, one per line, the same size */
+  .ctas > :global(.btn) {
+    flex: 1 1 100%;
+    justify-content: center;
   }
   .feed {
     padding-inline: 14px;

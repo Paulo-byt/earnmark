@@ -1,0 +1,4 @@
+{"mode":"site","startTheme":"light","targets":["nav link: \"How it works\"","Connect wallet: \"Connect wallet\"","body text: \"Earnmark lets only paying customers revi\"","CTA primary: \"See a live agent score\"","CTA secondary: \"How it works\""]}
+{"animations":2,"durationMs":280}
+{"mode":"site","startTheme":"light","durationMs":280,"checks":55,"fails":0,"splitSteps":2,"maxBlendedRows":0,"minComputed":8.56,"endpoints":{"nav link":{"from":6.48,"to":8.55},"Connect wallet":{"from":16.04,"to":17.18},"body text":{"from":6.48,"to":8.56},"CTA primary":{"from":5.88,"to":9.32},"CTA secondary":{"from":16,"to":17.18}}}
+{"consoleErrors":[]}

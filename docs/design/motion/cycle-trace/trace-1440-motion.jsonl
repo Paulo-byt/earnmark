@@ -1,0 +1,19 @@
+{"t":1,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
+{"t":1,"event":"row shakes","x":10}
+{"t":1443,"rows":4,"visible":"0x452D…fD71:R | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":2444,"rows":3,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":3009,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
+{"t":5999,"event":"row shakes","x":3.2}
+{"t":6052,"rows":4,"visible":"0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":6696,"event":"spark starts","distToSealCentre":301}
+{"t":7401,"event":"spark ends","closestToSealCentre":0}
+{"t":7458,"event":"stamp + ring brighten","scale":0.965,"ring":0.28}
+{"t":7759,"event":"stamp ends"}
+{"t":10615,"event":"row shakes","x":4.6}
+{"t":10675,"rows":4,"visible":"0xF6Fa…6081:W | 0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W"}
+{"t":11291,"event":"spark starts","distToSealCentre":300}
+{"t":11942,"event":"spark ends","closestToSealCentre":2}
+{"t":12058,"event":"stamp + ring brighten","scale":0.938,"ring":0.77}
+{"t":12391,"event":"stamp ends"}
+{"variant":"motion","width":1440,"samples":233,"minVisibleRows":3,"maxVisibleRows":4,"msWithFewerThan4Rows":450,"sparks":2,"stamps":2,"shakes":3}
+{"consoleErrors":[]}

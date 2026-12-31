@@ -46,7 +46,10 @@ export function Hero() {
       <div className={s.heroGrid}>
         <div className={s.heroCopy}>
           <p className={s.heroKicker}>
-            <span className="live-dot" aria-hidden="true" /> Live on BSC testnet · Zama FHE · ERC-8004
+            <span className="live-dot" aria-hidden="true" />
+            <span className={s.kickerParts}>
+              <span>Live on BSC testnet</span> · <span>Zama FHE</span> · <span>ERC-8004</span>
+            </span>
           </p>
           <h1 id="hero-title" className={s.h1}>
             Only paying customers leave a mark.
