@@ -1,11 +1,13 @@
 'use client';
 // (a) Raw ERC-8004 score: the registry's own getSummary over ALL clients (getClients), no tag filter.
-// (b) Verified-spend score: getSummary over our ScorePublisher only, with our tags. The publisher revokes
+// (b) Earnmark verified band: getSummary over our ScorePublisher only, with our tags. The publisher revokes
 //     its previous entry on each publish, so this is exactly the latest band's lower edge.
 import { useQuery } from '@tanstack/react-query';
 
 import { ADDR, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
-import { bandRange, explainError, publicClient, reputationAbi, reviewBookAbi, scorePublisherAbi, starGlyphs } from '@/lib/chain';
+import { bandRange, explainError, publicClient, reputationAbi, reviewBookAbi, scorePublisherAbi } from '@/lib/chain';
+
+import s from './app.module.css';
 
 const toNumber = (value: bigint, decimals: number) => Number(value) / 10 ** decimals;
 
@@ -27,61 +29,75 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
     },
   });
 
-  if (q.isPending) return <p>Loading scores…</p>;
-  if (q.isError) return <p>Could not read the scores: {explainError(q.error)}</p>;
-  const { raw, verified, publishedBand, reviewCount, clients } = q.data;
-
-  const rawAvg = raw && raw[0] > 0n ? toNumber(raw[1], raw[2]) : null;
-  const verifiedLow = verified[0] > 0n ? toNumber(verified[1], verified[2]) : null;
-  const range = verifiedLow !== null && publishedBand > 0 ? bandRange(publishedBand) : null;
+  const d = q.data;
+  const rawAvg = d?.raw && d.raw[0] > 0n ? toNumber(d.raw[1], d.raw[2]) : null;
+  const verifiedLow = d && d.verified[0] > 0n ? toNumber(d.verified[1], d.verified[2]) : null;
+  const range = d && verifiedLow !== null && d.publishedBand > 0 ? bandRange(d.publishedBand) : null;
+  const rangeText = range ? (range.low === range.high ? '5.0' : `${range.low.toFixed(1)}–${range.high.toFixed(1)}`) : null;
+  const loading = q.isPending;
 
   return (
-    <section>
-      <h2>Scores</h2>
-      <table border={1} cellPadding={6}>
-        <thead>
-          <tr>
-            <th>Raw ERC-8004 score</th>
-            <th>Earnmark verified band</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              {rawAvg === null ? (
+    <section className={s.scoreSection} aria-labelledby="scores-title" aria-busy={loading}>
+      <div className={s.panelHead}>
+        <h2 id="scores-title" className={s.h2}>
+          Scores
+        </h2>
+        <button type="button" className="btn btn-quiet" onClick={onRefresh} disabled={q.isFetching}>
+          {q.isFetching && !loading ? 'Refreshing…' : 'Refresh'}
+        </button>
+      </div>
+      {q.isError ? (
+        <p className={s.msgError} role="alert">
+          Couldn’t read the scores from BSC testnet: {explainError(q.error)}{' '}
+          <button type="button" className="btn btn-quiet" onClick={() => q.refetch()}>
+            Try again
+          </button>
+        </p>
+      ) : (
+        <div className={s.scores}>
+          <article className={s.scoreCard}>
+            <h3 className={s.scoreLabel}>Raw ERC-8004 average</h3>
+            <p className={`${s.scoreValue} tnum`}>
+              {loading ? <span className={s.skel} aria-hidden="true">4.15</span> : rawAvg === null ? '—' : rawAvg.toFixed(2)}
+              <span className={s.scoreUnit}> / 5</span>
+            </p>
+            <p className={s.scoreNote}>
+              {loading ? (
+                <span className={s.skel} aria-hidden="true">35 entries from 33 addresses.</span>
+              ) : rawAvg === null ? (
                 'No feedback yet.'
               ) : (
                 <>
-                  {starGlyphs(rawAvg)} {rawAvg.toFixed(2)} / 5
-                  <br />
-                  average of {raw![0].toString()} feedback entries from {clients} client addresses
+                  <span className="tnum">{d!.raw![0].toString()}</span> entries from <span className="tnum">{d!.clients}</span> addresses.
                 </>
-              )}
-            </td>
-            <td>
-              {range === null ? (
-                'Not enough verified customers yet.'
+              )}{' '}
+              Anyone can post. No payment needed.
+            </p>
+          </article>
+          <article className={`${s.scoreCard} ${s.scoreCardVerified}`}>
+            <h3 className={s.scoreLabel}>Earnmark verified band</h3>
+            <p className={`${s.scoreValue} tnum`}>
+              {loading ? <span className={s.skel} aria-hidden="true">3.5–4.0</span> : rangeText ?? 'Not yet'}
+              {rangeText ? <span className={s.scoreUnit}> ★</span> : null}
+            </p>
+            <p className={s.scoreNote}>
+              {loading ? (
+                <span className={s.skel} aria-hidden="true">17 reviews so far.</span>
+              ) : range ? (
+                <>
+                  Paying customers only, weighted by sealed spend (capped at {Number(PARAMS.capPerPayer) / 1e6} cUSDC per payer).{' '}
+                  <span className="tnum">{d!.reviewCount.toString()}</span> reviews so far.
+                </>
               ) : (
                 <>
-                  {starGlyphs(range.low)} {range.text}
-                  <br />
-                  band {publishedBand} of 9, weighted by encrypted spend (cap {Number(PARAMS.capPerPayer) / 1e6} cUSDC per payer)
+                  Not enough verified customers yet: a band needs {PARAMS.minRealReviews} distinct payers of at least {Number(PARAMS.minPayment) / 1e6}{' '}
+                  cUSDC. <span className="tnum">{d!.reviewCount.toString()}</span> reviews so far.
                 </>
               )}
-            </td>
-          </tr>
-          <tr>
-            <td>Anyone can post here: no payment needed.</td>
-            <td>
-              Only paying customers can review. {reviewCount.toString()} reviews so far; a score needs {PARAMS.minRealReviews} distinct payers who
-              paid at least {Number(PARAMS.minPayment) / 1e6} cUSDC.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-      <button type="button" onClick={onRefresh} disabled={q.isFetching}>
-        {q.isFetching ? 'Refreshing…' : 'Refresh scores'}
-      </button>
+            </p>
+          </article>
+        </div>
+      )}
     </section>
   );
 }

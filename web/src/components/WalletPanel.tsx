@@ -7,6 +7,8 @@ import { CHAIN_ID } from '@/generated/deployment';
 import { addrUrl, explainError } from '@/lib/chain';
 import { useZama } from '@/lib/zama';
 
+import s from './app.module.css';
+
 const FAUCET = 'https://www.bnbchain.org/en/testnet-faucet';
 
 export function WalletPanel() {
@@ -19,64 +21,106 @@ export function WalletPanel() {
   // window.ethereum only exists in the browser: check after mounting to keep server and client HTML equal.
   const [hasWallet, setHasWallet] = useState<boolean | null>(null);
   useEffect(() => setHasWallet(typeof window !== 'undefined' && 'ethereum' in window), []);
+  const busy = connecting || isConnecting || isReconnecting;
+  const ready = isConnected && chainId === CHAIN_ID;
 
   return (
-    <section>
-      <h2>Wallet</h2>
+    <section className={s.panel} aria-labelledby="wallet-title" data-done={ready || undefined}>
+      <div className={s.panelHead}>
+        <span className={s.stepNo} aria-hidden="true">
+          I
+        </span>
+        <h2 id="wallet-title" className={s.h2}>
+          Connect your wallet
+        </h2>
+      </div>
       {!isConnected ? (
         <>
+          <p>Use MetaMask (or any browser wallet) on BNB Smart Chain testnet. Nothing is sent until you confirm in your wallet.</p>
           {hasWallet === false ? (
-            <p>
-              No browser wallet found. Install MetaMask, or on a phone open this page inside the MetaMask app’s browser.
+            <p className={s.msgNote}>
+              No browser wallet found. Install{' '}
+              <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">
+                MetaMask
+              </a>
+              , or on a phone open this page inside the MetaMask app’s browser.
             </p>
           ) : null}
-          <button
-            type="button"
-            disabled={connecting || isConnecting || isReconnecting || hasWallet === false}
-            onClick={() => connectors[0] && connect({ connector: connectors[0], chainId: CHAIN_ID })}
-          >
-            {connecting || isConnecting || isReconnecting ? 'Connecting… (check your wallet)' : 'Connect MetaMask'}
-          </button>
-          {connectError ? <p>Could not connect: {explainError(connectError)}</p> : null}
+          <div className={s.actions}>
+            <button
+              type="button"
+              className="btn btn-primary"
+              disabled={busy || hasWallet === false}
+              onClick={() => connectors[0] && connect({ connector: connectors[0], chainId: CHAIN_ID })}
+            >
+              {busy ? 'Connecting… check your wallet' : 'Connect MetaMask'}
+            </button>
+          </div>
+          {connectError ? (
+            <p className={s.msgError} role="alert">
+              Couldn’t connect: {explainError(connectError)}
+            </p>
+          ) : null}
         </>
       ) : (
         <>
-          <p>
-            Connected:{' '}
-            <a href={addrUrl(address!)} target="_blank" rel="noreferrer">
-              {address}
-            </a>{' '}
-            <button type="button" onClick={() => disconnect()}>
+          <dl className={s.facts}>
+            <div>
+              <dt>Account</dt>
+              <dd>
+                <a className="tnum" href={addrUrl(address!)} target="_blank" rel="noreferrer">
+                  {address!.slice(0, 8)}…{address!.slice(-6)}
+                  <span className="sr-only"> on BscScan (opens in a new tab)</span> ↗
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt>Network</dt>
+              <dd>{chainId === CHAIN_ID ? 'BSC testnet' : `Chain ${chainId}`}</dd>
+            </div>
+            {ready ? (
+              <>
+                <div>
+                  <dt>Gas (tBNB)</dt>
+                  <dd className="tnum">{balance.data ? Number(formatEther(balance.data.value)).toFixed(5) : <span className={s.skel} aria-hidden="true">0.00000</span>}</dd>
+                </div>
+                <div>
+                  <dt>Encryption</dt>
+                  <dd>{sdkError ? 'failed to start' : sdk ? 'ready' : 'starting…'}</dd>
+                </div>
+              </>
+            ) : null}
+          </dl>
+          {chainId !== CHAIN_ID ? (
+            <div className={s.msgWarn} role="alert">
+              <p>
+                Your wallet is on another network (chain {chainId}). Earnmark runs on BNB Smart Chain testnet (chain {CHAIN_ID}).
+              </p>
+              <button type="button" className="btn btn-primary" disabled={switching} onClick={() => switchChain({ chainId: CHAIN_ID })}>
+                {switching ? 'Switching… check your wallet' : 'Switch to BSC testnet'}
+              </button>
+              {switchError ? <p>Couldn’t switch: {explainError(switchError)}</p> : null}
+            </div>
+          ) : null}
+          {ready && balance.data && balance.data.value === 0n ? (
+            <p className={s.msgNote}>
+              You need a little tBNB to pay for gas. Get it free from the{' '}
+              <a href={FAUCET} target="_blank" rel="noreferrer">
+                BNB testnet faucet
+              </a>
+              , then come back.
+            </p>
+          ) : null}
+          {sdkError ? (
+            <p className={s.msgError} role="alert">
+              {sdkError}
+            </p>
+          ) : null}
+          <div className={s.actions}>
+            <button type="button" className="btn btn-quiet" onClick={() => disconnect()}>
               Disconnect
             </button>
-          </p>
-          {chainId !== CHAIN_ID ? (
-            <p>
-              Your wallet is on network {chainId}. This app runs on BNB Smart Chain testnet (chain {CHAIN_ID}).{' '}
-              <button type="button" disabled={switching} onClick={() => switchChain({ chainId: CHAIN_ID })}>
-                {switching ? 'Switching… (check your wallet)' : 'Switch to BSC testnet'}
-              </button>
-              {switchError ? <> Could not switch: {explainError(switchError)}</> : null}
-            </p>
-          ) : (
-            <>
-              <p>
-                Network: BNB Smart Chain testnet. Gas balance:{' '}
-                {balance.data ? `${Number(formatEther(balance.data.value)).toFixed(5)} tBNB` : 'loading…'}
-                {balance.data && balance.data.value === 0n ? (
-                  <>
-                    {' '}
-                    — you need a little tBNB for gas. Get it free from the{' '}
-                    <a href={FAUCET} target="_blank" rel="noreferrer">
-                      BNB testnet faucet
-                    </a>
-                    .
-                  </>
-                ) : null}
-              </p>
-              <p>Encryption library: {sdkError ? sdkError : sdk ? 'ready' : 'starting…'}</p>
-            </>
-          )}
+          </div>
         </>
       )}
     </section>

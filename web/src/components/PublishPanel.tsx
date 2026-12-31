@@ -13,6 +13,8 @@ import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { publicDecrypt } from '@/lib/zama';
 
+import s from './app.module.css';
+
 async function readState(agentId: bigint) {
   const [reviewCount, lastPublished, pending] = await Promise.all([
     publicClient.readContract({ address: ADDR.reviewBook, abi: reviewBookAbi, functionName: 'reviewCount', args: [agentId] }),
@@ -36,6 +38,7 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
   const fresh = q.data ? q.data.reviewCount - q.data.lastPublished : 0n;
   const hasPending = q.data ? !isZeroHandle(q.data.pending) : false;
   const canRun = hasPending || fresh >= PARAMS.publishEvery;
+  const need = PARAMS.publishEvery - fresh;
 
   async function run() {
     if (!wallet || !sdk) return;
@@ -81,7 +84,7 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
         setResult(`Not enough verified customers yet (needs ${PARAMS.minRealReviews} distinct payers of at least ${Number(PARAMS.minPayment) / 1e6} cUSDC).`);
       } else {
         update(2, { state: 'done', hash: r.transactionHash, note: 'posted to the ERC-8004 ReputationRegistry' });
-        setResult(`Published band ${band}: ${bandRange(band).text}.`);
+        setResult(`Published: ${bandRange(band).text}. The seal now shows it.`);
       }
       onDone();
     } catch (e) {
@@ -91,30 +94,71 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
   }
 
   return (
-    <section>
-      <h2>Publish the Earnmark verified band</h2>
+    <section className={s.panel} aria-labelledby="publish-title">
+      <div className={s.panelHead}>
+        <span className={s.stepNo} aria-hidden="true">
+          V
+        </span>
+        <h2 id="publish-title" className={s.h2}>
+          Publish the verified band
+        </h2>
+      </div>
       <p>
-        Anyone can do this. Only a coarse band (half-star steps) is ever decrypted; individual scores, amounts and weights stay encrypted. A new
-        publish needs {PARAMS.publishEvery.toString()} new reviews since the last one.
+        Anyone can do this. Only the half-star band is ever decrypted; each score, amount and weight stays sealed. A new publish needs{' '}
+        {PARAMS.publishEvery.toString()} new reviews since the last one.
       </p>
       {q.isPending ? (
-        <p>Loading…</p>
-      ) : q.isError ? (
-        <p>Could not read the publisher: {explainError(q.error)}</p>
-      ) : (
-        <p>
-          Reviews: {q.data.reviewCount.toString()} total, {fresh.toString()} new since the last publish.
-          {hasPending ? ' A publish request is pending (step 1 already done).' : ''}
+        <p className={s.meter} aria-hidden="true">
+          <span className={s.skel}>00 reviews · 0 new since the last publish</span>
         </p>
+      ) : q.isError ? (
+        <p className={s.msgError} role="alert">
+          Couldn’t read the publisher: {explainError(q.error)}{' '}
+          <button type="button" className="btn btn-quiet" onClick={() => q.refetch()}>
+            Try again
+          </button>
+        </p>
+      ) : (
+        <div className={s.meter}>
+          <p>
+            <span className="tnum">{q.data.reviewCount.toString()}</span> reviews ·{' '}
+            <span className="tnum">{fresh.toString()}</span> new since the last publish
+            {hasPending ? ' · a request is pending (step 1 already done)' : ''}
+          </p>
+          <div
+            className={s.meterBar}
+            role="progressbar"
+            aria-label="New reviews toward the next publish"
+            aria-valuemin={0}
+            aria-valuemax={Number(PARAMS.publishEvery)}
+            aria-valuenow={Math.min(Number(fresh), Number(PARAMS.publishEvery))}
+          >
+            <span style={{ width: `${Math.min(100, (Number(fresh) / Number(PARAMS.publishEvery)) * 100)}%` }} />
+          </div>
+        </div>
       )}
-      {blocker ? <p>{blocker}</p> : null}
-      <button type="button" onClick={run} disabled={!!blocker || busy || !canRun}>
-        {busy ? 'Working… (keep this tab open)' : 'Publish score'}
-      </button>
-      {!q.isPending && !canRun ? <p>Not enough new reviews to publish yet.</p> : null}
+      {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+      <div className={s.actions}>
+        <button type="button" className="btn btn-primary" onClick={run} disabled={!!blocker || busy || !canRun}>
+          {busy ? 'Working… keep this tab open' : 'Publish band'}
+        </button>
+        {!q.isPending && !q.isError && !canRun ? (
+          <span className={s.hint}>
+            {need.toString()} more review{need === 1n ? '' : 's'} needed first.
+          </span>
+        ) : null}
+      </div>
       <StepList steps={steps} />
-      {result ? <p>{result}</p> : null}
-      {error ? <p>Error: {error}</p> : null}
+      {result ? (
+        <p className={`${s.msgOk} ${s.celebrate}`} role="status">
+          {result}
+        </p>
+      ) : null}
+      {error ? (
+        <p className={s.msgError} role="alert">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }

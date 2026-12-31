@@ -2,7 +2,7 @@
 // Test money in one guided flow: USDCMock.mint (public test faucet) -> approve cUSDCMock -> cUSDCMock.wrap.
 // Same route as scripts/bsc/token-check.ts, which proved it on testnet.
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 
 import { ADDR } from '@/generated/deployment';
 import { cusdcAbi, explainError, formatAmount, isZeroHandle, parseAmount, publicClient, usdcAbi } from '@/lib/chain';
@@ -10,6 +10,8 @@ import { StepList, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { userDecrypt } from '@/lib/zama';
+
+import s from './app.module.css';
 
 const MAX_MINT = 1_000_000n * 10n ** 6n; // USDCMock caps one mint at 1,000,000 tokens
 
@@ -21,6 +23,8 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
   const { steps, reset, update, busy } = useSteps(labels);
   const [decrypted, setDecrypted] = useState<string | null>(null);
   const [decrypting, setDecrypting] = useState(false);
+  const inputId = useId();
+  const hintId = useId();
 
   const usdc = useQuery({
     queryKey: ['usdc', address, version],
@@ -30,6 +34,7 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
 
   const amount = parseAmount(text);
   const invalid = amount === null || amount === 0n ? 'Enter an amount like 100 or 2.5.' : amount > MAX_MINT ? 'At most 1,000,000 per mint.' : null;
+  const done = steps.length > 0 && steps.every((x) => x.state === 'done' || x.state === 'skipped');
 
   async function run() {
     if (!wallet || !address || amount === null) return;
@@ -73,36 +78,76 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
       if (isZeroHandle(handle)) setDecrypted('0 cUSDC (no encrypted balance yet)');
       else setDecrypted(`${formatAmount((await userDecrypt(sdk, handle, ADDR.token)) as bigint)} cUSDC`);
     } catch (e) {
-      setError(`Could not decrypt your balance: ${explainError(e)}`);
+      setError(`Couldn’t decrypt your balance: ${explainError(e)}`);
     } finally {
       setDecrypting(false);
     }
   }
 
   return (
-    <section>
-      <h2>Get test cUSDC</h2>
+    <section className={s.panel} aria-labelledby="get-title">
+      <div className={s.panelHead}>
+        <span className={s.stepNo} aria-hidden="true">
+          II
+        </span>
+        <h2 id="get-title" className={s.h2}>
+          Get test cUSDC
+        </h2>
+      </div>
       <p>
-        Mints free test USDC and wraps it into confidential cUSDC (Zama’s cUSDCMock). Three wallet confirmations. Your public test USDC
-        balance: {usdc.data !== undefined ? formatAmount(usdc.data) : address ? 'loading…' : '—'}.
+        Mints free test USDC and wraps it into confidential cUSDC (Zama’s cUSDCMock): three wallet confirmations. Public test USDC in your
+        wallet: <span className="tnum">{usdc.data !== undefined ? formatAmount(usdc.data) : address ? '…' : '—'}</span>.
       </p>
-      {blocker ? <p>{blocker}</p> : null}
-      <label>
-        Amount:{' '}
-        <input value={text} onChange={(e) => setText(e.target.value)} disabled={busy} inputMode="decimal" size={12} /> USDC
-      </label>{' '}
-      <button type="button" onClick={run} disabled={!!blocker || !!invalid || busy}>
-        {busy ? 'Working… (confirm in your wallet)' : 'Get test cUSDC'}
-      </button>
-      {invalid ? <p>{invalid}</p> : null}
+      {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+      <div className={s.form}>
+        <label htmlFor={inputId} className={s.label}>
+          Amount to mint
+        </label>
+        <div className={s.inputRow}>
+          <div className={s.inputWrap}>
+            <input
+              id={inputId}
+              className={s.input}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              disabled={busy}
+              inputMode="decimal"
+              aria-invalid={!!invalid}
+              aria-describedby={invalid ? hintId : undefined}
+            />
+            <span className={s.unit}>USDC</span>
+          </div>
+          <button type="button" className="btn btn-primary" onClick={run} disabled={!!blocker || !!invalid || busy}>
+            {busy ? 'Working… confirm in your wallet' : `Get ${invalid ? '' : formatAmount(amount!) + ' '}test cUSDC`}
+          </button>
+        </div>
+        {invalid ? (
+          <p id={hintId} className={s.fieldError}>
+            {invalid}
+          </p>
+        ) : null}
+      </div>
       <StepList steps={steps} />
-      <p>
-        <button type="button" onClick={decryptBalance} disabled={!!blocker || decrypting}>
-          {decrypting ? 'Decrypting… (sign the request in your wallet; free)' : 'Decrypt my cUSDC balance'}
-        </button>{' '}
-        {decrypted ? `Your balance: ${decrypted} (only you can see this)` : null}
-      </p>
-      {error ? <p>Error: {error}</p> : null}
+      {done ? (
+        <p className={s.msgOk} role="status">
+          Done. Your test cUSDC is sealed in your balance. Next: pay the agent.
+        </p>
+      ) : null}
+      <div className={s.actions}>
+        <button type="button" className="btn btn-secondary" onClick={decryptBalance} disabled={!!blocker || decrypting}>
+          {decrypting ? 'Decrypting… sign in your wallet (free)' : 'Decrypt my cUSDC balance'}
+        </button>
+        {decrypted ? (
+          <span className={s.private} role="status">
+            Your balance: <strong className="tnum">{decrypted}</strong> · only you can see this
+          </span>
+        ) : null}
+      </div>
+      {error ? (
+        <p className={s.msgError} role="alert">
+          {error}
+        </p>
+      ) : null}
     </section>
   );
 }

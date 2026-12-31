@@ -2,15 +2,18 @@
 // Lists the connected wallet's receipts (reads every receipt with one multicall and keeps this payer's),
 // decrypts amounts for the payer only, and submits one encrypted 1-5 star review per unused receipt.
 import { useQuery } from '@tanstack/react-query';
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import type { Address, Hex } from 'viem';
 
 import { ADDR } from '@/generated/deployment';
 import { checkoutAbi, explainError, formatAmount, isZeroHandle, publicClient, reviewBookAbi } from '@/lib/chain';
+import { SEALED_AMOUNT } from '@/lib/copy';
 import { StepList, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { encryptOne, userDecrypt } from '@/lib/zama';
+
+import s from './app.module.css';
 
 type Receipt = { id: bigint; agentId: bigint; amount: Hex; used: boolean };
 
@@ -36,34 +39,44 @@ export function Receipts({ agentId, version, onDone }: { agentId: bigint; versio
   const q = useQuery({ queryKey: ['receipts', address, version], enabled: !!address, queryFn: () => loadReceipts(address!) });
 
   return (
-    <section>
-      <h2>My receipts</h2>
+    <section className={s.panel} aria-labelledby="receipts-title" aria-busy={!!address && q.isPending}>
+      <div className={s.panelHead}>
+        <span className={s.stepNo} aria-hidden="true">
+          IV
+        </span>
+        <h2 id="receipts-title" className={s.h2}>
+          Review with your receipt
+        </h2>
+      </div>
+      <p>
+        Your stars are encrypted in your browser before they’re sent. Nobody, including the agent, sees them; they only move the sealed
+        band.
+      </p>
       {!address ? (
-        <p>Connect your wallet to see your receipts.</p>
+        <p className={s.empty}>Connect your wallet to see your receipts.</p>
       ) : q.isPending ? (
-        <p>Loading your receipts…</p>
+        <ul className={s.receipts} aria-hidden="true">
+          <li className={s.receipt}>
+            <span className={s.skel}>Receipt #00 · agent 0000</span>
+          </li>
+        </ul>
       ) : q.isError ? (
-        <p>Could not read receipts: {explainError(q.error)}</p>
+        <p className={s.msgError} role="alert">
+          Couldn’t read your receipts: {explainError(q.error)}{' '}
+          <button type="button" className="btn btn-quiet" onClick={() => q.refetch()}>
+            Try again
+          </button>
+        </p>
       ) : q.data.length === 0 ? (
-        <p>No receipts yet. Pay the agent above to get one.</p>
+        <p className={s.empty}>No receipts yet. Pay the agent in step III to get one: one payment, one review.</p>
       ) : (
         <>
-          {blocker ? <p>{blocker}</p> : null}
-          <table border={1} cellPadding={6}>
-            <thead>
-              <tr>
-                <th>Receipt</th>
-                <th>Agent</th>
-                <th>Amount (encrypted)</th>
-                <th>Review</th>
-              </tr>
-            </thead>
-            <tbody>
-              {q.data.map((r) => (
-                <ReceiptRow key={r.id.toString()} r={r} pageAgent={agentId} onDone={onDone} />
-              ))}
-            </tbody>
-          </table>
+          {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+          <ul className={s.receipts}>
+            {q.data.map((r) => (
+              <ReceiptRow key={r.id.toString()} r={r} pageAgent={agentId} onDone={onDone} />
+            ))}
+          </ul>
         </>
       )}
     </section>
@@ -79,11 +92,13 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
   const [error, setError] = useState<string | null>(null);
   const labels = useMemo(() => ['Encrypt your stars in your browser', 'Submit the review'], []);
   const { steps, reset, update, busy } = useSteps(labels);
+  const groupId = useId();
+  const done = steps.length > 0 && steps.every((x) => x.state === 'done');
 
   async function decryptAmount() {
     if (!sdk) return;
     setError(null);
-    setWork('Decrypting… (sign the request in your wallet; free)');
+    setWork('Decrypting… sign the request in your wallet (free)');
     try {
       setAmount(`${formatAmount((await userDecrypt(sdk, r.amount, ADDR.checkout)) as bigint)} cUSDC`);
     } catch (e) {
@@ -96,7 +111,7 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
   async function decryptScore() {
     if (!sdk) return;
     setError(null);
-    setWork('Decrypting…');
+    setWork('Decrypting… sign the request in your wallet (free)');
     try {
       const handle = (await publicClient.readContract({ address: ADDR.reviewBook, abi: reviewBookAbi, functionName: 'scoreOf', args: [r.id] })) as Hex;
       if (isZeroHandle(handle)) setScore('no score stored');
@@ -133,49 +148,85 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
   }
 
   return (
-    <tr>
-      <td>#{r.id.toString()}</td>
-      <td>{r.agentId.toString()}</td>
-      <td>
-        {amount ?? (
-          <button type="button" onClick={decryptAmount} disabled={!!blocker || !!work}>
-            Decrypt
-          </button>
-        )}
-      </td>
-      <td>
-        {r.used ? (
-          <>
-            Used for a review.{' '}
-            {score ?? (
-              <button type="button" onClick={decryptScore} disabled={!!blocker || !!work}>
-                Decrypt my score
+    <li className={s.receipt} data-used={r.used || undefined}>
+      <div className={s.receiptHead}>
+        <span className={s.receiptId}>Receipt #{r.id.toString()}</span>
+        <span className={s.receiptMeta}>agent {r.agentId.toString()}</span>
+        <span className={s.receiptAmount}>
+          {amount ? (
+            <span className={s.private}>
+              <strong className="tnum">{amount}</strong> · only you
+            </span>
+          ) : (
+            <>
+              <span className="tnum" aria-label="Amount sealed">
+                {SEALED_AMOUNT}
+              </span>
+              <button type="button" className="btn btn-quiet" onClick={decryptAmount} disabled={!!blocker || !!work}>
+                Decrypt<span className="sr-only"> amount of receipt {r.id.toString()}</span>
               </button>
-            )}
-          </>
-        ) : r.agentId !== pageAgent ? (
-          <>Unused (for agent {r.agentId.toString()}: review it on that agent’s page).</>
-        ) : (
-          <>
-            <label>
-              Stars:{' '}
-              <select value={stars} onChange={(e) => setStars(e.target.value)} disabled={busy}>
-                {[5, 4, 3, 2, 1].map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </label>{' '}
-            <button type="button" onClick={submit} disabled={!!blocker || busy}>
-              {busy ? 'Working…' : 'Submit encrypted review'}
+            </>
+          )}
+        </span>
+      </div>
+      {r.used ? (
+        <p className={s.receiptState}>
+          <span className={s.badgeDone}>Reviewed</span>
+          {score ? (
+            <span className={s.private}>
+              Your score: <strong>{score}</strong> · only you
+            </span>
+          ) : (
+            <button type="button" className="btn btn-quiet" onClick={decryptScore} disabled={!!blocker || !!work}>
+              Decrypt my score
             </button>
-            <StepList steps={steps} />
-          </>
-        )}
-        {work ? <div>{work}</div> : null}
-        {error ? <div>Error: {error}</div> : null}
-      </td>
-    </tr>
+          )}
+        </p>
+      ) : r.agentId !== pageAgent ? (
+        <p className={s.receiptState}>
+          Unused. It’s for agent {r.agentId.toString()}:{' '}
+          <a href={`/agent/${r.agentId.toString()}#receipts`}>review it on that agent’s page</a>.
+        </p>
+      ) : (
+        <div className={s.reviewForm}>
+          <fieldset className={s.stars} disabled={busy || done}>
+            <legend id={groupId}>Your rating (encrypted before it’s sent)</legend>
+            <div className={s.starRow}>
+              {[1, 2, 3, 4, 5].map((n) => (
+                <label key={n} className={s.star} data-on={Number(stars) >= n || undefined}>
+                  <input type="radio" name={`stars-${r.id.toString()}`} value={n} checked={stars === String(n)} onChange={() => setStars(String(n))} />
+                  <span aria-hidden="true">★</span>
+                  <span className="sr-only">
+                    {n} star{n > 1 ? 's' : ''}
+                  </span>
+                </label>
+              ))}
+              <span className={s.starCount} aria-hidden="true">
+                {stars} / 5
+              </span>
+            </div>
+          </fieldset>
+          <button type="button" className="btn btn-primary" onClick={submit} disabled={!!blocker || busy || done}>
+            {busy ? 'Working… confirm in your wallet' : done ? 'Review sent' : 'Send sealed review'}
+          </button>
+          <StepList steps={steps} />
+          {done ? (
+            <p className={`${s.msgOk} ${s.celebrate}`} role="status">
+              Review counted. It stays sealed; it shows only through the next published band.
+            </p>
+          ) : null}
+        </div>
+      )}
+      {work ? (
+        <p className={s.working} role="status">
+          {work}
+        </p>
+      ) : null}
+      {error ? (
+        <p className={s.msgError} role="alert">
+          {error}
+        </p>
+      ) : null}
+    </li>
   );
 }
