@@ -1,6 +1,7 @@
 # Earnmark — Phase 3 report: design and rename
 
-Status: **built, checked and deployed. Your own scores and a few phone-only checks are still to do** (section 9).
+Status: **built, checked, deployed and scored by all three scorers. Every Earnmark category averages 8.33 or higher.
+PageSpeed Insights: 100 in all four categories on mobile and desktop.** A few phone-only checks remain (section 11).
 Live: <https://earnmark-app.vercel.app> (the old <https://verified-spend-reviews.vercel.app> still works).
 Final code commit: `59e2694` on `main`. Screenshots, checks and the last Lighthouse set are from `44aedc4`; `59e2694`
 changed only the app seal's screen-reader words and the favicon colour. The GitHub repo is still **private** (checked
@@ -92,20 +93,35 @@ Correction: an earlier working note gave my Stripe total as 9.5, but its categor
 
 ### Paul
 
-**Not scored yet. This needs you** (manual check 1). I have not filled anything in for you.
-
-### Average so far (2 of 3 scorers)
+Given by Paul after looking at all four.
 
 | Subject | Design | Usability | Creativity | Content | Weighted |
 |---|---|---|---|---|---|
-| Stripe | 9.5 | 9 | 9.25 | 9.25 | 9.28 |
-| Linear | 9.5 | 9 | 8.75 | 9 | 9.15 |
-| Earnmark landing | 8 | 8 | 8.5 | 8 | 8.10 |
-| Earnmark app | 8 | 8 | 8 | 8 | 8.00 |
+| Stripe (benchmark) | 9 | 9 | 9 | 9.5 | **9.05** |
+| Linear (benchmark) | 8.5 | 9 | 9 | 9 | **8.80** |
+| Earnmark landing | 9 | 9 | 9 | 9 | **9.00** |
+| Earnmark app | 9 | 9 | 9 | 9 | **9.00** |
 
-**Ship bar:** your rule is every category at 8 or above. It is stricter than the doc's (weighted total ≥ 8.0 and no
-criterion under 7), so meeting it meets both. With two scorers in, every category is at 8 or above, and both
-benchmarks land above 9, so the scoring is calibrated. The final average needs your scores.
+### Final average (three scorers)
+
+| Subject | Design | Usability | Creativity | Content | Weighted |
+|---|---|---|---|---|---|
+| Stripe (benchmark) | 9.33 | 9.00 | 9.17 | 9.33 | **9.20** |
+| Linear (benchmark) | 9.17 | 9.00 | 8.83 | 9.00 | **9.03** |
+| Earnmark landing | 8.33 | 8.33 | 8.67 | 8.33 | **8.40** |
+| Earnmark app | 8.33 | 8.33 | 8.33 | 8.33 | **8.33** |
+
+**Ship bar: passed.** Your rule is every category at 8 or above. It is stricter than the doc's (weighted total ≥ 8.0
+and no criterion under 7), so meeting it meets both.
+- **Averages:** the lowest Earnmark category average is 8.33.
+- **Individual scores:** the lowest single score from any scorer is 8.
+- **Calibration:** both benchmarks average above 9 (Stripe 9.20, Linear 9.03).
+
+Two things worth knowing about the scores:
+- Paul's own Linear total (8.80) is just under the doc's "benchmark at 9 or above" line. The three-scorer average
+  (9.03) clears it.
+- Paul scored Earnmark (9.00) above Linear (8.80) and just under Stripe (9.05). The other two scorers put Earnmark
+  about one point below both benchmarks, so the averages sit between the two views.
 
 ### Gaps the reviewer listed between 8 and 8.5 (not needed for 8; recorded, not fixed)
 
@@ -120,6 +136,22 @@ benchmarks land above 9, so the scoring is calibrated. The final average needs y
 ## 4. Lighthouse (deployed landing, <https://earnmark-app.vercel.app/>)
 
 The bar: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90.
+
+### PageSpeed Insights (Google's machines): the number of record
+
+Run by Paul on 31 December 2026 at 21:22 UTC, on the deployed site
+([report](https://pagespeed.web.dev/analysis/https-earnmark-app-vercel-app/j9i0xp7hpr3ipb6k17rvng)).
+
+| | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+|---|---|---|---|---|---|---|---|---|---|
+| **Mobile** | **100** | **100** | **100** | **100** | 0.9 s | 0.9 s | 0 ms | 0 | 1.0 s |
+| **Desktop** | **100** | **100** | **100** | **100** | 0.2 s | 0.2 s | 0 ms | 0 | 0.4 s |
+
+**Verdict: the bar is passed on both form factors, with every category at 100.** Mobile LCP is 0.9 s, well inside
+the 2.5 s "good" line. This confirms the explanation below: the low local mobile numbers came from this laptop,
+not from the page.
+
+### Local Lighthouse on this laptop (kept for the record)
 
 Lighthouse 12.8.2 ran 27 times on the live site, in headless Edge 159 on this laptop. That's three sets of nine, one per
 deployment: three desktop runs, three mobile runs at Lighthouse's default 4× CPU slowdown, and three mobile runs
@@ -145,16 +177,16 @@ calibrated to 1× for this host. Each run's summary, with the host's `benchmarkI
   about 1.4 s).** The simulation counts every script and font requested before this host's slow first paint
   (section 7) and replays them over slow 4G.
 
-**Verdict:** Accessibility, Best Practices and SEO pass clearly. Performance passes on desktop when the host isn't
-loaded, and on mobile when CPU throttling is calibrated to this host. It does not pass at the uncalibrated mobile
-default. The independent number is PageSpeed Insights, which runs on Google's own calibrated machines. Its API
-refused keyless calls from here (HTTP 429), so it's manual check 2. Until that's done, FX-11 stays partial.
+**Local verdict:** Accessibility, Best Practices and SEO pass clearly here too. Performance passed on desktop when
+the laptop wasn't busy, and on mobile once CPU throttling was calibrated to this laptop. It missed at the uncalibrated
+mobile default, which emulates a far slower phone on this hardware. PageSpeed Insights, on Google's calibrated
+machines, settles it at 100 (above).
 
 ## 5. The checklist
 
 [`design/phase3-checklist.md`](design/phase3-checklist.md) has every Reference Doc rule plus the Phase 3 standards,
-each ticked with its evidence. **103 rows: 84 passed, 19 partial, 0 open.** The partial rows need a real phone,
-your scores or PageSpeed Insights, or are the recorded decisions in section 8.
+each ticked with its evidence. **103 rows: 89 passed, 14 partial, 0 open.** The partial rows need a real phone,
+or are the recorded decisions in section 8.
 
 The final audit for the checklist found three things that broke a Must, all fixed:
 - **MO-10:** two link hover styles weren't limited to devices that can hover. They now sit inside
@@ -230,22 +262,24 @@ Your rule: when a doc contradicts the prompt, follow the doc and report it.
   image both move. Kept, because the copy is readable from the first frame.
 - **"Refresh" changes to "Refreshing…" while it runs (ST-4).** Kept, because the word says what is happening.
 - **Scoring rule:** every category at 8 or above (stricter than the doc), as above.
+- **The research stats were checked against the paper** (arXiv 2606.26028) by Paul. 59.2% (BSC reviewers) and 100%
+  (§7.4: no BSC feedback carries payment proof or task linkage) are correct. $0.0042 is the right number, but the
+  paper's introduction gives it as the *median cost to fabricate or destroy a reputation on BSC*, not the cost of one
+  fake review. The landing now says "$0.0042: the median cost to fake or wreck an agent's reputation on BNB Chain".
+  The Why headline changed from "Fake reviews are almost free." to "Faking an agent's reputation costs less than a
+  cent.", and the source line names §7.4 and the introduction. That stat appeared only on the landing (not in the
+  app, the README or the link-preview image).
 
 ## 9. Not done, and why
 
-- **Your scores:** only you can give them (manual check 1).
-- **PageSpeed Insights:** its API refuses keyless calls from here (HTTP 429), so it's a manual check.
 - **Real-device checks:** 60 fps on a mid-range Android, power saving plus mobile data, a notched phone, an iPhone
   field tap, a screen reader. There's no phone here.
 - **Screen recordings:** video files are excluded from git, so motion is shown as timed frame sequences plus
   measured traces.
-- **Mobile Lighthouse at the default 4× CPU slowdown:** performance is below 90 (section 4, with the reason).
-- **Lab mobile LCP:** 3.2–3.3 s simulated, against the 2.5 s target. The observed value is about 1.4 s.
-  Real-user data (CrUX) doesn't exist yet for a new site.
+- **Real-user Core Web Vitals (CrUX, including INP):** these don't exist yet for a new site. PageSpeed's lab run
+  shows LCP 0.9 s, TBT 0 ms and CLS 0 on mobile.
 - **Family benchmark:** not scored (section 8).
 - **A side-by-side before/after image:** not made. The "before" boards are in `design/directions/`.
-- **The stats "100%" and "$0.0042":** shown as supplied, but not yet checked against the paper (manual check 8).
-  "59.2%" was checked.
 
 ## 10. Suggested improvements to the UI-UX Reference Doc (v1.1)
 
@@ -276,12 +310,8 @@ Your rule: when a doc contradicts the prompt, follow the doc and report it.
 
 ## 11. Manual checks for you
 
-1. **Give your own scores.** Open <https://earnmark-app.vercel.app>, <https://stripe.com>, the app at
-   <https://earnmark-app.vercel.app/agent/3524> and <https://linear.app>, on your phone and laptop. Score each 0–10
-   for Design, Usability, Creativity and Content, then send me the 16 numbers. I'll add them and compute the final
-   averages.
-2. **PageSpeed Insights.** Go to <https://pagespeed.web.dev>, paste `https://earnmark-app.vercel.app`, press
-   Analyze, and note the Mobile and Desktop scores for all four categories, plus LCP, INP and CLS.
+1. ~~**Give your own scores.**~~ **Done:** added to section 3; the final averages pass the ship bar.
+2. ~~**PageSpeed Insights.**~~ **Done:** 100 / 100 / 100 / 100 on mobile and desktop (section 4).
 3. **Phone wallet test.** On your phone, open the site inside the MetaMask app's browser, tap "Connect wallet",
    and check that it shows your address, links to the app and unlocks steps II–V. No payment is needed.
 4. **iPhone field (if you have one).** In the app, with the wallet connected, tap the amount field: the page must
@@ -293,7 +323,7 @@ Your rule: when a doc contradicts the prompt, follow the doc and report it.
    address bar colour matches the theme.
 7. **Screen reader (VoiceOver or TalkBack).** Move to the seal, on the landing and in the app: it should read
    "Earnmark verified band: 3.5 to 4.0 stars".
-8. **Check two numbers against the paper.** In the Why section, confirm "100% of feedback carries no proof that the
-   reviewer ever paid" and "$0.0042 is all it takes to post one fake review" against the source PDF.
+8. ~~**Check two numbers against the paper.**~~ **Done:** 59.2% and 100% are correct; the $0.0042 wording was
+   corrected (section 8).
 9. **Optional recording.** Record 30 seconds of the landing hero and the app on your phone for the judges. Keep it
    out of the repo.

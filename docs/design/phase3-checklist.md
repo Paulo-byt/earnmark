@@ -5,8 +5,7 @@ Status: `[ ]` open · `[x]` passed (with evidence) · `[~]` partial or not check
 Ticked at the end of Phase 3 (2026-12-31) against the final commit on `main`, deployed at https://earnmark-app.vercel.app.
 Evidence paths are relative to `docs/design/` unless they start with `web/`.
 
-**Totals: 103 rows — 84 passed, 19 partial, 0 open.** Every partial row says why. Most need a real phone or
-Paul's input, which this machine can't provide; the rest are recorded design decisions.
+**Totals: 103 rows — 89 passed, 14 partial, 0 open.** Every partial row says why. Most need a real phone, which this machine doesn't have; the rest are recorded design decisions.
 
 ## Fixed Phase 3 standards (on top of the doc)
 
@@ -18,11 +17,11 @@ Paul's input, which this machine can't provide; the rest are recorded design dec
 | FX-4 | Premium motion-graphics landing page: scroll-driven animation | [x] | CSS scroll-driven `animation-timeline: view()` draws the How-it-works line; one-time section reveals; colour zones that follow the scroll; the hero's spark-and-stamp cycle (`motion/cycle-*`). |
 | FX-5 | Colour themes transition smoothly between sections as you scroll (not just fades) | [~] | Three colour zones (warm gold at the top, green-gold at Live proof, gold at the end) cross-fade behind the page as you scroll, and the Live proof band switches to ink. The change is an opacity cross-fade of colour layers, kept to opacity on purpose (MO-6); there is no hue morph beyond that. Recorded decision. |
 | FX-6 | Scored side by side against Stripe (primary) and Linear | [x] | `PHASE3_REPORT.md` → Scorecard; benchmark captures listed there. |
-| FX-7 | Ship bar: 8/10 or above in every category | [~] | Independent reviewer: 8 in all eight categories (landing and app). Claude: landing 8/8/9/8, app 8/8/8/8. Paul's scores still to come, so the three-scorer average can't be final yet. |
+| FX-7 | Ship bar: 8/10 or above in every category | [x] | All three scorers in. Averages: landing 8.33 / 8.33 / 8.67 / 8.33 (8.40), app 8.33 in every category (8.33). Lowest single score from any scorer: 8. |
 | FX-8 | Honesty: live-score numbers read from the chain; anything illustrative labelled "example" | [x] | Scores, band, counts and feed rows are chain reads (`web/src/components/Scores.tsx`, `Sections.tsx`) or a snapshot baked from the chain by `scripts/export-web-activity.ts`. The hero feed is labelled "replay"; nothing on the site is invented. |
 | FX-9 | Encrypted amounts always shown as "●●●● cUSDC", never a number | [x] | One constant, `SEALED_AMOUNT = '●●●●\u00a0cUSDC'` (`web/src/lib/copy.ts`), used by every row; ratings show as "☆☆☆☆☆ sealed". |
 | FX-10 | No contract logic change, no redeploy, no address change, no testnet transaction | [x] | `git diff 1c26215 HEAD` outside `web/` and `docs/`: README, package name/description, one report title and a read-only export script. `contracts/`, `ignition/`, `deployments/` and `web/src/generated/deployment.ts` are unchanged. No transaction was sent. |
-| FX-11 | Lighthouse on the deployed landing page: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90 | [~] | 27 runs on the live site (`qa/lighthouse-deployed.jsonl`). Accessibility 100 and SEO 100 on all 27; Best Practices 100 on 26 (96 once, from network resets on this laptop). Performance: desktop 76–95 (90+ whenever the host isn't loaded); mobile calibrated to this host's CPU 88–92; mobile at the default 4× slowdown 60–79, because this host benchmarks below Lighthouse's desktop calibration. PageSpeed Insights (manual check) settles it. |
+| FX-11 | Lighthouse on the deployed landing page: Performance ≥ 90, Accessibility ≥ 95, Best Practices ≥ 95, SEO ≥ 90 | [x] | PageSpeed Insights on Google's machines (run by Paul, 31 Dec 2026, 21:22 UTC): mobile 100 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100. The 27 local runs on this laptop are kept for the record (`qa/lighthouse-deployed.jsonl`): mobile at the default 4× slowdown scored 60–79 because this host benchmarks below Lighthouse's desktop calibration; calibrated to 1× it scored 88–92. |
 | FX-12 | Works at 375px, 768px, 1440px; no layout shift from fonts or animations; no console errors | [x] | `qa/checks.jsonl`: no horizontal overflow at all three widths, CLS 0–0.0001, no console errors. One earlier run had one failed name lookup for the testnet RPC (`qa/checks-dns-blip.jsonl`); the page retried and every check still passed. |
 | FX-13 | Every existing wallet flow keeps working (restyle only) | [x] | `qa/wallet-probe.json` (mock wallet): connect, link to the app, connection shown in the app, restored after reload, no console errors. All 92 contract tests pass. A real-wallet run on a phone is in the report's manual checks. |
 
@@ -30,12 +29,12 @@ Paul's input, which this machine can't provide; the rest are recorded design dec
 
 | # | Condition | Status | Evidence |
 |---|---|---|---|
-| SB-1 | Weighted total 8.0 or higher (Design 40%, Usability 30%, Creativity 20%, Content 10%) | [x] | Reviewer: landing 8.00, app 8.00. Claude: landing 8.2, app 8.0. |
+| SB-1 | Weighted total 8.0 or higher (Design 40%, Usability 30%, Creativity 20%, Content 10%) | [x] | Three-scorer averages: landing 8.40, app 8.33 (reviewer 8.00 / 8.00; Claude 8.2 / 8.0; Paul 9.00 / 9.00). |
 | SB-2 | No single criterion below 7 | [x] | Lowest category from any scorer is 8. |
 | SB-3 | Zero Must failures in sections 4 to 15 | [~] | No known failure left. Three Musts found failing in the final audit were fixed: MO-10 (hover styles on hover devices only) and MO-6 (the meter animated width) in `999ec54`; VF-4/RS-4 (three paragraphs over 75 characters a line) in `44aedc4`. The partial rows below need a real device or Paul's input, or are recorded decisions. |
 | SB-4 | Gap list written; anything left unfixed is a recorded decision | [x] | `PHASE3_REPORT.md` → "Gaps and decisions". |
-| SB-5 | Benchmarks scored too (Stripe, Linear at 9+), else recalibrate | [x] | Stripe 9.25 (reviewer) and 9.3 (Claude); Linear 9.10 and 9.2. Family (money flows) was not scored: see the report. |
-| SB-6 | Three scorers (Paul, Claude, an independent reviewer), averaged | [~] | Claude and the reviewer are done; Paul's scores are a manual step. |
+| SB-5 | Benchmarks scored too (Stripe, Linear at 9+), else recalibrate | [x] | Averages: Stripe 9.20, Linear 9.03. Paul's own Linear total is 8.80, just under 9; the average clears it. Family (money flows) was not scored: see the report. |
+| SB-6 | Three scorers (Paul, Claude, an independent reviewer), averaged | [x] | All three scored; averages in the report's scorecard. |
 
 ## 4. Visual foundations
 
@@ -90,7 +89,7 @@ Paul's input, which this machine can't provide; the rest are recorded design dec
 | LP-4 | The next section peeks into view so people don't think the page has ended. | Screenshot at each scroll stop. | [x] | `screens/landing-*-fold.png`: the marquee and the next section show at 1440; on phones the seal peeks below the actions. |
 | LP-5 | Above-the-fold content loads immediately; nothing important waits for an animation. | Largest Contentful Paint (section 9). | [x] | The headline has no animation; the largest element (the intro sentence) moves only by transform, so it paints in the first frame (observed LCP = FCP in every Lighthouse run). |
 | LP-6 | Progressive disclosure: one section that opens details on demand beats ever more sections. | Each section earns its place. | [x] | "Show all 41 events" and the integration code open on demand; eight sections, each with one job. |
-| LP-7 | Real proof as design: every number shown is real and sourced. | Check each number. | [~] | Live numbers come from the chain. Of the three research stats, 59.2% is checked; "100%" and "$0.0042" are as the user supplied them and still need checking against the paper (manual check). |
+| LP-7 | Real proof as design: every number shown is real and sourced. | Check each number. | [x] | Live numbers come from the chain. The three research stats were checked against arXiv 2606.26028 by Paul: 59.2% and 100% (§7.4) are correct; $0.0042 now reads "the median cost to fake or wreck an agent’s reputation on BNB Chain" (the paper's introduction), and the source line names both sections. |
 | LP-8 | No stock tropes: cursor-follow blob, default smooth scroll, boilerplate WebGL plane. | Design review against this list. | [x] | None used. |
 | LP-9 | Copy in animated sections is short and punchy; no placeholder text or stock-feel images. | Read every line aloud. | [x] | No placeholder text or stock images; every row in the animated feed is a real event. |
 
@@ -111,7 +110,7 @@ Paul's input, which this machine can't provide; the rest are recorded design dec
 
 | ID | Rule | How we check it | Status | Evidence |
 |---|---|---|---|---|
-| PF-1 | Core Web Vitals "good" on mobile: LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less. | PageSpeed Insights, mobile. | [~] | Lab, deployed site (Lighthouse mobile, simulated slow 4G): CLS 0, TBT low at 1× CPU. LCP is 3.2–3.3 s *simulated* but about 1.4 s *observed* (it paints with the first paint). The simulation counts every script and font requested before this host's slow first paint. INP needs real users, and there is no field data yet for a new site; PageSpeed Insights refused keyless API calls (429). Manual check. |
+| PF-1 | Core Web Vitals "good" on mobile: LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less. | PageSpeed Insights, mobile. | [x] | PageSpeed Insights mobile (Google's machines): LCP 0.9 s, CLS 0, TBT 0 ms, all "good". INP needs real visitors; there is no field data yet for a new site, so TBT 0 ms stands in for it. |
 | PF-2 | 60 frames per second on a mid-range Android; no stutter anywhere, especially the hero. | Performance recording on a real phone. | [~] | No Android phone here. The motion is transform/opacity only and the traces show an even cycle; real-phone recording is a manual check. |
 | PF-3 | Tool order: CSS first (including CSS scroll-driven animations), then the Web Animations API, then libraries. GSAP only for complex timelines. | Code review; bundle size. | [x] | CSS for reveals, theme, steps line (scroll-driven); Web Animations API for the spark and stamp; no animation library. |
 | PF-4 | Motion stays light: animation code and assets kept small (Stripe's onboarding animation was about 5KB in total). | Bundle analyser. | [x] | No library, no images or video: the hero motion is one 12.5 KB source file (`Hero.tsx`, including the feed markup) plus 1.5 KB of motion helpers. |
@@ -177,6 +176,6 @@ Paul's input, which this machine can't provide; the rest are recorded design dec
 | RV-2 | Judged in motion: a screen recording, not only screenshots. | Recording attached to the report. | [~] | Video files are excluded from git, so motion is shown as timed frame sequences (`motion/`: 58 cycle frames, the theme switch) and measured traces. A screen recording is a manual check. |
 | RV-3 | Before-and-after comparison for every design pass, in both themes. | Side-by-side screenshots in the report. | [~] | Before: `directions/` boards from Step 2 (both themes). After: `screens/`. The reviewer's rounds compared each pass, but no side-by-side image was made. |
 | RV-4 | Every essential journey walked end to end, hunting dead ends and inconsistencies. | Journey checklist per app. | [~] | Walked: landing → app, connect (mock wallet), menus, theme, keyboard. Pay, review and publish need testnet transactions, which Phase 3 forbids; they were walked in Phase 2. |
-| RV-5 | Automated checks run (axe for accessibility, PageSpeed for speed), then manual checks for what tools can't catch. | Results pasted into the report. | [x] | Lighthouse (its accessibility audits are axe-based) on every run; PageSpeed Insights refused keyless API calls (429), so it is a manual check. |
+| RV-5 | Automated checks run (axe for accessibility, PageSpeed for speed), then manual checks for what tools can't catch. | Results pasted into the report. | [x] | Lighthouse (its accessibility audits are axe-based) on every run; PageSpeed Insights 100 in all four categories on mobile and desktop (report section 4). |
 | RV-6 | Real-device pass: mid-range Android, inside the target browser, power-saving on, mobile data. | Video from the phone. | [~] | Manual check (no phone here). |
 | RV-7 | Side-by-side benchmark scorecard completed (section 3). | Scorecard in the report. | [x] | `PHASE3_REPORT.md` → Scorecard. |
