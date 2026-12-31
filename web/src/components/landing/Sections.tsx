@@ -204,19 +204,40 @@ function ProofRow({ it }: { it: FeedItem }) {
   } else if (it.kind === 'unpaid') {
     status = 'Not counted';
     tone = s.toneBad;
-    what = 'Raw ERC-8004 post · no payment';
+    what = (
+      <>
+        Raw <span style={{ whiteSpace: 'nowrap' }}>ERC-8004</span> post · no payment
+      </>
+    );
     who = it.who;
     href = txUrl(it.tx);
   } else {
     status = 'Published';
     tone = s.toneAccent;
-    what = `Band ${bandText(it.band) ?? '—'} ★ posted to ERC-8004`;
+    what = (
+      <>
+        Band {bandText(it.band) ?? '—'} ★ posted to <span style={{ whiteSpace: 'nowrap' }}>ERC-8004</span>
+      </>
+    );
     who = ADDR.scorePublisher;
     href = txUrl(it.tx);
   }
   return (
     <li className={s.proofRow}>
-      <span className={`${s.proofStatus} ${tone}`}>{status}</span>
+      <span className={`${s.proofStatus} ${tone}`}>
+        {/* the brand's marks: a hallmark for a published band, a ticket for a paid receipt */}
+        {it.kind === 'publish' ? (
+          <svg className={s.proofMark} viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.4" />
+            <circle cx="8" cy="8" r="4.2" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="1.4 1.6" />
+          </svg>
+        ) : it.kind === 'review' ? (
+          <svg className={s.proofMark} viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 4.5h12v2a1.5 1.5 0 0 0 0 3v2H2v-2a1.5 1.5 0 0 0 0-3z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+          </svg>
+        ) : null}
+        {status}
+      </span>
       <span className={`${s.proofWho} tnum`}>{short(who)}</span>
       <span className={`${s.proofWhat} tnum`}>{what}</span>
       <span className={`${s.proofWhen} tnum`}>{it.at ? utc(it.at) : 'time not recorded'}</span>

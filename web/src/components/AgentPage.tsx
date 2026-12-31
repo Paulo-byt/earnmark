@@ -61,7 +61,7 @@ export function AgentPage({ agentId }: { agentId: string }) {
         <p className={s.testnet}>
           <span className={s.testnetLabel}>
             <span className={s.testnetDot} aria-hidden="true" />
-            BNB Smart Chain testnet · test money only
+            BSC testnet · test money only
           </span>
           {valid && id !== DEMO_AGENT_ID ? <a href={`/agent/${DEMO_AGENT_ID}`}>Go to the demo agent</a> : null}
         </p>
@@ -108,22 +108,24 @@ export function AgentPage({ agentId }: { agentId: string }) {
                         <span className={s.stepNo} aria-hidden="true">
                           {no}
                         </span>
-                        <h2 className={s.lockedTitle}>
-                          <span className="sr-only">Step {no}: </span>
-                          {title}
-                        </h2>
-                        <span className={s.lockedState}>After step I</span>
+                        <div className={s.lockedText}>
+                          <h2 className={s.lockedTitle}>
+                            <span className="sr-only">Step {no}: </span>
+                            {title}
+                          </h2>
+                          <span className={s.lockedState}>After step I</span>
+                        </div>
                       </li>
                     ))
                   )}
                 </ol>
-                {id === DEMO_AGENT_ID ? (
-                  <section className={s.activity} aria-label="On-chain activity for this agent">
-                    <ProofFeed />
-                  </section>
-                ) : null}
               </div>
             </div>
+            {id === DEMO_AGENT_ID ? (
+              <section className={s.activity} aria-label="On-chain activity for this agent">
+                <ProofFeed />
+              </section>
+            ) : null}
             <section className={s.contracts} aria-labelledby="contracts-title">
               <h2 id="contracts-title">Contracts on BSC testnet</h2>
               <ul>

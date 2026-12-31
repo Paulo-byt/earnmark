@@ -90,8 +90,23 @@
   border-radius: var(--radius-lg);
   color: var(--muted);
 }
-.lockedTitle {
+.lockedText {
   flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+  min-width: 0;
+}
+@media (max-width: 479px) {
+  /* phones: the state goes under the title, so the title keeps its line */
+  .lockedText {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.lockedTitle {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
@@ -154,22 +169,16 @@
   grid-template-columns: 1.25fr 1fr;
   gap: 14px;
 }
-/* the verified band leads: the hallmark sits beside its value */
+/* the verified band leads: the hallmark carries its value */
 .scoreCardVerified {
-  --seal: 116px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: 16px;
-  align-items: start;
-}
-.scoreCardVerified > :not(.cardSeal) {
-  grid-column: 1;
+  --seal: 184px;
+  display: flex;
+  flex-direction: column;
 }
 .cardSeal {
-  grid-column: 2;
-  grid-row: 1 / span 3;
   align-self: center;
-  transform: rotate(-8deg);
+  margin: 6px 0 18px;
+  transform: rotate(-6deg);
 }
 .sealSpace {
   display: block;
@@ -181,7 +190,7 @@
 }
 @media (max-width: 479px) {
   .scoreCardVerified {
-    --seal: 92px;
+    --seal: 168px;
   }
 }
 .scoreGap {

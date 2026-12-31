@@ -4,7 +4,7 @@
 //   WEIGHTED (a paying customer's review): a gold spark travels from the row into the seal, the seal stamps and
 //   its ring brightens. REJECTED (a raw ERC-8004 post with no payment): the row shakes and fades, never reaching it.
 // Off under reduced motion and when "Pause motion" is on; also idle while the hero is off-screen or the tab hidden.
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
 import { SEALED_AMOUNT } from '@/lib/copy';
 import { useMotionAllowed } from '@/lib/motion';
@@ -49,7 +49,8 @@ export function Hero() {
           <p className={s.heroKicker}>
             <span className="live-dot" aria-hidden="true" />
             <span className={s.kickerParts}>
-              <span>Live on BSC testnet</span> · <span>Zama FHE</span> · <span>ERC-8004</span>
+              <span>Live on BSC testnet</span> · <span>Zama FHE</span>
+              <span className={s.kickerLong}> · ERC-8004</span>
             </span>
           </p>
           <h1 id="hero-title" className={s.h1}>

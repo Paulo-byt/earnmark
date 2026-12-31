@@ -80,6 +80,11 @@
 .compact .sealBand {
   font-size: calc(var(--seal, 200px) * 0.17);
 }
+/* larger ring letters on small seals, so the ring stays readable (the path length is fixed; spacing adapts) */
+.compact .sealText {
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
 /* the impression ring: pushed out once when a weighted review is stamped (hero only) */
 .sealRipple {
   position: absolute;

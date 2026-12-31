@@ -98,6 +98,10 @@
 /* the composition: medallion seal stamped onto the ledger card */
 .visual {
   --seal: clamp(250px, 23.5vw, 340px);
+  /* when scrolled to, the whole seal clears the sticky nav */
+  scroll-margin-top: calc(var(--nav-h) + 20px);
+  /* the card's small print: a step darker than muted, so it reads easily at its size */
+  --fine: color-mix(in oklch, var(--muted) 65%, var(--ink));
   position: relative;
   display: flex;
   flex-direction: column;
@@ -135,7 +139,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--muted);
+  color: var(--fine);
   font-size: 13.5px;
   text-decoration: none;
 }
@@ -197,8 +201,8 @@
 }
 .feedWhat {
   grid-area: what;
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--fine);
+  font-size: 13.5px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -209,7 +213,7 @@
 .feedStars {
   grid-area: stars;
   justify-self: end;
-  color: var(--muted);
+  color: var(--fine);
   font-size: 13px;
   white-space: nowrap;
 }
@@ -264,8 +268,8 @@
   flex-wrap: wrap;
   gap: 8px;
   min-height: 44px;
-  color: var(--muted);
-  font-size: 13px;
+  color: var(--fine);
+  font-size: 14px;
 }
 .sealStatus :global(.live-dot) {
   color: var(--good);
@@ -609,10 +613,22 @@
   font-size: 14.5px;
 }
 .proofStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+}
+.proofMark {
+  flex: none;
+  width: 15px;
+  height: 15px;
+}
+/* "Band 3.5–4.0 ★ posted to ERC-8004": keep protocol names whole */
+.proofWhat {
+  hyphens: none;
 }
 .toneGood {
   color: var(--good);
@@ -847,9 +863,19 @@
   }
   .proofRow {
     grid-template-columns: 100px 120px minmax(0, 1fr) auto;
+    row-gap: 0;
   }
+  .proofStatus,
+  .proofWho,
+  .proofWhat,
+  .proofLink {
+    grid-row: 1;
+  }
+  /* the time moves under the description instead of being dropped */
   .proofWhen {
-    display: none;
+    grid-column: 3;
+    grid-row: 2;
+    font-size: 12.5px;
   }
 }
 @media (max-width: 899px) {
@@ -870,9 +896,28 @@
   }
   .heroGrid {
     width: calc(100% - 40px);
+    gap: 28px;
+  }
+  /* phones: a tighter hero, so the seal (the proof) starts on the first screen */
+  .h1 {
+    font-size: 40px;
+  }
+  .heroKicker {
+    margin-bottom: 18px;
+  }
+  .kickerLong {
+    display: none;
   }
   .sub {
-    font-size: 17px;
+    margin-top: 18px;
+    font-size: 16.5px;
+  }
+  .ctas {
+    margin-top: 26px;
+    gap: 10px;
+  }
+  .heroNote {
+    margin-top: 12px;
   }
   /* phones: both hero actions full width, one per line, the same size */
   .ctas > :global(.btn) {
@@ -907,9 +952,21 @@
     grid-template-areas:
       'status link'
       'who who'
-      'what what';
+      'what what'
+      'when when';
     row-gap: 2px;
     padding: 10px 0;
+  }
+  .proofStatus,
+  .proofWho,
+  .proofWhat,
+  .proofLink,
+  .proofWhen {
+    grid-row: auto;
+    grid-column: auto;
+  }
+  .proofWhen {
+    grid-area: when;
   }
   .proofStatus {
     grid-area: status;

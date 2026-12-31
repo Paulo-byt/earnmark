@@ -3,9 +3,11 @@
 // (b) Earnmark verified band: getSummary over our ScorePublisher only, with our tags. The publisher revokes
 //     its previous entry on each publish, so this is exactly the latest band's lower edge.
 import { useQuery } from '@tanstack/react-query';
+import { useEffect, useRef } from 'react';
 
 import { ADDR, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
 import { bandRange, explainError, publicClient, reputationAbi, reviewBookAbi, scorePublisherAbi } from '@/lib/chain';
+import { useMotionAllowed } from '@/lib/motion';
 
 import s from './app.module.css';
 import { Seal } from './seal/Seal';
@@ -37,6 +39,19 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
   const rangeText = range ? (range.low === range.high ? '5.0' : `${range.low.toFixed(1)}–${range.high.toFixed(1)}`) : null;
   const loading = q.isPending;
 
+  // The stamp: when the band is read (on load and after Refresh), the seal is pressed once, as on the landing page.
+  // Off with reduced motion or when motion is paused.
+  const allowed = useMotionAllowed();
+  const centerRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<SVGCircleElement>(null);
+  const stampedAt = q.dataUpdatedAt;
+  useEffect(() => {
+    if (!allowed || !stampedAt || !rangeText) return;
+    const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
+    centerRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.9)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 560, easing: ease });
+    ringRef.current?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], { duration: 1200, easing: ease });
+  }, [allowed, stampedAt, rangeText]);
+
   return (
     <section className={s.scoreSection} aria-labelledby="scores-title" aria-busy={loading}>
       <div className={s.panelHead}>
@@ -57,11 +72,16 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
       ) : (
         <div className={s.scores}>
           <article className={`${s.scoreCard} ${s.scoreCardVerified}`}>
-            <h3 className={s.scoreLabel}>Earnmark verified band</h3>
-            <p className={`${s.scoreValue} tnum`}>
-              {loading ? <span className={s.skel} aria-hidden="true">3.5–4.0</span> : rangeText ?? 'Not yet'}
-              {rangeText ? <span className={s.scoreUnit}> ★</span> : null}
-            </p>
+            <h3 className={s.scoreLabel}>Verified band</h3>
+            {/* the hallmark carries the band (its centre is read out to screen readers). While loading, its space is kept
+                but nothing is drawn: an empty or guessed seal would claim something untrue. */}
+            <div className={s.cardSeal}>
+              {loading ? (
+                <span className={s.sealSpace} aria-hidden="true" />
+              ) : (
+                <Seal compact band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} centerRef={centerRef} ringRef={ringRef} />
+              )}
+            </div>
             <p className={s.scoreNote}>
               {loading ? (
                 <span className={s.skel} aria-hidden="true">
@@ -79,15 +99,6 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
                 </>
               )}
             </p>
-            {/* the hallmark: decorative here, the band is read out above */}
-            <div className={s.cardSeal} aria-hidden="true">
-              {/* while loading, keep its space but draw nothing: an empty or guessed seal would claim something untrue */}
-              {loading ? (
-                <span className={s.sealSpace} />
-              ) : (
-                <Seal compact band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} />
-              )}
-            </div>
           </article>
           <article className={s.scoreCard}>
             <h3 className={s.scoreLabel}>Raw ERC-8004 average</h3>
