@@ -79,7 +79,15 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
               {loading ? (
                 <span className={s.sealSpace} aria-hidden="true" />
               ) : (
-                <Seal compact label="★ out of 5" band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} centerRef={centerRef} ringRef={ringRef} />
+                <Seal
+                  compact
+                  label="★ out of 5"
+                  band={rangeText}
+                  // spoken as "3.5 to 4.0 stars", as on the landing (a dash can be read out as "dash")
+                  words={range ? (range.low === range.high ? '5.0 stars' : `${range.low.toFixed(1)} to ${range.high.toFixed(1)} stars`) : 'not published yet'}
+                  centerRef={centerRef}
+                  ringRef={ringRef}
+                />
               )}
             </div>
             <p className={s.scoreNote}>
