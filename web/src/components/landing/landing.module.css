@@ -329,7 +329,8 @@
   color: var(--good);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .heroCopy > * {
+  /* the headline itself doesn't animate: it is the largest paint (LCP) and must paint with the first frame */
+  .heroCopy > :not(h1) {
     animation: rise 640ms var(--ease-out) both;
   }
   .heroCopy > :nth-child(3) {

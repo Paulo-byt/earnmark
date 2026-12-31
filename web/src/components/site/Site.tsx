@@ -1,9 +1,8 @@
 'use client';
 // Site chrome shared by the landing page and the app screens.
-import { useEffect, useId, useRef, useState } from 'react';
-import { useConnect, useConnection } from 'wagmi';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 
-import { CHAIN_ID, DEMO_AGENT_ID } from '@/generated/deployment';
+import { DEMO_AGENT_ID } from '@/generated/deployment';
 import { setMotionPaused, usePaused } from '@/lib/motion';
 import { THEME_KEY, currentTheme, switchTheme, systemTheme, type Theme } from '@/lib/theme';
 
@@ -74,37 +73,6 @@ export function MotionToggle({ className }: { className?: string }) {
   );
 }
 
-export function ConnectButton() {
-  const { address, isConnected } = useConnection();
-  const { connect, connectors, isPending } = useConnect();
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  if (mounted && isConnected && address) {
-    return (
-      <a className={s.connect} href={APP_HREF} aria-label={`Wallet ${address} connected. Open the app`}>
-        <span className="live-dot" aria-hidden="true" />
-        <span className="tnum">
-          {address.slice(0, 6)}…{address.slice(-4)}
-        </span>
-      </a>
-    );
-  }
-  return (
-    <button
-      type="button"
-      className={s.connect}
-      disabled={isPending}
-      onClick={() => {
-        // No browser wallet: the app page explains how to get one.
-        if (mounted && 'ethereum' in window && connectors[0]) connect({ connector: connectors[0], chainId: CHAIN_ID });
-        else window.location.href = APP_HREF;
-      }}
-    >
-      {isPending ? 'Connecting…' : 'Connect wallet'}
-    </button>
-  );
-}
-
 const LINKS = [
   { hash: '#how', label: 'How it works' },
   { hash: '#live', label: 'Live score' },
@@ -112,8 +80,12 @@ const LINKS = [
 ];
 const DOCS = 'https://github.com/Paulo-byt/earnmark#readme';
 
-/** base: '' on the landing page (in-page anchors), '/' elsewhere. */
-export function Nav({ base = '' }: { base?: '' | '/' }) {
+/**
+ * base: '' on the landing page (in-page anchors), '/' elsewhere.
+ * wallet: the Connect button. The app page passes the wagmi one (ConnectButton.tsx); the landing passes a lazy one
+ * (LazyConnect.tsx) so it doesn't download wagmi until someone clicks.
+ */
+export function Nav({ base = '', wallet }: { base?: '' | '/'; wallet: ReactNode }) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -164,7 +136,7 @@ export function Nav({ base = '' }: { base?: '' | '/' }) {
         </nav>
         <div className={s.navActions}>
           <ThemeToggle />
-          <ConnectButton />
+          {wallet}
           <button
             ref={btnRef}
             type="button"

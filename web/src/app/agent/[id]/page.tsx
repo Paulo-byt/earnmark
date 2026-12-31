@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { AgentPage } from '@/components/AgentPage';
+import { WalletProviders } from '@/components/WalletProviders';
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
@@ -13,5 +14,9 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 export default async function AgentRoute({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  return <AgentPage agentId={id} />;
+  return (
+    <WalletProviders>
+      <AgentPage agentId={id} />
+    </WalletProviders>
+  );
 }

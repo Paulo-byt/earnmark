@@ -12,6 +12,7 @@ import { PayPanel } from './PayPanel';
 import { PublishPanel } from './PublishPanel';
 import { Receipts } from './Receipts';
 import { Scores } from './Scores';
+import { ConnectButton } from './site/ConnectButton';
 import { Footer, Nav } from './site/Site';
 import s from './app.module.css';
 import { WalletPanel } from './WalletPanel';
@@ -35,7 +36,7 @@ export function AgentPage({ agentId }: { agentId: string }) {
 
   return (
     <div className={s.app}>
-      <Nav base="/" />
+      <Nav base="/" wallet={<ConnectButton />} />
       <main id="main" tabIndex={-1} className={`page ${s.main}`}>
         <p className={s.testnet}>
           <span className={s.testnetDot} aria-hidden="true" /> BNB Smart Chain testnet · test money only

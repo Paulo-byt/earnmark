@@ -1,13 +1,17 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 import type { Score } from '@/lib/score';
 
+import { LazyConnect } from '../site/LazyConnect';
 import { Footer, Nav } from '../site/Site';
 import { ScoreProvider } from './data';
 import { Hero } from './Hero';
 import s from './landing.module.css';
-import { Credits, How, Integrate, Limits, LiveProof, Marquee, Privacy, Why } from './Sections';
+import { LiveProof, Marquee } from './Sections';
+
+/** Server-rendered sections, passed in from the page so the browser doesn't hydrate them. */
+export type StaticSlots = { why: ReactNode; how: ReactNode; privacy: ReactNode; limits: ReactNode; integrate: ReactNode; credits: ReactNode };
 
 /**
  * Scroll layer. Effects follow the scroll and never take it over (LP-1).
@@ -56,7 +60,7 @@ function usePageMotion(ref: React.RefObject<HTMLDivElement | null>) {
   }, [ref]);
 }
 
-export function Landing({ initialScore }: { initialScore: Score }) {
+export function Landing({ initialScore, slots }: { initialScore: Score; slots: StaticSlots }) {
   const ref = useRef<HTMLDivElement>(null);
   usePageMotion(ref);
   return (
@@ -67,17 +71,17 @@ export function Landing({ initialScore }: { initialScore: Score }) {
           <span className={`${s.layer} ${s.layerLive}`} />
           <span className={`${s.layer} ${s.layerEnd}`} />
         </div>
-        <Nav />
+        <Nav wallet={<LazyConnect />} />
         <main id="main" tabIndex={-1}>
           <Hero />
           <Marquee />
-          <Why />
-          <How />
+          {slots.why}
+          {slots.how}
           <LiveProof />
-          <Privacy />
-          <Limits />
-          <Integrate />
-          <Credits />
+          {slots.privacy}
+          {slots.limits}
+          {slots.integrate}
+          {slots.credits}
         </main>
         <Footer />
       </div>
