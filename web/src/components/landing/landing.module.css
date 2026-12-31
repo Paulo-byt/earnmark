@@ -711,8 +711,8 @@
   font-weight: 700;
   white-space: nowrap;
 }
-:global(html[data-theme='light']) .band .publicChip {
-  color: oklch(0.8 0.08 158);
+.band .publicChip {
+  color: var(--band-good);
 }
 .privacyNote {
   margin: 16px 0 0;

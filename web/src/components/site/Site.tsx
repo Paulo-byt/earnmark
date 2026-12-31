@@ -32,7 +32,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       try {
         if (localStorage.getItem(THEME_KEY)) return; // the visitor's own choice wins
       } catch {}
-      switchTheme(systemTheme(), undefined, false);
+      switchTheme(systemTheme(), false);
     };
     mq.addEventListener('change', onSystem);
     return () => {
@@ -47,10 +47,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       className={`${s.iconBtn} ${className ?? ''}`}
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
-      onClick={(e) => {
-        const r = e.currentTarget.getBoundingClientRect();
-        switchTheme(next, { x: r.left + r.width / 2, y: r.top + r.height / 2 });
-      }}
+      onClick={() => switchTheme(next)}
     >
       {/* Both icons are drawn; CSS shows the right one from html[data-theme], so there's no flash before hydration. */}
       <svg className={s.iconSun} width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">

@@ -1,8 +1,8 @@
 'use client';
 // Theme switching. Follows the system until the visitor chooses; the choice is remembered (TH-2).
-// The switch is one circular reveal of the new theme (≤ 300 ms) using the View Transitions API: every pixel
-// flips from the old theme to the new one at once, so text never passes through low contrast mid-switch.
-// Without the API, or with reduced motion, the switch is instant.
+// Every colour is a CSS variable on :root, so setting data-theme swaps them all in one step. The change is shown
+// with the View Transitions API as one hard-edged top-to-bottom wipe (280 ms, --theme-wipe in globals.css):
+// pixels are never blended, so contrast never dips. Without the API, or with reduced motion, it is instant.
 
 export type Theme = 'light' | 'dark';
 export const THEME_KEY = 'earnmark-theme';
@@ -23,7 +23,7 @@ function apply(t: Theme) {
 type VT = { ready: Promise<void>; finished: Promise<void> };
 type DocVT = Document & { startViewTransition?: (cb: () => void) => VT };
 
-export function switchTheme(next: Theme, origin?: { x: number; y: number }, remember = true) {
+export function switchTheme(next: Theme, remember = true) {
   if (remember) {
     try {
       localStorage.setItem(THEME_KEY, next);
@@ -39,17 +39,6 @@ export function switchTheme(next: Theme, origin?: { x: number; y: number }, reme
     done();
     return;
   }
-  const x = origin?.x ?? window.innerWidth - 40;
-  const y = origin?.y ?? 34;
-  const r = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
   const vt = doc.startViewTransition(() => apply(next));
-  vt.ready
-    .then(() => {
-      root.animate(
-        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] },
-        { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', pseudoElement: '::view-transition-new(root)' },
-      );
-    })
-    .catch(() => {});
   vt.finished.finally(done);
 }

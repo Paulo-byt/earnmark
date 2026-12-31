@@ -48,6 +48,7 @@
   --band-muted: oklch(0.786 0.027 var(--in-hue));
   --band-label: oklch(0.783 calc(var(--in-accent-chroma) * 1.01) var(--in-accent-hue));
   --band-hairline: oklch(0.954 0.013 var(--in-hue) / 0.14);
+  --band-good: oklch(0.8 0.08 158);
   --focus: var(--accent);
 }
 
@@ -74,6 +75,7 @@
   --band-muted: var(--muted);
   --band-label: var(--accent);
   --band-hairline: var(--hairline);
+  --band-good: var(--good);
 }
 
 *,
@@ -154,12 +156,20 @@ textarea {
   border: 0;
 }
 
-/* ---------- theme switch: one 280 ms circular reveal (no colour interpolation, so contrast never dips) ---------- */
+/* ---------- theme switch ----------
+   Every colour is a variable on :root, swapped in one step by data-theme (no per-element colour transitions).
+   The change is shown with the View Transitions API (lib/theme.ts) as one hard-edged wipe, top to bottom:
+   the new-theme snapshot is revealed by a moving straight edge over the old one. Pixels are never blended,
+   so every pixel is always fully one theme or the other, and no text passes through low contrast. A crossfade
+   was measured and rejected: mid-fade, text dropped to about 1.3:1. */
 html.theme-switching,
 html.theme-switching *,
 html.theme-switching *::before,
 html.theme-switching *::after {
   transition: none !important;
+}
+:root {
+  --theme-wipe: 280ms;
 }
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -168,6 +178,15 @@ html.theme-switching *::after {
 }
 ::view-transition-new(root) {
   z-index: 2;
+  animation: theme-wipe var(--theme-wipe) var(--ease-move) both;
+}
+@keyframes theme-wipe {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
 }
 
 /* ---------- one-time reveals (armed only when motion is allowed, desktop only) ---------- */
