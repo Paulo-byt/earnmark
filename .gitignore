@@ -64,6 +64,15 @@ out
 .vercel
 next-env.d.ts
 
+# --- local tool caches and environments ----------------------------------
+.venv/
+venv/
+__pycache__/
+.cache/
+.eslintcache
+.turbo
+.claude/settings.local.json
+
 # --- misc ----------------------------------------------------------------
 *.log
 .DS_Store
