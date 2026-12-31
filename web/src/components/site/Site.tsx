@@ -20,12 +20,15 @@ export function BrandMark({ className, size = 24 }: { className?: string; size?:
   );
 }
 
+let systemWatcher = false;
+
 export function ThemeToggle({ className }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
   useEffect(() => {
     setTheme(currentTheme());
     const onTheme = (e: Event) => setTheme((e as CustomEvent<Theme>).detail);
     window.addEventListener('earnmark-theme', onTheme);
+    // Follow the system setting. The toggle is on the page twice (bar and phone menu); only one copy listens.
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onSystem = () => {
       try {
@@ -33,10 +36,17 @@ export function ThemeToggle({ className }: { className?: string }) {
       } catch {}
       switchTheme(systemTheme(), false);
     };
-    mq.addEventListener('change', onSystem);
+    const owns = !systemWatcher;
+    if (owns) {
+      systemWatcher = true;
+      mq.addEventListener('change', onSystem);
+    }
     return () => {
       window.removeEventListener('earnmark-theme', onTheme);
-      mq.removeEventListener('change', onSystem);
+      if (owns) {
+        mq.removeEventListener('change', onSystem);
+        systemWatcher = false;
+      }
     };
   }, []);
   const next: Theme = theme === 'dark' ? 'light' : 'dark';
@@ -74,9 +84,9 @@ export function MotionToggle({ className }: { className?: string }) {
 }
 
 const LINKS = [
-  { hash: '#how', label: 'How it works' },
-  { hash: '#live', label: 'Live score' },
-  { hash: '#why', label: 'Why it matters' },
+  { href: '#how', label: 'How it works' },
+  { href: '#live', label: 'Live score' },
+  { href: '#why', label: 'Why it matters' },
 ];
 const DOCS = 'https://github.com/Paulo-byt/earnmark#readme';
 
@@ -84,8 +94,17 @@ const DOCS = 'https://github.com/Paulo-byt/earnmark#readme';
  * base: '' on the landing page (in-page anchors), '/' elsewhere.
  * wallet: the Connect button. The app page passes the wagmi one (ConnectButton.tsx); the landing passes a lazy one
  * (LazyConnect.tsx) so it doesn't download wagmi until someone clicks.
+ * links: the page's own links (the app page passes its own); default: the landing's sections.
  */
-export function Nav({ base = '', wallet }: { base?: '' | '/'; wallet: ReactNode }) {
+export function Nav({
+  base = '',
+  wallet,
+  links: linkList,
+}: {
+  base?: '' | '/';
+  wallet: ReactNode;
+  links?: { href: string; label: string }[];
+}) {
   const [open, setOpen] = useState(false);
   const menuId = useId();
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -113,8 +132,8 @@ export function Nav({ base = '', wallet }: { base?: '' | '/'; wallet: ReactNode 
 
   const links = (
     <>
-      {LINKS.map((l) => (
-        <a key={l.hash} className={s.navLink} href={`${base}${l.hash}`} onClick={() => setOpen(false)}>
+      {(linkList ?? LINKS.map((l) => ({ ...l, href: base + l.href }))).map((l) => (
+        <a key={l.href} className={s.navLink} href={l.href} onClick={() => setOpen(false)}>
           {l.label}
         </a>
       ))}
@@ -135,7 +154,7 @@ export function Nav({ base = '', wallet }: { base?: '' | '/'; wallet: ReactNode 
           {links}
         </nav>
         <div className={s.navActions}>
-          <ThemeToggle />
+          <ThemeToggle className={s.themeInBar} />
           {wallet}
           <button
             ref={btnRef}
@@ -153,7 +172,14 @@ export function Nav({ base = '', wallet }: { base?: '' | '/'; wallet: ReactNode 
         </div>
       </div>
       <div id={menuId} ref={panelRef} className={s.menuPanel} data-open={open || undefined} hidden={!open}>
-        <nav aria-label="Main (menu)">{links}</nav>
+        <nav aria-label="Main (menu)">
+          {links}
+          {/* phones only (CSS): the theme switch lives here instead of in the crowded bar */}
+          <div className={s.menuTheme}>
+            <span aria-hidden="true">Theme</span>
+            <ThemeToggle />
+          </div>
+        </nav>
       </div>
     </header>
   );

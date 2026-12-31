@@ -40,5 +40,7 @@ export function switchTheme(next: Theme, remember = true) {
     return;
   }
   const vt = doc.startViewTransition(() => apply(next));
-  vt.finished.finally(done);
+  // A transition skipped by a newer one rejects `ready` with an AbortError: expected, not an error.
+  vt.ready.catch(() => {});
+  vt.finished.catch(() => {}).finally(done);
 }

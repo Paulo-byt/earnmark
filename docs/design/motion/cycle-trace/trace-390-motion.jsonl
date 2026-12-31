@@ -1,18 +1,19 @@
 {"t":1,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
 {"t":1,"event":"row shakes","x":10}
-{"t":1611,"rows":4,"visible":"0x452D…fD71:R | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
-{"t":2603,"rows":3,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
-{"t":3134,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
-{"t":6194,"rows":4,"visible":"0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
-{"t":6194,"event":"row shakes","x":5.8}
-{"t":6835,"event":"spark starts","distToSealCentre":242}
-{"t":7548,"event":"spark ends","closestToSealCentre":0}
-{"t":7660,"event":"stamp + ring brighten","scale":0.949,"ring":1}
-{"t":7948,"event":"stamp ends"}
-{"t":10832,"rows":4,"visible":"0xF6Fa…6081:W | 0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W"}
-{"t":11476,"event":"spark starts","distToSealCentre":240}
-{"t":12159,"event":"spark ends","closestToSealCentre":0}
-{"t":12210,"event":"stamp + ring brighten","scale":0.968,"ring":0.26}
-{"t":12576,"event":"stamp ends"}
-{"variant":"motion","width":390,"samples":239,"minVisibleRows":3,"maxVisibleRows":4,"msWithFewerThan4Rows":450,"sparks":2,"stamps":2,"shakes":2}
+{"t":1476,"rows":4,"visible":"0x452D…fD71:R | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":1476,"event":"row shakes","x":5.8}
+{"t":2516,"rows":3,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":3027,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
+{"t":6074,"event":"row shakes","x":4.6}
+{"t":6141,"rows":4,"visible":"0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"t":6799,"event":"spark starts","distToSealCentre":242}
+{"t":7494,"event":"spark ends","closestToSealCentre":1}
+{"t":7494,"event":"stamp + ring brighten","scale":0.958,"ring":0.3}
+{"t":7847,"event":"stamp ends"}
+{"t":10720,"rows":4,"visible":"0xF6Fa…6081:W | 0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W"}
+{"t":11410,"event":"spark starts","distToSealCentre":241}
+{"t":12118,"event":"spark ends","closestToSealCentre":0}
+{"t":12118,"event":"stamp + ring brighten","scale":0.917,"ring":0.59}
+{"t":12459,"event":"stamp ends"}
+{"variant":"motion","width":390,"samples":238,"minVisibleRows":3,"maxVisibleRows":4,"msWithFewerThan4Rows":450,"sparks":2,"stamps":2,"shakes":3}
 {"consoleErrors":[]}

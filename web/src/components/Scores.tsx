@@ -8,6 +8,7 @@ import { ADDR, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
 import { bandRange, explainError, publicClient, reputationAbi, reviewBookAbi, scorePublisherAbi } from '@/lib/chain';
 
 import s from './app.module.css';
+import { Seal } from './seal/Seal';
 
 const toNumber = (value: bigint, decimals: number) => Number(value) / 10 ** decimals;
 
@@ -55,25 +56,6 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
         </p>
       ) : (
         <div className={s.scores}>
-          <article className={s.scoreCard}>
-            <h3 className={s.scoreLabel}>Raw ERC-8004 average</h3>
-            <p className={`${s.scoreValue} tnum`}>
-              {loading ? <span className={s.skel} aria-hidden="true">4.15</span> : rawAvg === null ? '—' : rawAvg.toFixed(2)}
-              <span className={s.scoreUnit}> / 5</span>
-            </p>
-            <p className={s.scoreNote}>
-              {loading ? (
-                <span className={s.skel} aria-hidden="true">35 entries from 33 addresses.</span>
-              ) : rawAvg === null ? (
-                'No feedback yet.'
-              ) : (
-                <>
-                  <span className="tnum">{d!.raw![0].toString()}</span> entries from <span className="tnum">{d!.clients}</span> addresses.
-                </>
-              )}{' '}
-              Anyone can post. No payment needed.
-            </p>
-          </article>
           <article className={`${s.scoreCard} ${s.scoreCardVerified}`}>
             <h3 className={s.scoreLabel}>Earnmark verified band</h3>
             <p className={`${s.scoreValue} tnum`}>
@@ -97,9 +79,41 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
                 </>
               )}
             </p>
+            {/* the hallmark: decorative here, the band is read out above */}
+            <div className={s.cardSeal} aria-hidden="true">
+              {/* while loading, keep its space but draw nothing: an empty or guessed seal would claim something untrue */}
+              {loading ? (
+                <span className={s.sealSpace} />
+              ) : (
+                <Seal compact band={rangeText} words={rangeText ? `${rangeText} stars` : 'not published yet'} />
+              )}
+            </div>
+          </article>
+          <article className={s.scoreCard}>
+            <h3 className={s.scoreLabel}>Raw ERC-8004 average</h3>
+            <p className={`${s.scoreValue} tnum`}>
+              {loading ? <span className={s.skel} aria-hidden="true">4.15</span> : rawAvg === null ? '—' : rawAvg.toFixed(2)}
+              <span className={s.scoreUnit}> / 5</span>
+            </p>
+            <p className={s.scoreNote}>
+              {loading ? (
+                <span className={s.skel} aria-hidden="true">35 entries from 33 addresses.</span>
+              ) : rawAvg === null ? (
+                'No feedback yet.'
+              ) : (
+                <>
+                  <span className="tnum">{d!.raw![0].toString()}</span> entries from <span className="tnum">{d!.clients}</span> addresses.
+                </>
+              )}{' '}
+              Anyone can post. No payment needed.
+            </p>
           </article>
         </div>
       )}
+      <p className={s.scoreGap}>
+        Why they differ: the raw average counts every post, including wallets that never paid. The verified band counts only
+        paying customers, each weighted by what they spent.
+      </p>
     </section>
   );
 }

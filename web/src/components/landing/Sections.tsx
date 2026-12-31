@@ -6,8 +6,9 @@ import { useState } from 'react';
 import { ADDR, DEMO_AGENT_ID } from '@/generated/deployment';
 import { addrUrl, txUrl } from '@/lib/chain';
 import { SEALED_AMOUNT } from '@/lib/copy';
-import { bandText } from '@/lib/score';
+import { bandText, bandWords } from '@/lib/score';
 
+import { Seal } from '../seal/Seal';
 import { APP_HREF } from '../site/Site';
 import { BAKED_ITEMS, ScoreStatusLine, short, useProof, useScore, type FeedItem } from './data';
 import s from './landing.module.css';
@@ -90,6 +91,10 @@ export function LiveProof() {
             <p className={s.scoreNote}>
               Paying customers only. Weighted by sealed spend, capped per payer.
             </p>
+            {/* the hallmark, stamped on the card (decorative: the band is read out above) */}
+            <div className={s.cardSeal} aria-hidden="true">
+              <Seal compact band={band} words={bandWords(score.band)} />
+            </div>
           </article>
         </div>
         <p className={s.scoreStatus}>
@@ -144,7 +149,8 @@ function ProofCounters() {
 
 const FIRST = 8;
 
-function ProofFeed() {
+/** Every on-chain event for the demo agent (also shown on the demo agent's app page). */
+export function ProofFeed() {
   const q = useProof();
   const [all, setAll] = useState(false);
   const items: FeedItem[] = [...(q.data?.fresh ?? []), ...[...BAKED_ITEMS].reverse()].map((it) =>
@@ -213,7 +219,7 @@ function ProofRow({ it }: { it: FeedItem }) {
       <span className={`${s.proofStatus} ${tone}`}>{status}</span>
       <span className={`${s.proofWho} tnum`}>{short(who)}</span>
       <span className={`${s.proofWhat} tnum`}>{what}</span>
-      <span className={`${s.proofWhen} tnum`}>{it.at ? utc(it.at) : 'after the evaluation'}</span>
+      <span className={`${s.proofWhen} tnum`}>{it.at ? utc(it.at) : 'time not recorded'}</span>
       <a className={s.proofLink} href={href} target="_blank" rel="noreferrer">
         {linkText}
         <span className="sr-only"> on BscScan (opens in a new tab)</span> ↗

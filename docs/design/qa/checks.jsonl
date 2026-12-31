@@ -1,13 +1,13 @@
 {"check":"landing-375","overflowX":false,"cls":0,"connectLines":1,"menuButton":true,"navLinks":false,"menuOpens":true,"escClosesAndReturnsFocus":true,"smallTargets":[]}
 {"check":"landing-768","overflowX":false,"cls":0,"connectLines":1,"menuButton":true,"navLinks":false,"menuOpens":true,"escClosesAndReturnsFocus":true,"smallTargets":[]}
 {"check":"landing-1440","overflowX":false,"cls":0,"connectLines":1,"menuButton":false,"navLinks":true,"smallTargets":[]}
-{"check":"agent-375","overflowX":false,"cls":0.0002,"connectLines":1,"menuButton":true,"navLinks":false,"menuOpens":true,"escClosesAndReturnsFocus":true,"smallTargets":[]}
+{"check":"agent-375","overflowX":false,"cls":0,"connectLines":1,"menuButton":true,"navLinks":false,"menuOpens":true,"escClosesAndReturnsFocus":true,"smallTargets":[]}
 {"check":"agent-768","overflowX":false,"cls":0.0001,"connectLines":1,"menuButton":true,"navLinks":false,"menuOpens":true,"escClosesAndReturnsFocus":true,"smallTargets":[]}
 {"check":"agent-1440","overflowX":false,"cls":0,"connectLines":1,"menuButton":false,"navLinks":true,"smallTargets":[]}
-{"check":"landing-keyboard","stops":30,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
-{"check":"agent-keyboard","stops":20,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
+{"check":"landing-keyboard","stops":29,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
+{"check":"agent-keyboard","stops":28,"noRing":[],"offScreen":[],"hiddenUnderNav":[]}
 {"check":"landing-reduced-motion=true","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":0,"runningAnimations":0,"motionToggleShown":false}
-{"check":"landing-reduced-motion=false","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":22,"runningAnimations":10,"motionToggleShown":true}
-{"check":"pause-motion","motion":"paused","pressed":"true","rowsShownWhilePaused":4,"feedFrozen":true,"before":"0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R","after":"0x1d83…0e64:W | 0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R"}
+{"check":"landing-reduced-motion=false","hiddenOnScreen":0,"hiddenBelowFoldUntilScrolled":22,"runningAnimations":9,"motionToggleShown":true}
+{"check":"pause-motion","motion":"paused","pressed":"true","rowsShownWhilePaused":4,"feedFrozen":true,"before":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W","after":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
 {"check":"theme-memory","switchedTo":"light","onOtherPageAfterReload":"light","themeColorMeta":"#f6f2ea"}
-{"done":true,"seconds":98,"consoleErrors":[]}
+{"done":true,"seconds":74,"consoleErrors":[]}

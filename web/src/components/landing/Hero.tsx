@@ -10,12 +10,13 @@ import { SEALED_AMOUNT } from '@/lib/copy';
 import { useMotionAllowed } from '@/lib/motion';
 import { bandText, bandWords } from '@/lib/score';
 
+import { Seal } from '../seal/Seal';
 import { MotionToggle } from '../site/Site';
 import { BAKED_ITEMS, ScoreStatusLine, short, useScore, type FeedItem } from './data';
 import s from './landing.module.css';
 
 const SUB =
-  'Earnmark lets only paying customers review an AI agent. Each review is weighted by what they spent, sealed with Zama FHE, and only a fair star band is published to ERC-8004.';
+  'Only customers who actually paid an AI agent can review it. Each review counts by what they spent, every amount stays private, and only a fair star range is made public.';
 const SLOTS = 4;
 const CYCLE_MS = 4600;
 const ROW_H = 58;
@@ -86,6 +87,8 @@ function HeroVisual() {
   const ringRef = useRef<SVGCircleElement>(null);
   const centerRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLSpanElement>(null);
+  const rippleRef = useRef<HTMLSpanElement>(null);
+  const trailRef = useRef<HTMLSpanElement>(null);
   const rowRefs = useRef(new Map<number, HTMLDivElement>());
   const [onScreen, setOnScreen] = useState(true);
   const [tabVisible, setTabVisible] = useState(true);
@@ -105,9 +108,11 @@ function HeroVisual() {
 
   const stamp = useCallback(() => {
     const ease = 'cubic-bezier(0.23, 1, 0.32, 1)';
-    centerRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.93)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 520, easing: ease });
-    ringRef.current?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.25 }, { opacity: 0 }], { duration: 1100, easing: ease });
+    // the press: the centre sinks, the bright ring flashes, the glow swells, and one impression ring is pushed out
+    centerRef.current?.animate([{ transform: 'scale(1)' }, { transform: 'scale(0.9)', offset: 0.3 }, { transform: 'scale(1)' }], { duration: 560, easing: ease });
+    ringRef.current?.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], { duration: 1200, easing: ease });
     glowRef.current?.animate([{ opacity: 0.55 }, { opacity: 1, offset: 0.25 }, { opacity: 0.55 }], { duration: 1300, easing: ease });
+    rippleRef.current?.animate([{ transform: 'scale(1)', opacity: 0.85 }, { transform: 'scale(1.16)', opacity: 0 }], { duration: 900, easing: ease });
   }, []);
 
   const sendSpark = useCallback(
@@ -132,7 +137,10 @@ function HeroVisual() {
         const scale = i === N ? 0.4 : 1 - t * 0.35;
         frames.push({ transform: `translate3d(${x}px, ${y}px, 0) scale(${scale})`, opacity: i === 0 ? 0 : i === N ? 0 : 1, offset: t });
       }
-      const anim = spark.animate(frames, { duration: 820, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'none' });
+      const timing = { duration: 820, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'none' as const };
+      const anim = spark.animate(frames, timing);
+      // a smaller, dimmer second spark a beat behind draws the path as a short trail
+      trailRef.current?.animate(frames, { ...timing, delay: 70 });
       anim.onfinish = stamp;
     },
     [stamp],
@@ -201,7 +209,16 @@ function HeroVisual() {
   const band = bandText(score.band);
   return (
     <div className={s.visual} ref={visualRef}>
-      <Seal band={band} words={bandWords(score.band)} sealRef={sealRef} ringRef={ringRef} centerRef={centerRef} glowRef={glowRef} />
+      <Seal
+        band={band}
+        words={bandWords(score.band)}
+        className={s.sealEnter}
+        sealRef={sealRef}
+        ringRef={ringRef}
+        centerRef={centerRef}
+        glowRef={glowRef}
+        rippleRef={rippleRef}
+      />
 
       <div className={s.feed} role="group" aria-label="Replay of real testnet activity for the demo agent">
         <div className={s.feedHead}>
@@ -255,57 +272,8 @@ function HeroVisual() {
         <ScoreStatusLine className={s.sealStatus} />
         <MotionToggle />
       </div>
+      <span className={`${s.spark} ${s.sparkTrail}`} ref={trailRef} aria-hidden="true" />
       <span className={s.spark} ref={sparkRef} aria-hidden="true" />
-    </div>
-  );
-}
-
-const RING_TEXT = 'EARNMARK · VERIFIED SPEND · SEALED WITH FHE · ERC-8004 · ';
-
-export function Seal({
-  band,
-  words,
-  sealRef,
-  ringRef,
-  centerRef,
-  glowRef,
-}: {
-  band: string | null;
-  words: string;
-  sealRef?: React.Ref<HTMLDivElement>;
-  ringRef?: React.Ref<SVGCircleElement>;
-  centerRef?: React.Ref<HTMLDivElement>;
-  glowRef?: React.Ref<HTMLSpanElement>;
-}) {
-  const id = useId().replace(/:/g, '');
-  return (
-    <div className={s.seal} ref={sealRef}>
-      <span className={s.sealGlow} ref={glowRef} aria-hidden="true" />
-      <svg className={s.sealRings} viewBox="0 0 260 260" aria-hidden="true">
-        <circle className={s.sealDisc} cx="130" cy="130" r="127" />
-        <circle cx="130" cy="130" r="126" fill="none" strokeWidth="1.5" />
-        <circle cx="130" cy="130" r="86" fill="none" strokeWidth="1.2" strokeDasharray="3 5" />
-        <circle ref={ringRef} className={s.sealRingBright} cx="130" cy="130" r="126" fill="none" strokeWidth="3.5" />
-      </svg>
-      <svg className={s.sealRotor} viewBox="0 0 260 260" aria-hidden="true">
-        <defs>
-          <path id={`ring-${id}`} d="M130,130 m-106,0 a106,106 0 1,1 212,0 a106,106 0 1,1 -212,0" />
-        </defs>
-        <text className={s.sealText}>
-          <textPath href={`#ring-${id}`} textLength="664" lengthAdjust="spacing">
-            {RING_TEXT}
-          </textPath>
-        </text>
-      </svg>
-      <div className={s.sealCenter} ref={centerRef}>
-        <span className={`${s.sealBand} tnum`} aria-hidden="true">
-          {band ?? 'Soon'}
-        </span>
-        <span className={s.sealLabel} aria-hidden="true">
-          ★ Verified band
-        </span>
-        <span className="sr-only">Earnmark verified band: {words}.</span>
-      </div>
     </div>
   );
 }

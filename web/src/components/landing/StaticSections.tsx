@@ -213,8 +213,8 @@ export function Integrate() {
         </div>
         <details className={s.code} data-reveal open>
           <summary className={s.codeSummary}>The call</summary>
-          {/* scrolls sideways on narrow screens, so it must be reachable by keyboard */}
-          <pre className={s.pre} tabIndex={0} aria-label="Example code: read the Earnmark band from the ERC-8004 Reputation Registry">
+          {/* lines wrap, so nothing scrolls sideways and the block needs no tab stop of its own */}
+          <pre className={s.pre}>
             <code>{SNIPPET}</code>
           </pre>
           <CopyCode text={SNIPPET} />

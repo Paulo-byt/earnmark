@@ -92,7 +92,7 @@
 .heroNote {
   margin: 18px 0 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* the composition: medallion seal stamped onto the ledger card */
@@ -103,77 +103,7 @@
   flex-direction: column;
   align-items: center;
 }
-.seal {
-  --ring: var(--accent-soft);
-  position: relative;
-  z-index: 2;
-  width: var(--seal);
-  height: var(--seal);
-  flex: none;
-}
-:global(html[data-theme='dark']) .seal {
-  --ring: var(--accent);
-}
-.sealGlow {
-  position: absolute;
-  inset: -16%;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow) 0%, transparent 64%);
-  opacity: 0.55;
-}
-.sealRings,
-.sealRotor {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.sealDisc {
-  fill: var(--surface);
-  stroke: none;
-}
-.sealRings circle:not(.sealDisc) {
-  stroke: var(--ring);
-}
-.sealRings .sealRingBright {
-  stroke: var(--accent);
-  opacity: 0;
-}
-.sealText {
-  fill: var(--accent);
-  font-family: var(--font-body);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sealRotor {
-    animation: spin 48s linear infinite;
-  }
-}
-.sealCenter {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-}
-.sealBand {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: calc(var(--seal) * 0.15);
-  line-height: 1;
-  letter-spacing: -0.01em;
-}
-.sealLabel {
-  color: var(--accent);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
+/* the seal itself is components/seal (shared with the app screen); its size is --seal above */
 
 .feed {
   position: relative;
@@ -206,7 +136,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13.5px;
   text-decoration: none;
 }
 .feedLink:hover {
@@ -280,7 +210,7 @@
   grid-area: stars;
   justify-self: end;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .feedStatus {
@@ -302,14 +232,22 @@
   left: -6px;
   top: -6px;
   z-index: 3;
-  width: 12px;
-  height: 12px;
+  width: 18px;
+  height: 18px;
+  margin: -3px 0 0 -3px;
   border-radius: 50%;
   background: radial-gradient(circle, oklch(0.97 0.05 90) 0 30%, var(--accent) 60%, transparent 72%);
-  box-shadow: 0 0 14px 5px color-mix(in oklch, var(--accent) 55%, transparent);
+  box-shadow: 0 0 18px 7px color-mix(in oklch, var(--accent) 55%, transparent);
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity;
+}
+.sparkTrail {
+  width: 10px;
+  height: 10px;
+  margin: 1px 0 0 1px;
+  box-shadow: 0 0 10px 3px color-mix(in oklch, var(--accent) 35%, transparent);
+  filter: opacity(0.6);
 }
 .visualFoot {
   display: flex;
@@ -343,7 +281,7 @@
   .heroCopy > :nth-child(4) {
     animation-delay: 110ms;
   }
-  .seal {
+  .sealEnter {
     animation: sealIn 900ms var(--ease-out) both;
   }
 }
@@ -403,7 +341,11 @@
   --hairline-strong: var(--band-hairline);
   --focus: var(--band-label);
   --surface: color-mix(in oklch, var(--band) 92%, white);
-  background: var(--band);
+  /* the hero's warm glow carries into the ink bands, so they read as part of the same page */
+  background:
+    radial-gradient(60% 70% at 85% 0%, color-mix(in oklch, var(--band-label) 14%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, color-mix(in oklch, var(--band-label) 8%, transparent), transparent 70%),
+    var(--band);
   color: var(--band-ink);
   padding: 120px 0;
 }
@@ -528,6 +470,27 @@
 .scoreCardVerified {
   border-color: color-mix(in oklch, var(--accent) 70%, transparent);
   box-shadow: var(--shadow), 0 0 0 1px color-mix(in oklch, var(--accent) 18%, transparent), 0 30px 80px -44px var(--glow);
+  /* room for the hallmark stamped in the corner */
+  padding-right: calc(var(--seal) + 40px);
+  --seal: 128px;
+}
+.cardSeal {
+  position: absolute;
+  top: 50%;
+  right: 28px;
+  transform: translateY(-50%) rotate(-8deg);
+}
+@media (max-width: 639px) {
+  .scoreCardVerified {
+    --seal: 96px;
+    padding-right: 32px;
+    padding-top: calc(var(--seal) + 28px);
+  }
+  .cardSeal {
+    top: 22px;
+    right: 22px;
+    transform: rotate(-8deg);
+  }
 }
 .scoreLabel {
   display: flex;
@@ -803,7 +766,9 @@
   border-radius: var(--radius);
   background: var(--bg);
   font: 13px/1.6 ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace;
-  white-space: pre;
+  /* wraps instead of scrolling sideways, so no line is ever cut off at the card's edge */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* credits */
@@ -998,10 +963,5 @@
   }
   to {
     transform: scaleX(1);
-  }
-}
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
   }
 }

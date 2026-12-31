@@ -271,10 +271,6 @@ html[data-motion='paused'] *::after {
 .btn:active:not(:disabled) {
   transform: scale(0.97);
 }
-.btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
 .btn-primary {
   background: var(--accent);
   color: var(--on-accent);
@@ -294,6 +290,16 @@ html[data-motion='paused'] *::after {
   text-transform: none;
   font-weight: 600;
   font-size: 14px;
+}
+/* Not available yet: still legible (muted text at full contrast), clearly not pressable (dashed outline, no fill).
+   After the variants so it wins over their colours. */
+.btn:disabled,
+.btn:disabled:hover {
+  cursor: not-allowed;
+  background: transparent;
+  color: var(--muted);
+  border: 1px dashed var(--hairline-strong);
+  box-shadow: none;
 }
 @media (hover: hover) {
   .btn-primary:hover:not(:disabled) {
