@@ -58,6 +58,7 @@
     "bsc:snapshot": "tsx scripts/bsc/eval-snapshot.ts",
     "bsc:eval-checks": "tsx scripts/bsc/eval-checks.ts",
     "bsc:eval-report": "tsx scripts/bsc/eval-report.ts",
+    "bsc:fund": "tsx scripts/bsc/fund-address.ts",
     "export-web": "tsx scripts/export-web-config.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",
     "phase1-gas": "hardhat run scripts/phase1-gas.ts",
