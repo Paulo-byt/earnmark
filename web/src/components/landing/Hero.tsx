@@ -184,6 +184,14 @@ function HeroVisual() {
       window.clearTimeout(first);
       window.clearInterval(iv);
       timers.forEach((t) => window.clearTimeout(t));
+      // Motion stopped (paused, reduced motion, off-screen, tab hidden): settle the feed at once so a row that was
+      // mid-exit doesn't leave a gap while it's paused. Leaving rows go; the spare fills in; nothing is mid-entry.
+      setRows((prev) =>
+        prev
+          .filter((p) => p.phase !== 'leave')
+          .slice(0, SLOTS + 1)
+          .map((p, i) => ({ ...p, phase: i < SLOTS ? ('idle' as const) : ('hidden' as const) })),
+      );
     };
   }, [allowed, onScreen, tabVisible, seq, sendSpark]);
 
