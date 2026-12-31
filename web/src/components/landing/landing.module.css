@@ -143,8 +143,11 @@
   font-size: 13.5px;
   text-decoration: none;
 }
-.feedLink:hover {
-  color: var(--ink);
+/* hover only where a pointer truly hovers (MO-10): no sticky states after a tap */
+@media (hover: hover) {
+  .feedLink:hover {
+    color: var(--ink);
+  }
 }
 .feedList {
   position: relative;
@@ -662,8 +665,10 @@
   white-space: nowrap;
   justify-self: end;
 }
-.proofLink:hover {
-  text-decoration: underline;
+@media (hover: hover) {
+  .proofLink:hover {
+    text-decoration: underline;
+  }
 }
 .more {
   margin: 40px 0 0;

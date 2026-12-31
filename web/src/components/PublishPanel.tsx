@@ -133,7 +133,7 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
             aria-valuemax={Number(PARAMS.publishEvery)}
             aria-valuenow={Math.min(Number(fresh), Number(PARAMS.publishEvery))}
           >
-            <span style={{ width: `${Math.min(100, (Number(fresh) / Number(PARAMS.publishEvery)) * 100)}%` }} />
+            <span style={{ transform: `scaleX(${Math.min(1, Number(fresh) / Number(PARAMS.publishEvery))})` }} />
           </div>
         </div>
       )}
