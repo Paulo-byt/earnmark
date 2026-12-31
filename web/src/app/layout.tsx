@@ -25,11 +25,16 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: 'Earnmark — only paying customers leave a mark', description },
 };
 
+const THEME_SCRIPT = `(function(){var r=document.documentElement,t='light';try{if(window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';var s=localStorage.getItem('earnmark-theme');if(s==='light'||s==='dark')t=s;}catch(e){}r.dataset.theme=t;r.style.colorScheme=t;})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the script below sets data-theme on <html> before React hydrates.
+    <html lang="en" suppressHydrationWarning>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* Theme before first paint: the visitor's saved choice, else the system setting. No flash of the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body>
         <Providers>{children}</Providers>

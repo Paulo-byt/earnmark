@@ -1,0 +1,161 @@
+/* Direction D — B's tokens and sections (b.module.css), with a two-column hero and the review feed in B's palette.
+   Every class here is added on top of B's class of the same name; selectors are scoped under .root to win. */
+.root {
+  --mono: var(--font-mono), ui-monospace, monospace;
+}
+
+.root .hero {
+  padding: 64px 0 88px;
+}
+.heroSplit {
+  width: min(1160px, 100% - 48px);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 64px;
+  align-items: center;
+}
+.heroLeft {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.root .seal {
+  width: 200px;
+  height: 200px;
+  margin-bottom: 36px;
+}
+.root .sealBand {
+  font-size: 34px;
+}
+.root .sealText {
+  font-size: 12.5px;
+}
+.root .h1 {
+  font-size: clamp(42px, 5.4vw, 68px);
+}
+.root .ctas {
+  justify-content: flex-start;
+}
+.heroRight {
+  position: relative;
+}
+.root .motionBtn {
+  margin-top: 10px;
+}
+
+/* feed, in B's palette */
+.feed {
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 10%, transparent), 0 40px 90px -50px var(--glow);
+}
+.feedHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.feedLabel {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.feedViewport {
+  height: 320px;
+  overflow: hidden;
+  mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
+}
+.feedTrack {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  animation: feedUp 24s linear infinite;
+}
+.feedRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    'who status'
+    'paid stars';
+  align-content: center;
+  row-gap: 3px;
+  column-gap: 12px;
+  height: 64px;
+  border-bottom: 1px solid var(--border);
+}
+.feedWho {
+  grid-area: who;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.feedPaid {
+  grid-area: paid;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 13px;
+}
+.feedStars {
+  grid-area: stars;
+  justify-self: end;
+  color: var(--muted);
+  font-size: 12px;
+}
+.feedStatus {
+  grid-area: status;
+  justify-self: end;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.statusGood {
+  color: var(--accent);
+}
+.statusBad {
+  color: var(--bad);
+}
+.feedRowBad .feedPaid {
+  color: var(--bad);
+}
+
+@media (max-width: 1023px) {
+  .heroSplit {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+}
+@media (max-width: 639px) {
+  .heroSplit {
+    width: min(1160px, 100% - 40px);
+  }
+  .root .hero {
+    padding: 40px 0 64px;
+  }
+  .root .seal {
+    width: 180px;
+    height: 180px;
+  }
+  .root .sealBand {
+    font-size: 30px;
+  }
+  .feed {
+    padding: 16px;
+  }
+  .feedViewport {
+    height: 256px;
+  }
+}
+
+@keyframes feedUp {
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
