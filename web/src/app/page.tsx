@@ -1,3 +1,5 @@
+import type { Metadata } from 'next';
+
 import { Landing } from '@/components/landing/Landing';
 import { SCORE_SNAPSHOT } from '@/generated/activity';
 import { readScore, type Score } from '@/lib/score';
@@ -6,6 +8,9 @@ import { readScore, type Score } from '@/lib/score';
 // so the seal is never empty on first paint. If that read fails, the snapshot from the last activity export
 // is used. In the browser the page then reads the chain itself and settles on the live value.
 export const revalidate = 600;
+
+// Canonical is the main address (metadataBase), also when the page is opened on the old address.
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 export default async function Home() {
   let initial: Score;

@@ -1,10 +1,17 @@
 # Earnmark — put the web app online with Vercel (free)
 
 The app lives in the `web/` folder of the GitHub repo. Vercel builds it from GitHub and gives it a public
-address like `https://verified-spend-reviews.vercel.app`. Every later push to `main` updates it automatically.
+`.vercel.app` address. Every later push to `main` updates it automatically.
+
+**Live addresses**
+
+- Main: <https://earnmark-app.vercel.app> (Production domain added in Phase 3; `earnmark.vercel.app` was taken).
+- Old, still working: <https://verified-spend-reviews.vercel.app>. Same deployment, same site. Its pages name the
+  main address as canonical, and link previews (Open Graph) use the main address.
 
 The GitHub repo was renamed from `verified-spend-reviews` to `earnmark` in Phase 3. Vercel follows the rename
-automatically; the existing project and its `verified-spend-reviews.vercel.app` address keep working.
+automatically; the existing project kept its old address, and the main address was added next to it.
+The main address is set in code in `web/src/lib/copy.ts` (`SITE_URL`); change it there if the domain ever changes.
 
 **No secrets are involved.** The app needs no environment variables: the contract addresses and ABIs are public
 and already in `web/src/generated/deployment.ts`. Never add a private key, or anything named like one, to Vercel.

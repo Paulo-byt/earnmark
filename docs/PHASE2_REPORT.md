@@ -1,6 +1,8 @@
 # Earnmark — Phase 2 report: one complete journey live on BSC testnet
 
 Status: **complete. All 7 gate items PASS** (section 8). Live app: <https://verified-spend-reviews.vercel.app>.
+(Phase 3 update: the main address is now <https://earnmark-app.vercel.app>; the address above, which is where
+these Phase 2 checks were run, still works.)
 Functional only: plain screens with browser default styles. Design is Phase 3.
 
 ## 1. Deployed contracts (BSC testnet, chain 97)

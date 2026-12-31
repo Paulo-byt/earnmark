@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { Fraunces, Manrope } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { SITE_URL } from '@/lib/copy';
+
 import './globals.css';
 import { Providers } from './providers';
 
@@ -12,10 +14,9 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', displa
 const description =
   'Earnmark lets only paying customers review an AI agent. Each review is weighted by what they spent, sealed with Zama FHE, and only a fair star band is published to ERC-8004. BNB Smart Chain testnet demo.';
 
-// Vercel sets VERCEL_PROJECT_PRODUCTION_URL at build time; the fallback is the current live address.
-const site = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : 'https://verified-spend-reviews.vercel.app';
+// The main address, pinned so OG images and the canonical link always use it. The old address
+// (verified-spend-reviews.vercel.app) still serves the same site; its pages name this one as canonical.
+const site = SITE_URL;
 
 export const metadata: Metadata = {
   metadataBase: new URL(site),

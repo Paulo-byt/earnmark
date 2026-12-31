@@ -7,6 +7,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title: `Agent ${id} · Earnmark`,
     description: `Pay ERC-8004 agent ${id} in confidential cUSDC, leave a sealed review, and see its Earnmark verified band.`,
+    alternates: { canonical: `/agent/${encodeURIComponent(id)}` },
   };
 }
 

@@ -26,8 +26,10 @@ results are in [`docs/PHASE1_REPORT.md`](docs/PHASE1_REPORT.md) and the design i
 agent 3524 "Kestrel Trend Agent (demo)", adds a plain functional web app (`web/`), and runs the
 evaluation on testnet: results in [`docs/eval/results.md`](docs/eval/results.md), report in
 [`docs/PHASE2_REPORT.md`](docs/PHASE2_REPORT.md), hosting steps in
-[`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md). Live (testnet, test money only):
-<https://verified-spend-reviews.vercel.app>.
+[`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
+
+**Live (testnet, test money only): <https://earnmark-app.vercel.app>**. The old address
+<https://verified-spend-reviews.vercel.app> still works and shows the same site.
 
 ## Layout
 
