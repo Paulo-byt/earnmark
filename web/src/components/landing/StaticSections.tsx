@@ -17,7 +17,8 @@ const short = (a: string) => `${a.slice(0, 6)}…${a.slice(-4)}`;
 const STATS = [
   { value: '59.2%', text: 'of reviewers on BNB Chain’s agent registry are Sybil accounts.' },
   { value: '100%', text: 'of feedback carries no proof that the reviewer ever paid.' },
-  { value: '$0.0042', text: 'is all it takes to post one fake review.' },
+  // the paper's median cost to fabricate or destroy a reputation on BSC (introduction), not the cost of one review
+  { value: '$0.0042', text: 'the median cost to fake or wreck an agent’s reputation on BNB Chain.' },
 ];
 
 export function Why() {
@@ -27,7 +28,7 @@ export function Why() {
         <div data-reveal>
           <p className="eyebrow">Why it matters</p>
           <h2 id="why-title" className="h2">
-            Fake reviews are almost free.
+            Faking an agent’s reputation costs less than a cent.
           </h2>
         </div>
         <ul className={s.statList}>
@@ -43,7 +44,7 @@ export function Why() {
           <a href={STATS_SOURCE_URL} target="_blank" rel="noreferrer">
             arXiv 2606.26028<span className="sr-only"> (opens in a new tab)</span>
           </a>
-          , measured on BNB Smart Chain.
+          , measured on BNB Smart Chain: 100% from §7.4, $0.0042 from the introduction.
         </p>
       </div>
     </section>

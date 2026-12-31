@@ -107,7 +107,7 @@ Scores are out of 10. Stripe is the reference for landing pages; Linear for calm
 **To reach 9:**
 - An idea of its own beyond "dashboard", for example the meter as the brand mark.
 - Warmer, more distinctive accents.
-- Show the price of a fake review in the meter.
+- Show what faking a reputation costs in the meter.
 - Real feed rows.
 
 ### D — Hallmark + Signal (the mix you suggested)
