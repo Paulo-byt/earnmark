@@ -4,7 +4,7 @@ import { useState } from 'react';
 
 import { ADDR, DEMO_AGENT_ID, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
 import { addrUrl, txUrl } from '@/lib/chain';
-import { SEALED_AMOUNT, STATS_SOURCE } from '@/lib/copy';
+import { SEALED_AMOUNT, STATS_SOURCE_URL } from '@/lib/copy';
 import { bandText } from '@/lib/score';
 
 import { APP_HREF } from '../site/Site';
@@ -78,7 +78,13 @@ export function Why() {
             </li>
           ))}
         </ul>
-        <p className={s.statSource}>{STATS_SOURCE}</p>
+        <p className={s.statSource}>
+          Source:{' '}
+          <a href={STATS_SOURCE_URL} target="_blank" rel="noreferrer">
+            arXiv 2606.26028<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          , measured on BNB Smart Chain.
+        </p>
       </div>
     </section>
   );

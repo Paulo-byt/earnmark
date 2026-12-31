@@ -40,7 +40,10 @@ export function AgentHeader({ agentId }: { agentId: bigint }) {
             <span className={s.skel} aria-hidden="true">Kestrel Trend Agent (demo)</span>
           </h1>
           <p className={s.agentDesc}>
-            <span className={s.skel} aria-hidden="true">A demo momentum-trading agent used to show verified-spend reviews.</span>
+            <span className={s.skel} aria-hidden="true">A demo momentum-trading agent used to show verified-spend reviews on BNB testnet.</span>
+          </p>
+          <p className={s.agentOwner} aria-hidden="true">
+            <span className={s.skel}>Owner 0x000000…000000 ↗</span>
           </p>
         </>
       ) : q.isError ? (

@@ -36,25 +36,27 @@ export function WalletPanel() {
       </div>
       {!isConnected ? (
         <>
-          <p>Use MetaMask (or any browser wallet) on BNB Smart Chain testnet. Nothing is sent until you confirm in your wallet.</p>
+          {/* The no-wallet state swaps text and button in place (same size), so the page below doesn't jump. */}
           {hasWallet === false ? (
-            <p className={s.msgNote}>
-              No browser wallet found. Install{' '}
-              <a href="https://metamask.io/download/" target="_blank" rel="noreferrer">
-                MetaMask
-              </a>
-              , or on a phone open this page inside the MetaMask app’s browser.
-            </p>
-          ) : null}
+            <p role="status">No browser wallet found in this browser. Install MetaMask, or on a phone open this page inside the MetaMask app’s browser.</p>
+          ) : (
+            <p>Use MetaMask (or any browser wallet) on BNB Smart Chain testnet. Nothing is sent until you confirm in your wallet.</p>
+          )}
           <div className={s.actions}>
-            <button
-              type="button"
-              className="btn btn-primary"
-              disabled={busy || hasWallet === false}
-              onClick={() => connectors[0] && connect({ connector: connectors[0], chainId: CHAIN_ID })}
-            >
-              {busy ? 'Connecting… check your wallet' : 'Connect MetaMask'}
-            </button>
+            {hasWallet === false ? (
+              <a className="btn btn-primary" href="https://metamask.io/download/" target="_blank" rel="noreferrer">
+                Get MetaMask<span className="sr-only"> (opens in a new tab)</span> ↗
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary"
+                disabled={busy}
+                onClick={() => connectors[0] && connect({ connector: connectors[0], chainId: CHAIN_ID })}
+              >
+                {busy ? 'Connecting… check your wallet' : 'Connect MetaMask'}
+              </button>
+            )}
           </div>
           {connectError ? (
             <p className={s.msgError} role="alert">

@@ -82,7 +82,9 @@ export function Scores({ agentId, version, onRefresh }: { agentId: bigint; versi
             </p>
             <p className={s.scoreNote}>
               {loading ? (
-                <span className={s.skel} aria-hidden="true">17 reviews so far.</span>
+                <span className={s.skel} aria-hidden="true">
+                  Paying customers only, weighted by sealed spend (capped at 1000 cUSDC per payer). 17 reviews so far.
+                </span>
               ) : range ? (
                 <>
                   Paying customers only, weighted by sealed spend (capped at {Number(PARAMS.capPerPayer) / 1e6} cUSDC per payer).{' '}
