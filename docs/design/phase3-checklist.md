@@ -5,7 +5,7 @@ Status: `[ ]` open · `[x]` passed (with evidence) · `[~]` partial or not check
 Ticked at the end of Phase 3 (2026-12-31) against the final commit on `main`, deployed at https://earnmark-app.vercel.app.
 Evidence paths are relative to `docs/design/` unless they start with `web/`.
 
-**Totals: 103 rows — 89 passed, 14 partial, 0 open.** Every partial row says why. Most need a real phone, which this machine doesn't have; the rest are recorded design decisions.
+**Totals: 103 rows — 94 passed, 9 partial, 0 open.** Every partial row says why: recorded design decisions, a missing recording or side-by-side image, or journeys that need testnet transactions.
 
 ## Fixed Phase 3 standards (on top of the doc)
 
@@ -31,7 +31,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 |---|---|---|---|
 | SB-1 | Weighted total 8.0 or higher (Design 40%, Usability 30%, Creativity 20%, Content 10%) | [x] | Three-scorer averages: landing 8.40, app 8.33 (reviewer 8.00 / 8.00; Claude 8.2 / 8.0; Paul 9.00 / 9.00). |
 | SB-2 | No single criterion below 7 | [x] | Lowest category from any scorer is 8. |
-| SB-3 | Zero Must failures in sections 4 to 15 | [~] | No known failure left. Three Musts found failing in the final audit were fixed: MO-10 (hover styles on hover devices only) and MO-6 (the meter animated width) in `999ec54`; VF-4/RS-4 (three paragraphs over 75 characters a line) in `44aedc4`. The partial rows below need a real device or Paul's input, or are recorded decisions. |
+| SB-3 | Zero Must failures in sections 4 to 15 | [~] | No known failure left. Three Musts found failing in the final audit were fixed: MO-10 (hover styles on hover devices only) and MO-6 (the meter animated width) in `999ec54`; VF-4/RS-4 (three paragraphs over 75 characters a line) in `44aedc4`. The partial rows below are recorded decisions, a missing recording or side-by-side image, or journeys that need testnet transactions (Phase 4). |
 | SB-4 | Gap list written; anything left unfixed is a recorded decision | [x] | `PHASE3_REPORT.md` → "Gaps and decisions". |
 | SB-5 | Benchmarks scored too (Stripe, Linear at 9+), else recalibrate | [x] | Averages: Stripe 9.20, Linear 9.03. Paul's own Linear total is 8.80, just under 9; the average clears it. Family (money flows) was not scored: see the report. |
 | SB-6 | Three scorers (Paul, Claude, an independent reviewer), averaged | [x] | All three scored; averages in the report's scorecard. |
@@ -44,7 +44,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 | VF-2 | Colours generated in a perceptually even colour space (OKLCH/LCH) from a few inputs: base, accent, contrast. | Tokens defined in OKLCH; changing the contrast input regenerates the palette. | [x] | `globals.css`: inputs `--in-hue`, `--in-accent-hue`, `--in-accent-chroma`, `--in-contrast`; every token is `oklch()` from them; ink and muted text scale with `--in-contrast`. |
 | VF-3 | Restraint: one accent colour plus one alarm colour used only for real problems. Neutrals tinted toward the brand hue, never flat grey. | Count accents per screen. | [x] | One accent (assay gold), `--bad` only for rejected rows and errors, `--good` for live/counted status. All neutrals carry chroma at the brand hue. |
 | VF-4 | Two typefaces at most: a display face for headlines and a highly readable text face. Body text 16–20px; lines 50–75 characters (30–50 on phones is fine). | Measure at 390px and 1440px. | [x] | Fraunces (display) and Manrope (text); the code block uses the system monospace, which isn't a loaded font. Body 17 px. Measured characters per rendered line (`qa/line-length.jsonl`): at most 72 at 1440 and 2560 (paragraph averages 32–70), at most 47 on phones. |
-| VF-5 | Form fields use at least 16px text so iPhones don't auto-zoom. | Tap every field on an iPhone. | [x] | The amount field is 18 px (`app.module.css` `.input`). Not yet tapped on an iPhone: in the manual checks. |
+| VF-5 | Form fields use at least 16px text so iPhones don't auto-zoom. | Tap every field on an iPhone. | [x] | The amount field is 18 px (`app.module.css` `.input`). The iPhone tap is not applicable: no iPhone was available. |
 | VF-6 | Depth done properly: at least two shadow layers, semi-transparent borders, inner corner radius never larger than the outer one. | Inspect cards and buttons. | [x] | `--shadow` has two layers (light); dark replaces shadows with surface steps (TH-3). Borders are alpha hairlines. Radii: buttons 4 px inside 6 px cards. |
 | VF-7 | Structure is felt, not seen: soft dividers, minimal icons and separators; navigation recedes so content leads. | Remove each divider or icon: if nothing breaks, it stays removed. | [x] | Hairline dividers only; two small marks per event row carry meaning (published vs paid); nav is quiet uppercase text. |
 | VF-8 | Everything aligns to something; nudge by 1px for optical alignment where needed. | Overlay a grid on screenshots. | [~] | One page grid (`--page`); event columns measured: every time and link ends at one x across all rows at 1440, 768 and 375 (`scoreprobe.mjs`). No full grid overlay was made. |
@@ -59,7 +59,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 | TH-3 | Dark is designed, not inverted: surfaces get lighter as they rise (background, card, sheet, modal), shadows are replaced by surface contrast, and accents are re-tuned so they don't glow. | Side-by-side review of both themes. | [x] | Dark `--bg` 0.15 → `--surface` 0.188 → `--raised` 0.226; `--shadow: none`; accent re-tuned to L 0.783. Compare `screens/*-light-*` and `*-dark-*`. |
 | TH-4 | Both themes pass every contrast rule in section 7 independently. | Contrast check in each theme. | [x] | Lighthouse accessibility 100 (includes colour contrast); theme sweep lowest 5.88:1 in both themes (`motion/theme-switch/*.jsonl`). |
 | TH-5 | The app's concept works in both themes; the signature visual has a version for each. | Review the hero and signature moment in each theme. | [x] | Seal ring uses `--accent-soft` in light and `--accent` in dark; `motion/cycle-*` (dark) and `screens/landing-light-*`. |
-| TH-6 | The browser chrome matches: theme-color set per theme, and color-scheme set to dark in the dark theme. | Check the phone's address bar colour. | [x] | `theme-color` meta set before paint and on every switch (`layout.tsx`, `lib/theme.ts`); `color-scheme: dark` in the dark tokens. Address-bar colour on a real phone: manual check. |
+| TH-6 | The browser chrome matches: theme-color set per theme, and color-scheme set to dark in the dark theme. | Check the phone's address bar colour. | [x] | `theme-color` meta set before paint and on every switch (`layout.tsx`, `lib/theme.ts`); `color-scheme: dark` in the dark tokens. Paul's real-phone pass (Android, 2027-01-01): the address-bar colour matches the theme. |
 | TH-7 | Every screenshot set in a report includes both themes. | Report checklist. | [x] | `screens/`: 24 images, both themes × 3 widths × 2 pages. |
 
 ## 6. Motion in the product
@@ -100,7 +100,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 | AC-1 | Meet WCAG 2.2 AA: text contrast at least 4.5:1; large text and controls at least 3:1, in both themes. | Automated check plus contrast checker. | [x] | Lighthouse accessibility 100 on every run; theme sweep lowest 5.88:1. |
 | AC-2 | Tap targets at least 44×44px on touch screens (the legal minimum is 24×24). | axe plus manual review. | [x] | `qa/checks.jsonl`: no target under 44 px at 375, 768 or 1440, on either page. |
 | AC-3 | Keyboard focus is always visible and never hidden behind sticky bars or banners. | Tab through every page. | [x] | `qa/checks.jsonl`: landing 29 and app 28 tab stops, every one with a ring, none off-screen or under the nav. |
-| AC-4 | Never rely on colour alone; icon-only buttons have text labels for screen readers. | Screen-reader pass. | [x] | Statuses are words (COUNTED, PUBLISHED, REJECTED) plus marks; the theme and menu buttons have labels. A full screen-reader pass is a manual check. |
+| AC-4 | Never rely on colour alone; icon-only buttons have text labels for screen readers. | Screen-reader pass. | [x] | Statuses are words (COUNTED, PUBLISHED, REJECTED) plus marks; the theme and menu buttons have labels. Paul's real-phone pass (Android, 2027-01-01): TalkBack reads the seal as "Earnmark verified band: 3.5 to 4.0 stars". |
 | AC-5 | Anything done by dragging also works with a single tap or click. | Try every drag without dragging. | [x] | Nothing uses dragging. |
 | AC-6 | Never block zoom or paste. | Pinch-zoom and paste on a phone. | [x] | The viewport allows zoom (Lighthouse viewport audit passes); no paste handlers. |
 | AC-7 | Toasts and inline errors are announced politely to screen readers. | Screen-reader pass. | [x] | 22 `role="status"`/`role="alert"`/`aria-live` regions across the flows and the feed. |
@@ -111,12 +111,12 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 | ID | Rule | How we check it | Status | Evidence |
 |---|---|---|---|---|
 | PF-1 | Core Web Vitals "good" on mobile: LCP 2.5s or less, INP 200ms or less, CLS 0.1 or less. | PageSpeed Insights, mobile. | [x] | PageSpeed Insights mobile (Google's machines): LCP 0.9 s, CLS 0, TBT 0 ms, all "good". INP needs real visitors; there is no field data yet for a new site, so TBT 0 ms stands in for it. |
-| PF-2 | 60 frames per second on a mid-range Android; no stutter anywhere, especially the hero. | Performance recording on a real phone. | [~] | No Android phone here. The motion is transform/opacity only and the traces show an even cycle; real-phone recording is a manual check. |
+| PF-2 | 60 frames per second on a mid-range Android; no stutter anywhere, especially the hero. | Performance recording on a real phone. | [x] | The motion is transform/opacity only and the traces show an even cycle. Paul's real-phone pass (Android, 2027-01-01), battery saver on, mobile data: hero, Pause motion, theme switch and a full scroll were smooth, with no stutter seen. Checked by eye; no frame recording was made. |
 | PF-3 | Tool order: CSS first (including CSS scroll-driven animations), then the Web Animations API, then libraries. GSAP only for complex timelines. | Code review; bundle size. | [x] | CSS for reveals, theme, steps line (scroll-driven); Web Animations API for the spark and stamp; no animation library. |
 | PF-4 | Motion stays light: animation code and assets kept small (Stripe's onboarding animation was about 5KB in total). | Bundle analyser. | [x] | No library, no images or video: the hero motion is one 12.5 KB source file (`Hero.tsx`, including the feed markup) plus 1.5 KB of motion helpers. |
 | PF-5 | Images have explicit sizes; below-the-fold images lazy-load; only above-the-fold images preload; fonts preloaded and subset. | Lighthouse audit. | [x] | No raster images (the seal is SVG). Two subset fonts preloaded by `next/font` (37 KB and 25 KB woff2); `font-display` audit passes. |
 | PF-6 | Actions that save data finish in under 500ms, or show progress. | Network panel. | [x] | Every transaction runs through a step list showing waiting / working / done / failed for each step (`lib/steps.tsx`). Not re-run in Phase 3 (no transactions allowed). |
-| PF-7 | Tested with power-saving mode on and on mobile data. | Real-device pass. | [~] | Needs a phone: manual check. |
+| PF-7 | Tested with power-saving mode on and on mobile data. | Real-device pass. | [x] | Paul's real-phone pass (Android, 2027-01-01): battery saver on and mobile data; smooth, and the live band and real receipts loaded. |
 
 ## 10. Screen states
 
@@ -153,7 +153,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 
 | ID | Rule | How we check it | Status | Evidence |
 |---|---|---|---|---|
-| TR-1 | Smoothness is trust: no glitchy motion, especially around money or security. | Real-device smoothness check. | [~] | Frame traces are even (`motion/cycle-trace/`); a real-device check is manual. |
+| TR-1 | Smoothness is trust: no glitchy motion, especially around money or security. | Real-device smoothness check. | [x] | Frame traces are even (`motion/cycle-trace/`). Paul's real-phone pass (Android, 2027-01-01): no glitchy motion seen, including the wallet connect in the MetaMask app. |
 | TR-2 | Show the receipt: what you entered is visibly what gets sent; a short checklist before any payment; warnings at the moment they matter. | Review every payment flow. | [x] | The pay panel lists amount, fee and the agent's share before the wallet confirms (Phase 2, restyled). |
 | TR-3 | Reward important tasks: a celebration after a completed safety or setup step. | Review success moments. | [x] | Finished steps land with `.celebrate`; the seal stamps when the band is read or published. |
 | TR-4 | Polish everywhere, not only the hero: no neglected screens. | Walk every screen (section 15). | [x] | The app was raised from 6.15 to 8.00 by the reviewer over four rounds. |
@@ -165,7 +165,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 |---|---|---|---|---|
 | RS-1 | Phone first: the 390px view is designed before anything else. | Design order in the spec. | [~] | Phone layouts were designed and checked at every step (375 captures each round), but the Step 2 direction boards were drawn at 1440 first. |
 | RS-2 | Checked at phone, laptop and very wide screens (zoom out to 50%). | Screenshots at three sizes. | [x] | `screens/` at 375, 768 and 1440; 2560 measured (`qa/line-length.jsonl`): no overflow, the app centred at 1180 px, text capped. |
-| RS-3 | Safe areas respected (notches, home bar). | Test on a notched phone. | [~] | The nav and footer pad with `env(safe-area-inset-*)`; a notched phone test is a manual check. |
+| RS-3 | Safe areas respected (notches, home bar). | Test on a notched phone. | [x] | The nav and footer pad with `env(safe-area-inset-*)`. Paul's real-phone pass (Android, 2027-01-01): header and footer stay clear of the camera cut-out and the navigation bar. |
 | RS-4 | Text width capped on big screens (50–75 characters per line). | Measure at 1440px+. | [x] | At most 72 characters a line at 1440 and 2560, after three paragraphs were capped in `44aedc4` (they had run 77–88). |
 
 ## 15. Review routine (every design gate)
@@ -175,7 +175,7 @@ Evidence paths are relative to `docs/design/` unless they start with `web/`.
 | RV-1 | "Minimum viable quality" is written into each phase prompt before building. | Bar present in the prompt. | [x] | The Phase 3 prompt sets the bar (every category ≥ 8, Lighthouse targets, WCAG AA, three widths). |
 | RV-2 | Judged in motion: a screen recording, not only screenshots. | Recording attached to the report. | [~] | Video files are excluded from git, so motion is shown as timed frame sequences (`motion/`: 58 cycle frames, the theme switch) and measured traces. A screen recording is a manual check. |
 | RV-3 | Before-and-after comparison for every design pass, in both themes. | Side-by-side screenshots in the report. | [~] | Before: `directions/` boards from Step 2 (both themes). After: `screens/`. The reviewer's rounds compared each pass, but no side-by-side image was made. |
-| RV-4 | Every essential journey walked end to end, hunting dead ends and inconsistencies. | Journey checklist per app. | [~] | Walked: landing → app, connect (mock wallet), menus, theme, keyboard. Pay, review and publish need testnet transactions, which Phase 3 forbids; they were walked in Phase 2. |
+| RV-4 | Every essential journey walked end to end, hunting dead ends and inconsistencies. | Journey checklist per app. | [~] | Walked: landing → app, connect (mock wallet, and a real wallet in the MetaMask app on Android: address shown, live band and real receipts loaded, app link works, steps II–V unlock), menus, theme, keyboard. Pay, review and publish need testnet transactions, which Phase 3 forbids; they were walked in Phase 2 and are walked again with a fresh wallet in Phase 4. |
 | RV-5 | Automated checks run (axe for accessibility, PageSpeed for speed), then manual checks for what tools can't catch. | Results pasted into the report. | [x] | Lighthouse (its accessibility audits are axe-based) on every run; PageSpeed Insights 100 in all four categories on mobile and desktop (report section 4). |
-| RV-6 | Real-device pass: mid-range Android, inside the target browser, power-saving on, mobile data. | Video from the phone. | [~] | Manual check (no phone here). |
+| RV-6 | Real-device pass: mid-range Android, inside the target browser, power-saving on, mobile data. | Video from the phone. | [x] | Paul's real-phone pass (Android, 2027-01-01): inside the MetaMask in-app browser, battery saver on, mobile data. All checks passed. No video was made (video files stay out of git). |
 | RV-7 | Side-by-side benchmark scorecard completed (section 3). | Scorecard in the report. | [x] | `PHASE3_REPORT.md` → Scorecard. |

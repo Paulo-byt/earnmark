@@ -1,10 +1,12 @@
 # Earnmark — Phase 3 report: design and rename
 
 Status: **built, checked, deployed and scored by all three scorers. Every Earnmark category averages 8.33 or higher.
-PageSpeed Insights: 100 in all four categories on mobile and desktop.** A few phone-only checks remain (section 11).
+PageSpeed Insights: 100 in all four categories on mobile and desktop. Real-phone checks passed on Android** (no
+iPhone available; section 11). Phase 3 is closed.
 Live: <https://earnmark-app.vercel.app> (the old <https://verified-spend-reviews.vercel.app> still works).
-Final code commit: `59e2694` on `main`. Screenshots, checks and the last Lighthouse set are from `44aedc4`; `59e2694`
-changed only the app seal's screen-reader words and the favicon colour. The GitHub repo is still **private** (checked
+Final code commit: `6a83edb` on `main` (the corrected $0.0042 wording); screenshots and checks are from that build.
+The last local Lighthouse set is from `44aedc4`; later commits changed only the app seal's screen-reader words, the
+favicon colour and landing copy. The GitHub repo is still **private** (checked
 before each push).
 
 Tagline: **Only paying customers leave a mark.**
@@ -185,8 +187,8 @@ machines, settles it at 100 (above).
 ## 5. The checklist
 
 [`design/phase3-checklist.md`](design/phase3-checklist.md) has every Reference Doc rule plus the Phase 3 standards,
-each ticked with its evidence. **103 rows: 89 passed, 14 partial, 0 open.** The partial rows need a real phone,
-or are the recorded decisions in section 8.
+each ticked with its evidence. **103 rows: 94 passed, 9 partial, 0 open.** The partial rows are the recorded
+decisions in section 8, a missing recording or side-by-side image, or journeys that need testnet transactions.
 
 The final audit for the checklist found three things that broke a Must, all fixed:
 - **MO-10:** two link hover styles weren't limited to devices that can hover. They now sit inside
@@ -272,8 +274,8 @@ Your rule: when a doc contradicts the prompt, follow the doc and report it.
 
 ## 9. Not done, and why
 
-- **Real-device checks:** 60 fps on a mid-range Android, power saving plus mobile data, a notched phone, an iPhone
-  field tap, a screen reader. There's no phone here.
+- **iPhone field tap:** no iPhone was available. The other real-device checks passed on Android (section 11). The
+  smoothness check was by eye; no frame recording was made on the phone.
 - **Screen recordings:** video files are excluded from git, so motion is shown as timed frame sequences plus
   measured traces.
 - **Real-user Core Web Vitals (CrUX, including INP):** these don't exist yet for a new site. PageSpeed's lab run
@@ -312,17 +314,15 @@ Your rule: when a doc contradicts the prompt, follow the doc and report it.
 
 1. ~~**Give your own scores.**~~ **Done:** added to section 3; the final averages pass the ship bar.
 2. ~~**PageSpeed Insights.**~~ **Done:** 100 / 100 / 100 / 100 on mobile and desktop (section 4).
-3. **Phone wallet test.** On your phone, open the site inside the MetaMask app's browser, tap "Connect wallet",
-   and check that it shows your address, links to the app and unlocks steps II–V. No payment is needed.
-4. **iPhone field (if you have one).** In the app, with the wallet connected, tap the amount field: the page must
-   not zoom in.
-5. **Android smoothness.** On a mid-range Android, with power saving on and mobile data (not Wi-Fi), load the
-   landing, watch the hero for 20 seconds, tap "Pause motion", switch the theme and scroll to the bottom. Note any
-   stutter.
-6. **Notched phone.** Check that the header and footer stay clear of the notch and the home bar, and that the
-   address bar colour matches the theme.
-7. **Screen reader (VoiceOver or TalkBack).** Move to the seal, on the landing and in the app: it should read
-   "Earnmark verified band: 3.5 to 4.0 stars".
+3. ~~**Phone wallet test.**~~ **Passed** (Android, MetaMask in-app browser, 2027-01-01): the wallet connects and its
+   address shows, the live band (3.5–4.0) and real receipts load, the app link works, and steps II–V unlock.
+4. ~~**iPhone field.**~~ **Not applicable:** no iPhone was available. The amount field is 18 px, above the 16 px at
+   which iPhones zoom.
+5. ~~**Android smoothness.**~~ **Passed:** battery saver on, mobile data; the hero, Pause motion, the theme switch and
+   a full scroll were smooth.
+6. ~~**Notched phone.**~~ **Passed:** the header and footer stay clear of the camera cut-out and the navigation bar,
+   and the address-bar colour matches the theme.
+7. ~~**Screen reader.**~~ **Passed:** TalkBack reads the seal correctly.
 8. ~~**Check two numbers against the paper.**~~ **Done:** 59.2% and 100% are correct; the $0.0042 wording was
    corrected (section 8).
 9. **Optional recording.** Record 30 seconds of the landing hero and the app on your phone for the judges. Keep it
