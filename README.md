@@ -28,6 +28,12 @@ evaluation on testnet: results in [`docs/eval/results.md`](docs/eval/results.md)
 [`docs/PHASE2_REPORT.md`](docs/PHASE2_REPORT.md), hosting steps in
 [`docs/DEPLOY_VERCEL.md`](docs/DEPLOY_VERCEL.md).
 
+**Phase 3** renames the product Earnmark and gives it its design: the hallmark seal, a landing page
+that tells the story with real testnet activity, light and dark themes, and the restyled app (every
+wallet flow unchanged; no contract changes). Report, scorecard and Lighthouse results in
+[`docs/PHASE3_REPORT.md`](docs/PHASE3_REPORT.md); the ticked design checklist is
+[`docs/design/phase3-checklist.md`](docs/design/phase3-checklist.md).
+
 **Live (testnet, test money only): <https://earnmark-app.vercel.app>**. The old address
 <https://verified-spend-reviews.vercel.app> still works and shows the same site.
 
