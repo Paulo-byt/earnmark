@@ -1,0 +1,13 @@
+{
+ "beforeClick": "Connect wallet",
+ "pageChunksBeforeClick": 16,
+ "afterClick": "0x0000ΓÇªdEaD",
+ "afterClickIsLinkToApp": "/agent/3524",
+ "chunksLoadedOnClick": 2,
+ "mockCalls": "wallet_requestPermissions,eth_requestAccounts,eth_chainId",
+ "wagmiStorage": "wagmi.injected.connected,wagmi.recentConnectorId,wagmi.store",
+ "appNavButton": "0x0000ΓÇªdEaD",
+ "appWalletPanelMentionsAccount": true,
+ "landingReloadRestored": "0x0000ΓÇªdEaD",
+ "consoleErrors": []
+}

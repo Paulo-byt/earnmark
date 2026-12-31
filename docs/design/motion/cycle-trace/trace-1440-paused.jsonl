@@ -1,4 +1,4 @@
-{"t":26,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
-{"t":26,"event":"row shakes","x":10}
-{"variant":"paused","width":1440,"samples":235,"minVisibleRows":4,"maxVisibleRows":4,"msWithFewerThan4Rows":0,"sparks":0,"stamps":0,"shakes":1}
+{"t":1,"rows":4,"visible":"0xCe04…Ee5f:W | 0x2BB8…2c72:W | 0x553b…F272:R | 0x6781…820e:W"}
+{"t":1,"event":"row shakes","x":10}
+{"variant":"paused","width":1440,"samples":239,"minVisibleRows":4,"maxVisibleRows":4,"msWithFewerThan4Rows":0,"sparks":0,"stamps":0,"shakes":1}
 {"consoleErrors":[]}
