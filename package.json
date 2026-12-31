@@ -60,6 +60,7 @@
     "bsc:eval-report": "tsx scripts/bsc/eval-report.ts",
     "bsc:fund": "tsx scripts/bsc/fund-address.ts",
     "export-web": "tsx scripts/export-web-config.ts",
+    "export-web-activity": "tsx scripts/export-web-activity.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",
     "phase1-gas": "hardhat run scripts/phase1-gas.ts",
     "test:phase1": "hardhat test test/ReviewSystem.ts test/BandEquivalence.ts",
