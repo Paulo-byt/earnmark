@@ -1,6 +1,18 @@
-import { AgentPage } from '@/components/AgentPage';
-import { DEMO_AGENT_ID } from '@/generated/deployment';
+import { Landing } from '@/components/landing/Landing';
+import { SCORE_SNAPSHOT } from '@/generated/activity';
+import { readScore, type Score } from '@/lib/score';
 
-export default function Home() {
-  return <AgentPage agentId={DEMO_AGENT_ID.toString()} />;
+// The landing page is static; the score is read from the chain at build time and refreshed every 10 minutes,
+// so the seal is never empty on first paint. If that read fails, the snapshot from the last activity export
+// is used. In the browser the page then reads the chain itself and settles on the live value.
+export const revalidate = 600;
+
+export default async function Home() {
+  let initial: Score;
+  try {
+    initial = await readScore();
+  } catch {
+    initial = { ...SCORE_SNAPSHOT };
+  }
+  return <Landing initialScore={initial} />;
 }
