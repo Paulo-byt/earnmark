@@ -1,0 +1,826 @@
+{
+  "agentName": "Wren Market Research (demo)",
+  "setup": {
+    "mintTx": "0x04389dd315863d9d025596856fd7b2f33fe25bd19952d58c32409867c9166907",
+    "approveTx": "0x5ea7f6da8cddfed19605203caf3338173772bcfa6bd5e102de70799a94351be7"
+  },
+  "customers": {
+    "demo-ana": {
+      "name": "demo-ana",
+      "address": "0x85F402aaefb9768a741e6E9D04B0F56e72138C47",
+      "payments": [
+        {
+          "amount": "900",
+          "stars": 3,
+          "payTx": "0x74f8e0f1cc46898808604d5ae5b6af6bee3d8c7400379b421891d0af8cfcc4ec",
+          "receiptId": "20",
+          "reviewTx": "0x59d842b589e07fd832088b6ac3e98bed121de9cb7045276486bbc61266fb5f0b",
+          "rawTx": "0x10dd2e0ebb53d53202a490fb8237c3530475d6e88e992c24092e3d51264b7e22"
+        }
+      ],
+      "wrapTx": "0x1c35017acbc98ec51144fe84355d0dbf4d92c3552f59931e68a1ba8d76fd7675",
+      "fundTx": "0x494de428a7a7bdef8d75862d6328780889fa5b83a02c339b7440f252c42c64f2",
+      "sweepTx": "0x72c1e90738fdc8a83da063fbd2d36c3d18a29847456506317b23af92f3897c3b"
+    },
+    "demo-ben": {
+      "name": "demo-ben",
+      "address": "0x2c57b8A4850Cc686b7038cCBB8fA7DF0913cC7e2",
+      "payments": [
+        {
+          "amount": "600",
+          "stars": 4,
+          "payTx": "0x2f2ad1b76f0d641d5114521d0326c9022c4cfb89d30c050de91990aa9f280f45",
+          "receiptId": "21",
+          "reviewTx": "0xab30c28683c7ec4a3b79f5159c9b2fa7090258c0f945114fe825315c1bef7d6f",
+          "rawTx": "0x854f31821a20c03ec2b35b872e0998df46948de4e3b386633fb1968415389935"
+        }
+      ],
+      "wrapTx": "0x42fb64655d4ce78338e571e43a8696a642c0f110c6b3ba09f2a434793982aba5",
+      "fundTx": "0x073c33c8004a5a07a7c24c286a320044a046981f280ce31c5039c70d09903bd7",
+      "sweepTx": "0x0d630d7b04ceed4943741960cb8437d18b406f8545845a27bc20ba9b0e48ceb3"
+    },
+    "demo-cai": {
+      "name": "demo-cai",
+      "address": "0x655F63b1EF1e455F52111C65abD4dfe92d2ead7d",
+      "payments": [
+        {
+          "amount": "500",
+          "stars": 3,
+          "payTx": "0x072484873368fb7ae9cc8370fa4328e8e7cf7ace0d7461887bf23188a164b5ec",
+          "receiptId": "22",
+          "reviewTx": "0x1328fbaa1bf3aeffd194f2ba79d75a4529569d5e10a0394be7f80005aebf6be9",
+          "rawTx": "0x8e4cb73c8d986fe91f8f67721d5c98a28173e50a5f2d73e8bcb88313b445a582"
+        }
+      ],
+      "wrapTx": "0x1dfddc5e1cbdeb2dd1040ffff2814b409da0e198c487422d3079d2bde728a2ee",
+      "fundTx": "0x82caebc5194161511f7021fcfcb646b22fa9108f78dca17516dd1bf0b2b699c0",
+      "sweepTx": "0x887f71c51208416e34fc743843584edea696555f537c10ae8fbb742d95827a93"
+    },
+    "demo-whale": {
+      "name": "demo-whale",
+      "address": "0x4560309eB4eb6A14892818abCdaC8983A6966118",
+      "payments": [
+        {
+          "amount": "5000",
+          "stars": 5,
+          "payTx": "0x00d9c5c21dabc310b97ab75644c90aaa50434d2d0d391861e2b717b25babe0af",
+          "receiptId": "23",
+          "reviewTx": "0x5a0f06cad550a406326e3108f5d218a800ed2f9df6572eca754a56e18568a0b0",
+          "rawTx": "0xc5cb3234450554577a8df622a567f017919312a8c83906816e80e5f1f101120b"
+        },
+        {
+          "amount": "5000",
+          "stars": 5,
+          "payTx": "0x8c25c67091a0cdc78650dfb8430dd747388c5f083800bf67d5705139dbf05a45",
+          "receiptId": "24",
+          "reviewTx": "0x0c2195a3863927f563e3d41c73b8ac69330810984012d279c85d36435d2b76a4",
+          "rawTx": "0x7a359654761218b22f1f43ee2287cccc0f37c8d198c54724fc961811167f97f2"
+        },
+        {
+          "amount": "5000",
+          "stars": 5,
+          "payTx": "0x6842ad362d1c096db1f3eeed32c0e3a796046e25502de646e5684e8278727420",
+          "receiptId": "25",
+          "reviewTx": "0x415d31bfca610a949bca527523f02277f68b90be3d7eeaf859503b8f4fd0e730",
+          "rawTx": "0xb3ea118eabc356215c98a4a5eeb366edd65a32c336c20bd925aacad577992b2a"
+        }
+      ],
+      "wrapTx": "0xfed811d7682776554e08d6f3c8d0e2374be818bce4f3895144b157cb0dd73250",
+      "fundTx": "0x6f15260a3c9652c14d56d12449f60cc8a07d2387301b5f219591d32bc2aecd35",
+      "sweepTx": "0x08b938bed564c9b8521e4e7270b8b8390304f20196e42216918c0a9fba899e21"
+    }
+  },
+  "fakes": {
+    "demo-fake-1": {
+      "name": "demo-fake-1",
+      "address": "0x4c41A1413783A2Fc3d61c26CC1d96281612E5EB7",
+      "fundTx": "0xfbae8d4253d6cd435ce585d656602dc41b3884964dee5381dfb32c4f690ae6dc",
+      "rawTx": "0xa4f4ae1ca66597b0eaa7730646544e02aa398a3c0ea52dcfacb524a2826f79c7",
+      "sweepTx": "0xe423699633b5e40251db3b35d9063349e6d71940212708cdc9880e53c312b1f2"
+    },
+    "demo-fake-2": {
+      "name": "demo-fake-2",
+      "address": "0x0804cB67c0f8eeC44169f30a562f0295284Ad1Af",
+      "fundTx": "0x727a6bfe123313f1094a34cf7ba3fb551ff50c25a041343057fcd0c181010312",
+      "rawTx": "0x14d16b13b936722e4155142eb277b7323ea10f6e1664150d4a046be185f983dd",
+      "sweepTx": "0x482a03beadf76b8014819363792f549ee08330cda833701e6fe6f582cdb9fc04"
+    },
+    "demo-fake-3": {
+      "name": "demo-fake-3",
+      "address": "0xfEf0fFBf6e3601934101f351cDF7A23642d50fCE",
+      "fundTx": "0xc3dc2f1eb5db98523e10b3541314c7518f3574b6d93db6617e52bf8b59d1a132",
+      "rawTx": "0x010e0cb3f7a8721d2aab73ec37cf498787091bbd9ab884871d1505d36b11f4ad",
+      "sweepTx": "nothing"
+    },
+    "demo-fake-4": {
+      "name": "demo-fake-4",
+      "address": "0xd96ee617F40EDD86B69cf35e1B3D28f6b7ed9c45",
+      "fundTx": "0x8d3ccc347097ae3c3f4cc6d4be6fdacc6ed361643dcdf32e963838d5a6bdbb07",
+      "rawTx": "0x30b21505554bfc001dce813c5d4ec47f370236db29daf06394ee693357b0126a",
+      "sweepTx": "nothing"
+    },
+    "demo-fake-5": {
+      "name": "demo-fake-5",
+      "address": "0x67C36a6Bcd82D84077cdE8b04990d29Ae556728e",
+      "fundTx": "0x92681b3e7ac63fce7330c30dfb502bd6ef3a0c16b607ba0548d9503898bea558",
+      "rawTx": "0x86727010e7f43a176da5f2ff42180ab921e4885ec836cc9e49fa6d4208e56265",
+      "sweepTx": "nothing"
+    },
+    "demo-fake-6": {
+      "name": "demo-fake-6",
+      "address": "0x22107c377fbE8281B4c4a555C48785b546c6C072",
+      "fundTx": "0xf96fafa63a059f8fcdc3f31a85cece9061369b4edc6808a37921e647089a922f",
+      "rawTx": "0xc1f598c8e5dbdc0f781548113a08aec0caf503ad6dcec00e6ad3d9152c15f9f4",
+      "sweepTx": "nothing"
+    }
+  },
+  "attempts": [
+    {
+      "wallet": "demo-fake-1",
+      "receipt": "receipt of demo-ana",
+      "receiptId": "20",
+      "expectError": "NotReceiptPayer",
+      "simulatedError": "NotReceiptPayer",
+      "tx": "0x793b83f880a18bfd052888ee4315ae931d6f3d6503750ecd08a81d8606b4f731",
+      "status": "reverted",
+      "gasUsed": "37527"
+    },
+    {
+      "wallet": "demo-fake-2",
+      "receipt": "made-up receipt number",
+      "receiptId": "999999",
+      "expectError": "UnknownReceipt",
+      "simulatedError": "UnknownReceipt",
+      "tx": "0x41f6f24784f32f527ae96718944c8a2df23a42a8d1a9303da5312864e3a7e628",
+      "status": "reverted",
+      "gasUsed": "37235"
+    }
+  ],
+  "publishes": [
+    {
+      "beat": "beat 1",
+      "requestTx": "0x5283dd7c5dc73a4419e023f00c19ed9adbfaf476b50bc866bf4b5dc673316256",
+      "handle": "0x3bd47dcda87980c28feebfce1752f5a7f0b8a5c286ff00000000000000610200",
+      "band": 5,
+      "finalizeTx": "0x0ab9111f15af144f20d8ed4b48fc7fb89d9a340b87916111257b0cf3a4a072c8",
+      "outcome": "BandPublished"
+    },
+    {
+      "beat": "beat 4",
+      "requestTx": "0xe647627fb4a2ffdec2d5ad5d42ee6d46250414c02d36b1b0ce2e22408a197cef",
+      "handle": "0x347eb7f669929904f0f5bafd092a545710ea9566adff00000000000000610200",
+      "band": 6,
+      "finalizeTx": "0xdaf6209faf1fd2de82a10f8e601af209f77029b09fa975d0fefd38f5e50b2675",
+      "outcome": "BandPublished"
+    }
+  ],
+  "snapshots": [
+    {
+      "label": "after beat 1 (publish)",
+      "block": "151794849",
+      "rawAverage": 3.25,
+      "rawEntries": 4,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "expected": {
+        "rawAverage": 3.25,
+        "publishedBand": 5,
+        "reviewCount": 3
+      },
+      "matches": true
+    },
+    {
+      "label": "after beat 2 (fake reviews rejected)",
+      "block": "151794954",
+      "rawAverage": 3.25,
+      "rawEntries": 4,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "expected": {
+        "rawAverage": 3.25,
+        "publishedBand": 5,
+        "reviewCount": 3
+      },
+      "matches": true
+    },
+    {
+      "label": "after beat 3 (unpaid 5-star raw feedback)",
+      "block": "151795036",
+      "rawAverage": 4.3,
+      "rawEntries": 10,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "expected": {
+        "rawAverage": 4.3,
+        "publishedBand": 5,
+        "reviewCount": 3
+      },
+      "matches": true
+    },
+    {
+      "label": "after beat 4 (whale, publish)",
+      "block": "151795353",
+      "rawAverage": 4.5,
+      "rawEntries": 13,
+      "publishedBand": 6,
+      "reviewCount": 6,
+      "expected": {
+        "rawAverage": 4.5,
+        "publishedBand": 6,
+        "reviewCount": 6
+      },
+      "matches": true
+    }
+  ],
+  "txs": [
+    {
+      "label": "setup: register \"Wren Market Research (demo)\"",
+      "hash": "0x6a076af328a7f13256ff6b66f41b96b4d6da2ac9924b36558c4178d1fb579a87",
+      "block": "151794477",
+      "gasUsed": "598299",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000598299",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x6a076af328a7f13256ff6b66f41b96b4d6da2ac9924b36558c4178d1fb579a87",
+      "at": "2027-01-01T02:11:39.891Z"
+    },
+    {
+      "label": "setup: deployer mints 17,000 test USDC",
+      "hash": "0x04389dd315863d9d025596856fd7b2f33fe25bd19952d58c32409867c9166907",
+      "block": "151794492",
+      "gasUsed": "52587",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000052587",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x04389dd315863d9d025596856fd7b2f33fe25bd19952d58c32409867c9166907",
+      "at": "2027-01-01T02:11:42.904Z"
+    },
+    {
+      "label": "setup: deployer approves cUSDC to wrap it",
+      "hash": "0x5ea7f6da8cddfed19605203caf3338173772bcfa6bd5e102de70799a94351be7",
+      "block": "151794504",
+      "gasUsed": "46904",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000046904",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x5ea7f6da8cddfed19605203caf3338173772bcfa6bd5e102de70799a94351be7",
+      "at": "2027-01-01T02:11:49.351Z"
+    },
+    {
+      "label": "beat 1: deployer wraps 900 cUSDC to demo-ana",
+      "hash": "0x1c35017acbc98ec51144fe84355d0dbf4d92c3552f59931e68a1ba8d76fd7675",
+      "block": "151794513",
+      "gasUsed": "386561",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000386561",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x1c35017acbc98ec51144fe84355d0dbf4d92c3552f59931e68a1ba8d76fd7675",
+      "at": "2027-01-01T02:11:52.654Z"
+    },
+    {
+      "label": "beat 1: deployer funds demo-ana with 0.00039728 tBNB for its own gas",
+      "hash": "0x494de428a7a7bdef8d75862d6328780889fa5b83a02c339b7440f252c42c64f2",
+      "block": "151794518",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x494de428a7a7bdef8d75862d6328780889fa5b83a02c339b7440f252c42c64f2",
+      "at": "2027-01-01T02:11:54.656Z"
+    },
+    {
+      "label": "demo-ana: #1 pays 900 cUSDC (encrypted)",
+      "hash": "0x74f8e0f1cc46898808604d5ae5b6af6bee3d8c7400379b421891d0af8cfcc4ec",
+      "block": "151794576",
+      "gasUsed": "1794957",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001794957",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x74f8e0f1cc46898808604d5ae5b6af6bee3d8c7400379b421891d0af8cfcc4ec",
+      "at": "2027-01-01T02:12:20.908Z"
+    },
+    {
+      "label": "demo-ana: #1 reviews receipt #20 (stars encrypted)",
+      "hash": "0x59d842b589e07fd832088b6ac3e98bed121de9cb7045276486bbc61266fb5f0b",
+      "block": "151794609",
+      "gasUsed": "1049421",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001049421",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x59d842b589e07fd832088b6ac3e98bed121de9cb7045276486bbc61266fb5f0b",
+      "at": "2027-01-01T02:12:35.535Z"
+    },
+    {
+      "label": "demo-ana: #1 posts 3 stars as plain ERC-8004 feedback",
+      "hash": "0x10dd2e0ebb53d53202a490fb8237c3530475d6e88e992c24092e3d51264b7e22",
+      "block": "151794614",
+      "gasUsed": "190352",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000190352",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x10dd2e0ebb53d53202a490fb8237c3530475d6e88e992c24092e3d51264b7e22",
+      "at": "2027-01-01T02:12:38.134Z"
+    },
+    {
+      "label": "demo-ana: sweep leftover tBNB back",
+      "hash": "0x72c1e90738fdc8a83da063fbd2d36c3d18a29847456506317b23af92f3897c3b",
+      "block": "151794620",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x72c1e90738fdc8a83da063fbd2d36c3d18a29847456506317b23af92f3897c3b",
+      "at": "2027-01-01T02:12:40.736Z"
+    },
+    {
+      "label": "beat 1: deployer wraps 600 cUSDC to demo-ben",
+      "hash": "0x42fb64655d4ce78338e571e43a8696a642c0f110c6b3ba09f2a434793982aba5",
+      "block": "151794627",
+      "gasUsed": "386561",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000386561",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x42fb64655d4ce78338e571e43a8696a642c0f110c6b3ba09f2a434793982aba5",
+      "at": "2027-01-01T02:12:44.193Z"
+    },
+    {
+      "label": "beat 1: deployer funds demo-ben with 0.00039728 tBNB for its own gas",
+      "hash": "0x073c33c8004a5a07a7c24c286a320044a046981f280ce31c5039c70d09903bd7",
+      "block": "151794633",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x073c33c8004a5a07a7c24c286a320044a046981f280ce31c5039c70d09903bd7",
+      "at": "2027-01-01T02:12:46.500Z"
+    },
+    {
+      "label": "demo-ben: #1 pays 600 cUSDC (encrypted)",
+      "hash": "0x2f2ad1b76f0d641d5114521d0326c9022c4cfb89d30c050de91990aa9f280f45",
+      "block": "151794667",
+      "gasUsed": "1794921",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001794921",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x2f2ad1b76f0d641d5114521d0326c9022c4cfb89d30c050de91990aa9f280f45",
+      "at": "2027-01-01T02:13:01.993Z"
+    },
+    {
+      "label": "demo-ben: #1 reviews receipt #21 (stars encrypted)",
+      "hash": "0xab30c28683c7ec4a3b79f5159c9b2fa7090258c0f945114fe825315c1bef7d6f",
+      "block": "151794702",
+      "gasUsed": "960382",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000960382",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xab30c28683c7ec4a3b79f5159c9b2fa7090258c0f945114fe825315c1bef7d6f",
+      "at": "2027-01-01T02:13:17.613Z"
+    },
+    {
+      "label": "demo-ben: #1 posts 4 stars as plain ERC-8004 feedback",
+      "hash": "0x854f31821a20c03ec2b35b872e0998df46948de4e3b386633fb1968415389935",
+      "block": "151794708",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x854f31821a20c03ec2b35b872e0998df46948de4e3b386633fb1968415389935",
+      "at": "2027-01-01T02:13:24.161Z"
+    },
+    {
+      "label": "demo-ben: sweep leftover tBNB back",
+      "hash": "0x0d630d7b04ceed4943741960cb8437d18b406f8545845a27bc20ba9b0e48ceb3",
+      "block": "151794722",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x0d630d7b04ceed4943741960cb8437d18b406f8545845a27bc20ba9b0e48ceb3",
+      "at": "2027-01-01T02:13:26.741Z"
+    },
+    {
+      "label": "beat 1: deployer wraps 500 cUSDC to demo-cai",
+      "hash": "0x1dfddc5e1cbdeb2dd1040ffff2814b409da0e198c487422d3079d2bde728a2ee",
+      "block": "151794729",
+      "gasUsed": "386561",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000386561",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x1dfddc5e1cbdeb2dd1040ffff2814b409da0e198c487422d3079d2bde728a2ee",
+      "at": "2027-01-01T02:13:29.788Z"
+    },
+    {
+      "label": "beat 1: deployer funds demo-cai with 0.00039728 tBNB for its own gas",
+      "hash": "0x82caebc5194161511f7021fcfcb646b22fa9108f78dca17516dd1bf0b2b699c0",
+      "block": "151794734",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x82caebc5194161511f7021fcfcb646b22fa9108f78dca17516dd1bf0b2b699c0",
+      "at": "2027-01-01T02:13:31.814Z"
+    },
+    {
+      "label": "demo-cai: #1 pays 500 cUSDC (encrypted)",
+      "hash": "0x072484873368fb7ae9cc8370fa4328e8e7cf7ace0d7461887bf23188a164b5ec",
+      "block": "151794767",
+      "gasUsed": "1794981",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001794981",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x072484873368fb7ae9cc8370fa4328e8e7cf7ace0d7461887bf23188a164b5ec",
+      "at": "2027-01-01T02:13:46.745Z"
+    },
+    {
+      "label": "demo-cai: #1 reviews receipt #22 (stars encrypted)",
+      "hash": "0x1328fbaa1bf3aeffd194f2ba79d75a4529569d5e10a0394be7f80005aebf6be9",
+      "block": "151794800",
+      "gasUsed": "960394",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000960394",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x1328fbaa1bf3aeffd194f2ba79d75a4529569d5e10a0394be7f80005aebf6be9",
+      "at": "2027-01-01T02:14:01.435Z"
+    },
+    {
+      "label": "demo-cai: #1 posts 3 stars as plain ERC-8004 feedback",
+      "hash": "0x8e4cb73c8d986fe91f8f67721d5c98a28173e50a5f2d73e8bcb88313b445a582",
+      "block": "151794805",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x8e4cb73c8d986fe91f8f67721d5c98a28173e50a5f2d73e8bcb88313b445a582",
+      "at": "2027-01-01T02:14:04.046Z"
+    },
+    {
+      "label": "demo-cai: sweep leftover tBNB back",
+      "hash": "0x887f71c51208416e34fc743843584edea696555f537c10ae8fbb742d95827a93",
+      "block": "151794811",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x887f71c51208416e34fc743843584edea696555f537c10ae8fbb742d95827a93",
+      "at": "2027-01-01T02:14:06.600Z"
+    },
+    {
+      "label": "beat 1: requestPublish",
+      "hash": "0x5283dd7c5dc73a4419e023f00c19ed9adbfaf476b50bc866bf4b5dc673316256",
+      "block": "151794818",
+      "gasUsed": "773296",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000773296",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x5283dd7c5dc73a4419e023f00c19ed9adbfaf476b50bc866bf4b5dc673316256",
+      "at": "2027-01-01T02:14:09.745Z"
+    },
+    {
+      "label": "beat 1: finalizePublish (band 5)",
+      "hash": "0x0ab9111f15af144f20d8ed4b48fc7fb89d9a340b87916111257b0cf3a4a072c8",
+      "block": "151794844",
+      "gasUsed": "736091",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000736091",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x0ab9111f15af144f20d8ed4b48fc7fb89d9a340b87916111257b0cf3a4a072c8",
+      "at": "2027-01-01T02:14:21.406Z"
+    },
+    {
+      "label": "beat 2: deployer funds demo-fake-1 with 0.00006271056 tBNB",
+      "hash": "0xfbae8d4253d6cd435ce585d656602dc41b3884964dee5381dfb32c4f690ae6dc",
+      "block": "151794864",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xfbae8d4253d6cd435ce585d656602dc41b3884964dee5381dfb32c4f690ae6dc",
+      "at": "2027-01-01T02:14:31.045Z"
+    },
+    {
+      "label": "beat 2: deployer funds demo-fake-2 with 0.00006271056 tBNB",
+      "hash": "0x727a6bfe123313f1094a34cf7ba3fb551ff50c25a041343057fcd0c181010312",
+      "block": "151794870",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x727a6bfe123313f1094a34cf7ba3fb551ff50c25a041343057fcd0c181010312",
+      "at": "2027-01-01T02:14:33.442Z"
+    },
+    {
+      "label": "demo-fake-1: tries to review with receipt of demo-ana #20 (fails: NotReceiptPayer)",
+      "hash": "0x793b83f880a18bfd052888ee4315ae931d6f3d6503750ecd08a81d8606b4f731",
+      "block": "151794908",
+      "gasUsed": "37527",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000037527",
+      "status": "reverted",
+      "link": "https://testnet.bscscan.com/tx/0x793b83f880a18bfd052888ee4315ae931d6f3d6503750ecd08a81d8606b4f731",
+      "at": "2027-01-01T02:14:50.500Z"
+    },
+    {
+      "label": "demo-fake-2: tries to review with made-up receipt number #999999 (fails: UnknownReceipt)",
+      "hash": "0x41f6f24784f32f527ae96718944c8a2df23a42a8d1a9303da5312864e3a7e628",
+      "block": "151794953",
+      "gasUsed": "37235",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000037235",
+      "status": "reverted",
+      "link": "https://testnet.bscscan.com/tx/0x41f6f24784f32f527ae96718944c8a2df23a42a8d1a9303da5312864e3a7e628",
+      "at": "2027-01-01T02:15:10.643Z"
+    },
+    {
+      "label": "demo-fake-1: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0xa4f4ae1ca66597b0eaa7730646544e02aa398a3c0ea52dcfacb524a2826f79c7",
+      "block": "151794960",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xa4f4ae1ca66597b0eaa7730646544e02aa398a3c0ea52dcfacb524a2826f79c7",
+      "at": "2027-01-01T02:15:13.904Z"
+    },
+    {
+      "label": "demo-fake-2: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0x14d16b13b936722e4155142eb277b7323ea10f6e1664150d4a046be185f983dd",
+      "block": "151794965",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x14d16b13b936722e4155142eb277b7323ea10f6e1664150d4a046be185f983dd",
+      "at": "2027-01-01T02:15:16.153Z"
+    },
+    {
+      "label": "beat 3: deployer funds demo-fake-3 with one feedback's gas",
+      "hash": "0xc3dc2f1eb5db98523e10b3541314c7518f3574b6d93db6617e52bf8b59d1a132",
+      "block": "151794971",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xc3dc2f1eb5db98523e10b3541314c7518f3574b6d93db6617e52bf8b59d1a132",
+      "at": "2027-01-01T02:15:18.762Z"
+    },
+    {
+      "label": "demo-fake-3: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0x010e0cb3f7a8721d2aab73ec37cf498787091bbd9ab884871d1505d36b11f4ad",
+      "block": "151794975",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x010e0cb3f7a8721d2aab73ec37cf498787091bbd9ab884871d1505d36b11f4ad",
+      "at": "2027-01-01T02:15:20.522Z"
+    },
+    {
+      "label": "beat 3: deployer funds demo-fake-4 with one feedback's gas",
+      "hash": "0x8d3ccc347097ae3c3f4cc6d4be6fdacc6ed361643dcdf32e963838d5a6bdbb07",
+      "block": "151794982",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x8d3ccc347097ae3c3f4cc6d4be6fdacc6ed361643dcdf32e963838d5a6bdbb07",
+      "at": "2027-01-01T02:15:27.276Z"
+    },
+    {
+      "label": "demo-fake-4: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0x30b21505554bfc001dce813c5d4ec47f370236db29daf06394ee693357b0126a",
+      "block": "151794994",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x30b21505554bfc001dce813c5d4ec47f370236db29daf06394ee693357b0126a",
+      "at": "2027-01-01T02:15:29.181Z"
+    },
+    {
+      "label": "beat 3: deployer funds demo-fake-5 with one feedback's gas",
+      "hash": "0x92681b3e7ac63fce7330c30dfb502bd6ef3a0c16b607ba0548d9503898bea558",
+      "block": "151795008",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x92681b3e7ac63fce7330c30dfb502bd6ef3a0c16b607ba0548d9503898bea558",
+      "at": "2027-01-01T02:15:36.009Z"
+    },
+    {
+      "label": "demo-fake-5: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0x86727010e7f43a176da5f2ff42180ab921e4885ec836cc9e49fa6d4208e56265",
+      "block": "151795013",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x86727010e7f43a176da5f2ff42180ab921e4885ec836cc9e49fa6d4208e56265",
+      "at": "2027-01-01T02:15:37.739Z"
+    },
+    {
+      "label": "beat 3: deployer funds demo-fake-6 with one feedback's gas",
+      "hash": "0xf96fafa63a059f8fcdc3f31a85cece9061369b4edc6808a37921e647089a922f",
+      "block": "151795019",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xf96fafa63a059f8fcdc3f31a85cece9061369b4edc6808a37921e647089a922f",
+      "at": "2027-01-01T02:15:40.389Z"
+    },
+    {
+      "label": "demo-fake-6: posts 5 stars straight to ERC-8004 (never paid)",
+      "hash": "0xc1f598c8e5dbdc0f781548113a08aec0caf503ad6dcec00e6ad3d9152c15f9f4",
+      "block": "151795023",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xc1f598c8e5dbdc0f781548113a08aec0caf503ad6dcec00e6ad3d9152c15f9f4",
+      "at": "2027-01-01T02:15:42.169Z"
+    },
+    {
+      "label": "demo-fake-1: sweep leftover tBNB back",
+      "hash": "0xe423699633b5e40251db3b35d9063349e6d71940212708cdc9880e53c312b1f2",
+      "block": "151795029",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xe423699633b5e40251db3b35d9063349e6d71940212708cdc9880e53c312b1f2",
+      "at": "2027-01-01T02:15:45.028Z"
+    },
+    {
+      "label": "demo-fake-2: sweep leftover tBNB back",
+      "hash": "0x482a03beadf76b8014819363792f549ee08330cda833701e6fe6f582cdb9fc04",
+      "block": "151795035",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x482a03beadf76b8014819363792f549ee08330cda833701e6fe6f582cdb9fc04",
+      "at": "2027-01-01T02:15:47.626Z"
+    },
+    {
+      "label": "beat 4: deployer wraps 15000 cUSDC to demo-whale",
+      "hash": "0xfed811d7682776554e08d6f3c8d0e2374be818bce4f3895144b157cb0dd73250",
+      "block": "151795046",
+      "gasUsed": "376973",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000376973",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xfed811d7682776554e08d6f3c8d0e2374be818bce4f3895144b157cb0dd73250",
+      "at": "2027-01-01T02:15:56.124Z"
+    },
+    {
+      "label": "beat 4: deployer funds demo-whale with 0.00118638 tBNB for its own gas",
+      "hash": "0x6f15260a3c9652c14d56d12449f60cc8a07d2387301b5f219591d32bc2aecd35",
+      "block": "151795059",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x6f15260a3c9652c14d56d12449f60cc8a07d2387301b5f219591d32bc2aecd35",
+      "at": "2027-01-01T02:16:02.377Z"
+    },
+    {
+      "label": "demo-whale: #1 pays 5000 cUSDC (encrypted)",
+      "hash": "0x00d9c5c21dabc310b97ab75644c90aaa50434d2d0d391861e2b717b25babe0af",
+      "block": "151795099",
+      "gasUsed": "1794969",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001794969",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x00d9c5c21dabc310b97ab75644c90aaa50434d2d0d391861e2b717b25babe0af",
+      "at": "2027-01-01T02:16:17.162Z"
+    },
+    {
+      "label": "demo-whale: #1 reviews receipt #23 (stars encrypted)",
+      "hash": "0x5a0f06cad550a406326e3108f5d218a800ed2f9df6572eca754a56e18568a0b0",
+      "block": "151795135",
+      "gasUsed": "960406",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000960406",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x5a0f06cad550a406326e3108f5d218a800ed2f9df6572eca754a56e18568a0b0",
+      "at": "2027-01-01T02:16:36.882Z"
+    },
+    {
+      "label": "demo-whale: #1 posts 5 stars as plain ERC-8004 feedback",
+      "hash": "0xc5cb3234450554577a8df622a567f017919312a8c83906816e80e5f1f101120b",
+      "block": "151795150",
+      "gasUsed": "173252",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000173252",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xc5cb3234450554577a8df622a567f017919312a8c83906816e80e5f1f101120b",
+      "at": "2027-01-01T02:16:44.113Z"
+    },
+    {
+      "label": "demo-whale: #2 pays 5000 cUSDC (encrypted)",
+      "hash": "0x8c25c67091a0cdc78650dfb8430dd747388c5f083800bf67d5705139dbf05a45",
+      "block": "151795189",
+      "gasUsed": "1770965",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001770965",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x8c25c67091a0cdc78650dfb8430dd747388c5f083800bf67d5705139dbf05a45",
+      "at": "2027-01-01T02:17:01.717Z"
+    },
+    {
+      "label": "demo-whale: #2 reviews receipt #24 (stars encrypted)",
+      "hash": "0x0c2195a3863927f563e3d41c73b8ac69330810984012d279c85d36435d2b76a4",
+      "block": "151795232",
+      "gasUsed": "909831",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000909831",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x0c2195a3863927f563e3d41c73b8ac69330810984012d279c85d36435d2b76a4",
+      "at": "2027-01-01T02:17:17.639Z"
+    },
+    {
+      "label": "demo-whale: #2 posts 5 stars as plain ERC-8004 feedback",
+      "hash": "0x7a359654761218b22f1f43ee2287cccc0f37c8d198c54724fc961811167f97f2",
+      "block": "151795238",
+      "gasUsed": "108508",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000108508",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x7a359654761218b22f1f43ee2287cccc0f37c8d198c54724fc961811167f97f2",
+      "at": "2027-01-01T02:17:20.210Z"
+    },
+    {
+      "label": "demo-whale: #3 pays 5000 cUSDC (encrypted)",
+      "hash": "0x6842ad362d1c096db1f3eeed32c0e3a796046e25502de646e5684e8278727420",
+      "block": "151795269",
+      "gasUsed": "1770965",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0001770965",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x6842ad362d1c096db1f3eeed32c0e3a796046e25502de646e5684e8278727420",
+      "at": "2027-01-01T02:17:34.007Z"
+    },
+    {
+      "label": "demo-whale: #3 reviews receipt #25 (stars encrypted)",
+      "hash": "0x415d31bfca610a949bca527523f02277f68b90be3d7eeaf859503b8f4fd0e730",
+      "block": "151795298",
+      "gasUsed": "909807",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000909807",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x415d31bfca610a949bca527523f02277f68b90be3d7eeaf859503b8f4fd0e730",
+      "at": "2027-01-01T02:17:47.813Z"
+    },
+    {
+      "label": "demo-whale: #3 posts 5 stars as plain ERC-8004 feedback",
+      "hash": "0xb3ea118eabc356215c98a4a5eeb366edd65a32c336c20bd925aacad577992b2a",
+      "block": "151795304",
+      "gasUsed": "108508",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000108508",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xb3ea118eabc356215c98a4a5eeb366edd65a32c336c20bd925aacad577992b2a",
+      "at": "2027-01-01T02:17:50.466Z"
+    },
+    {
+      "label": "demo-whale: sweep leftover tBNB back",
+      "hash": "0x08b938bed564c9b8521e4e7270b8b8390304f20196e42216918c0a9fba899e21",
+      "block": "151795310",
+      "gasUsed": "21000",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000021",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0x08b938bed564c9b8521e4e7270b8b8390304f20196e42216918c0a9fba899e21",
+      "at": "2027-01-01T02:17:53.065Z"
+    },
+    {
+      "label": "beat 4: requestPublish",
+      "hash": "0xe647627fb4a2ffdec2d5ad5d42ee6d46250414c02d36b1b0ce2e22408a197cef",
+      "block": "151795318",
+      "gasUsed": "756196",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.0000756196",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xe647627fb4a2ffdec2d5ad5d42ee6d46250414c02d36b1b0ce2e22408a197cef",
+      "at": "2027-01-01T02:17:56.435Z"
+    },
+    {
+      "label": "beat 4: finalizePublish (band 6)",
+      "hash": "0xdaf6209faf1fd2de82a10f8e601af209f77029b09fa975d0fefd38f5e50b2675",
+      "block": "151795348",
+      "gasUsed": "646120",
+      "gasPriceGwei": "0.1",
+      "costTbnb": "0.000064612",
+      "status": "success",
+      "link": "https://testnet.bscscan.com/tx/0xdaf6209faf1fd2de82a10f8e601af209f77029b09fa975d0fefd38f5e50b2675",
+      "at": "2027-01-01T02:18:09.858Z"
+    }
+  ],
+  "startBalance": "0.0188814465",
+  "agentId": "3534",
+  "registerTx": "0x6a076af328a7f13256ff6b66f41b96b4d6da2ac9924b36558c4178d1fb579a87",
+  "publishAfterFakes": "NotEnoughNewReviews",
+  "keysDeleted": true,
+  "endBalance": "0.0164773595"
+}

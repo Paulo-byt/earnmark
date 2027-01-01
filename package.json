@@ -60,6 +60,7 @@
     "bsc:eval-checks": "tsx scripts/bsc/eval-checks.ts",
     "bsc:eval-report": "tsx scripts/bsc/eval-report.ts",
     "bsc:fund": "tsx scripts/bsc/fund-address.ts",
+    "bsc:demo-story": "tsx scripts/bsc/demo-story.ts",
     "export-web": "tsx scripts/export-web-config.ts",
     "export-web-activity": "tsx scripts/export-web-activity.ts",
     "mock-gas": "hardhat run scripts/mock-gas.ts",

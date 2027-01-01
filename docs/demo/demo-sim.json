@@ -1,0 +1,76 @@
+{
+  "note": "Real contracts on the local mock FHEVM with the ERC-8004 registry copies. Expected results for docs/demo/DEMO_PLAN.md.",
+  "bandBeat1": 5,
+  "attempts": [
+    {
+      "wallet": "demo-fake-1",
+      "receipt": "receipt of demo-ana",
+      "stars": 5,
+      "expectError": "NotReceiptPayer",
+      "receiptId": "1",
+      "got": "NotReceiptPayer",
+      "ok": true
+    },
+    {
+      "wallet": "demo-fake-2",
+      "receipt": "made-up receipt number",
+      "stars": 5,
+      "expectError": "UnknownReceipt",
+      "receiptId": "999999",
+      "got": "UnknownReceipt",
+      "ok": true
+    }
+  ],
+  "publishRightAfterFakes": "NotEnoughNewReviews",
+  "whaleCapLeftCusdc": 0,
+  "bandBeat4": 6,
+  "bandBeat4WithoutCap": 8,
+  "snapshots": [
+    {
+      "label": "beat 1: honest customers reviewed, before publish",
+      "rawAverage": 3.33,
+      "rawEntries": 3,
+      "publishedBand": 0,
+      "reviewCount": 3,
+      "weightedAverage": 3.3,
+      "countedWeightCusdc": 2000
+    },
+    {
+      "label": "beat 1: after publish",
+      "rawAverage": 3.25,
+      "rawEntries": 4,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "weightedAverage": 3.3,
+      "countedWeightCusdc": 2000
+    },
+    {
+      "label": "beat 2: after the unpaid review attempts",
+      "rawAverage": 3.25,
+      "rawEntries": 4,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "weightedAverage": 3.3,
+      "countedWeightCusdc": 2000
+    },
+    {
+      "label": "beat 3: after the unpaid 5-star raw feedback",
+      "rawAverage": 4.3,
+      "rawEntries": 10,
+      "publishedBand": 5,
+      "reviewCount": 3,
+      "weightedAverage": 3.3,
+      "countedWeightCusdc": 2000
+    },
+    {
+      "label": "beat 4: after the whale and publish",
+      "rawAverage": 4.5,
+      "rawEntries": 13,
+      "publishedBand": 6,
+      "reviewCount": 6,
+      "weightedAverage": 3.8666666666666667,
+      "countedWeightCusdc": 3000
+    }
+  ],
+  "allOk": true
+}

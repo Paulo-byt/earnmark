@@ -1,0 +1,18 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Wren Market Research (demo)",
+  "description": "A demo agent for Earnmark on BNB testnet. It does no real work: its customers are test wallets run by the Earnmark team to show verified-spend reviews.",
+  "image": "",
+  "services": [],
+  "x402Support": false,
+  "active": false,
+  "registrations": [
+    {
+      "agentId": 3534,
+      "agentRegistry": "eip155:97:0x8004A818BFB912233c491871b3d84c89A494BD9e"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}
