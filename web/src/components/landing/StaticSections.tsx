@@ -385,7 +385,7 @@ export function Credits() {
           </p>
         </div>
         <div>
-          <h3 className={s.creditsSub}>Contracts (source-verified on Sourcify)</h3>
+          <h3 className={s.creditsSub}>Contracts (source-verified on BscScan and Sourcify)</h3>
           <ul className={s.contractList}>
             {contracts.map(([name, a]) => (
               <li key={name}>

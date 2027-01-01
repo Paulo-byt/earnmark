@@ -22,7 +22,11 @@ export function useSteps(labels: string[]) {
             next.startedAt = Date.now();
             next.took = undefined;
           }
-          if (patch.state && patch.state !== 'working' && x.startedAt && x.state === 'working') next.took = Date.now() - x.startedAt;
+          if (patch.state && patch.state !== 'working' && x.state === 'working') {
+            if (x.startedAt) next.took = Date.now() - x.startedAt;
+            // a progress note ("confirm in your wallet", "waiting for BSC testnet…") is stale once the step ends
+            if (!('note' in patch)) next.note = undefined;
+          }
           return next;
         }),
       ),

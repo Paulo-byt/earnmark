@@ -53,7 +53,7 @@ export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => v
       update(0, { state: 'done', note: `${formatAmount(balance)} cUSDC available` });
 
       i = 1;
-      update(1, { state: 'working', note: 'runs in your browser, no wallet prompt: a few seconds on a laptop, up to a minute on a phone' });
+      update(1, { state: 'working', note: 'runs in your browser, no wallet prompt: often 10–30 s on a laptop, longer on a phone' });
       const t0 = Date.now();
       const enc = await encryptOne(sdk, 'euint64', amount, ADDR.token, address);
       update(1, { state: 'done', note: `took ${((Date.now() - t0) / 1000).toFixed(0)} s` });

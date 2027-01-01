@@ -131,7 +131,7 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
     reset();
     let i = 0;
     try {
-      update(0, { state: 'working', note: 'runs in your browser, no wallet prompt' });
+      update(0, { state: 'working', note: 'runs in your browser, no wallet prompt: often 10–30 s on a laptop, longer on a phone' });
       const enc = await encryptOne(sdk, 'euint8', BigInt(stars), ADDR.reviewBook, address);
       update(0, { state: 'done' });
       i = 1;
@@ -171,7 +171,9 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
           )}
         </span>
       </div>
-      {r.used ? (
+      {/* After a review the list re-reads the chain and this receipt comes back as used; keep the form (with its
+          confirmation and the note on when the band changes) until the page is reloaded. */}
+      {r.used && !done ? (
         <p className={s.receiptState}>
           <span className={s.badgeDone}>Reviewed</span>
           {score ? (

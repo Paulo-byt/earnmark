@@ -463,6 +463,13 @@
   margin-top: 8px;
 }
 .faucet code {
+  display: block;
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 13.5px;
   overflow-wrap: anywhere;
 }
 
