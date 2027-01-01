@@ -1,0 +1,121 @@
+{
+  "note": "Real contracts on the mock FHEVM. Honest customers average 3.0 stars (band 5). Cost to the agent = the 2% checkout fee on what it pays itself (98% comes back to its own wallet), plus gas for each self-review wallet (testnet measured: pay ~1.79M gas, review ~0.96M gas).",
+  "params": {
+    "feeBps": 200,
+    "capPerPayerCusdc": 1000,
+    "minPaymentCusdc": 1,
+    "minReal": 3,
+    "publishEvery": 3
+  },
+  "allOk": true,
+  "rows": [
+    {
+      "honestVolumeCusdc": 10,
+      "lift": 1,
+      "bandBefore": 5,
+      "bandAfter": 6,
+      "expectedAfter": 6,
+      "selfPaidCusdc": "3.3333",
+      "wallets": 3,
+      "feeCusdc": "0.0667",
+      "bandWithOneMicroLess": 5,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 10,
+      "lift": 2,
+      "bandBefore": 5,
+      "bandAfter": 7,
+      "expectedAfter": 7,
+      "selfPaidCusdc": "10.00",
+      "wallets": 3,
+      "feeCusdc": "0.2000",
+      "bandWithOneMicroLess": 6,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 10,
+      "lift": 3,
+      "bandBefore": 5,
+      "bandAfter": 8,
+      "expectedAfter": 8,
+      "selfPaidCusdc": "30.00",
+      "wallets": 3,
+      "feeCusdc": "0.6000",
+      "bandWithOneMicroLess": 7,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 100,
+      "lift": 1,
+      "bandBefore": 5,
+      "bandAfter": 6,
+      "expectedAfter": 6,
+      "selfPaidCusdc": "33.33",
+      "wallets": 3,
+      "feeCusdc": "0.6667",
+      "bandWithOneMicroLess": 5,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 100,
+      "lift": 2,
+      "bandBefore": 5,
+      "bandAfter": 7,
+      "expectedAfter": 7,
+      "selfPaidCusdc": "100.00",
+      "wallets": 3,
+      "feeCusdc": "2.0000",
+      "bandWithOneMicroLess": 6,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 100,
+      "lift": 3,
+      "bandBefore": 5,
+      "bandAfter": 8,
+      "expectedAfter": 8,
+      "selfPaidCusdc": "300.00",
+      "wallets": 3,
+      "feeCusdc": "6.0000",
+      "bandWithOneMicroLess": 7,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 1000,
+      "lift": 1,
+      "bandBefore": 5,
+      "bandAfter": 6,
+      "expectedAfter": 6,
+      "selfPaidCusdc": "333.33",
+      "wallets": 3,
+      "feeCusdc": "6.6667",
+      "bandWithOneMicroLess": 5,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 1000,
+      "lift": 2,
+      "bandBefore": 5,
+      "bandAfter": 7,
+      "expectedAfter": 7,
+      "selfPaidCusdc": "1000.00",
+      "wallets": 3,
+      "feeCusdc": "20.00",
+      "bandWithOneMicroLess": 6,
+      "ok": true
+    },
+    {
+      "honestVolumeCusdc": 1000,
+      "lift": 3,
+      "bandBefore": 5,
+      "bandAfter": 8,
+      "expectedAfter": 8,
+      "selfPaidCusdc": "3000.00",
+      "wallets": 3,
+      "feeCusdc": "60.00",
+      "bandWithOneMicroLess": 7,
+      "ok": true
+    }
+  ]
+}
