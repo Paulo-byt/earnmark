@@ -4,7 +4,12 @@
 export const CHAIN_ID = 97 as const;
 export const RPC_URL = "https://bsc-testnet.bnbchain.org";
 export const EXPLORER = "https://testnet.bscscan.com";
-export const DEMO_AGENT_ID = 3524n;
+/** The agent the site leads with. */
+export const DEMO_AGENT_ID = 3534n;
+export const DEMO_AGENT_NAME = "Wren Market Research (demo)";
+/** The agent that went through the full Phase 2 evaluation (Sybil flood, whale, wash trading). */
+export const STRESS_AGENT_ID = 3524n;
+export const STRESS_AGENT_NAME = "Kestrel Trend Agent (demo)";
 export const TAG1 = 'verified-spend';
 export const TAG2 = "fhe-band-v1";
 

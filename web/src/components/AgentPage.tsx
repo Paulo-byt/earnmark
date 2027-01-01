@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { useConnection } from 'wagmi';
 
-import { ADDR, CHAIN_ID, DEMO_AGENT_ID } from '@/generated/deployment';
+import { ADDR, CHAIN_ID, DEMO_AGENT_ID, DEMO_AGENT_NAME, STRESS_AGENT_ID } from '@/generated/deployment';
 import { addrUrl } from '@/lib/chain';
 
 import { AgentHeader } from './AgentHeader';
@@ -78,7 +78,21 @@ export function AgentPage({ agentId }: { agentId: string }) {
         ) : (
           <>
             <AgentHeader agentId={id} />
-            <div className={s.workspace}>
+            {id === STRESS_AGENT_ID ? (
+              <p className={s.agentNote}>
+                <strong>Stress-tested agent.</strong> This agent went through Earnmark’s full evaluation: a 20-wallet Sybil flood, a whale
+                paying 60× the cap and a wash-trading test, so its scores carry those tests (
+                <a href="https://github.com/Paulo-byt/earnmark/blob/main/docs/eval/results.md" target="_blank" rel="noreferrer">
+                  results<span className="sr-only"> on GitHub (opens in a new tab)</span> ↗
+                </a>
+                ). The clean demo story is on <a href={`/agent/${DEMO_AGENT_ID}`}>{DEMO_AGENT_NAME}</a>.
+              </p>
+            ) : id === DEMO_AGENT_ID ? (
+              <p className={s.agentNote}>
+                Demo agent: it does no real work, and its customers are demo wallets run by the Earnmark author. Your own payment and review
+                here are real testnet transactions.
+              </p>
+            ) : null}            <div className={s.workspace}>
               <aside className={s.side} aria-label="Scores">
                 <Scores agentId={id} version={version} onRefresh={refresh} />
               </aside>

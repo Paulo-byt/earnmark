@@ -75,12 +75,14 @@ export function ScoreStatusLine({ className }: { className?: string }) {
 export type FeedItem =
   | { kind: 'review'; key: string; who: Address; receiptId: number; reviewed: boolean; tx: string | null; at: string | null }
   | { kind: 'unpaid'; key: string; who: Address; tx: string; at: string }
+  | { kind: 'refused'; key: string; who: Address; receiptId: number; reason: 'not-payer' | 'unknown-receipt'; tx: string; at: string }
   | { kind: 'publish'; key: string; band: number; tx: string; at: string };
 
 function toItem(r: ActivityRow): FeedItem {
   if (r.kind === 'review')
     return { kind: 'review', key: `r${r.receiptId}`, who: r.who, receiptId: r.receiptId, reviewed: r.reviewed, tx: r.reviewTx ?? r.payTx, at: r.at };
   if (r.kind === 'unpaid') return { kind: 'unpaid', key: `u${r.tx}`, who: r.who, tx: r.tx, at: r.at };
+  if (r.kind === 'refused') return { kind: 'refused', key: `x${r.tx}`, who: r.who, receiptId: r.receiptId, reason: r.reason, tx: r.tx, at: r.at };
   return { kind: 'publish', key: `p${r.tx}`, band: r.band, tx: r.tx, at: r.at };
 }
 

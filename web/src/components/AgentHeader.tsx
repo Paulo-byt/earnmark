@@ -1,7 +1,7 @@
 'use client';
 import { useQuery } from '@tanstack/react-query';
 
-import { ADDR } from '@/generated/deployment';
+import { ADDR, DEMO_AGENT_NAME } from '@/generated/deployment';
 import { addrUrl, explainError, identityAbi, publicClient } from '@/lib/chain';
 
 import s from './app.module.css';
@@ -37,7 +37,7 @@ export function AgentHeader({ agentId }: { agentId: bigint }) {
       {q.isPending ? (
         <>
           <h1 className={s.h1}>
-            <span className={s.skel} aria-hidden="true">Kestrel Trend Agent (demo)</span>
+            <span className={s.skel} aria-hidden="true">{DEMO_AGENT_NAME}</span>
           </h1>
           <p className={s.agentDesc}>
             <span className={s.skel} aria-hidden="true">A demo momentum-trading agent used to show verified-spend reviews on BNB testnet.</span>

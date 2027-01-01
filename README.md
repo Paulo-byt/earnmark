@@ -9,6 +9,13 @@ half-star band is ever made public, posted to the official ERC-8004 Reputation R
 **Live demo (BSC testnet, test money only): <https://earnmark-app.vercel.app>** · built for the BNB Privacy Hackathon,
 Zama track.
 
+**The demo in one line** (agent 3534, demo wallets, [every transaction](docs/demo/DEMO_RUN.md)): 6 unpaid 5★ reviews:
+raw average 3.25 → 4.30. Earnmark band: unchanged at 3.0–3.5★.
+
+Where Earnmark differs from the closest prior work, [Receipt8004](#prior-work): Receipt8004 hides *who* reviewed
+(zero-knowledge proofs; each review's stars and the payer's tier stay public). Earnmark hides *how much* was paid and
+*what* was rated (Zama FHE), weights each review by real spend with a per-payer cap, and publishes only a coarse band.
+
 [![The Earnmark landing page: the hallmark seal shows the live verified band next to the raw ERC-8004 average](docs/design/screens/landing-light-1440-fold.png)](https://earnmark-app.vercel.app)
 
 ## The problem
@@ -86,10 +93,28 @@ For comparison, on today's unprotected registry the median cost to fake or wreck
 **$0.0042**, whatever the agent's size. Measured on testnet in the evaluation (scenario 5 below): three owner-funded
 wallets moved the band **2 → 6 for 60 cUSDC in fees**.
 
+## The demo story (agent 3534)
+
+A clean, short story on a new ERC-8004 agent, **3534 "Wren Market Research (demo)"**, run on BSC testnet on
+1 January 2027. **The customers are demo wallets run by the author**, and the agent does no real work (its on-chain
+description says so). Plan: [`docs/demo/DEMO_PLAN.md`](docs/demo/DEMO_PLAN.md); every transaction, with the scores
+read from the chain after each beat: [`docs/demo/DEMO_RUN.md`](docs/demo/DEMO_RUN.md). Each result matched the local
+simulation made before any spend.
+
+| Beat | What happened | Raw ERC-8004 average | Earnmark band |
+|---|---|---|---|
+| 1. Honest customers | 3 demo wallets pay 900, 600 and 500 cUSDC and review once each (3★, 4★, 3★), then a [publish](https://testnet.bscscan.com/tx/0x0ab9111f15af144f20d8ed4b48fc7fb89d9a340b87916111257b0cf3a4a072c8) | 3.25 | **3.0–3.5★** (first band) |
+| 2. Fake reviews bounce | 2 wallets that never paid try to review through Earnmark: one with [someone else's receipt](https://testnet.bscscan.com/tx/0x793b83f880a18bfd052888ee4315ae931d6f3d6503750ecd08a81d8606b4f731) (`NotReceiptPayer`), one with a [made-up receipt](https://testnet.bscscan.com/tx/0x41f6f24784f32f527ae96718944c8a2df23a42a8d1a9303da5312864e3a7e628) (`UnknownReceipt`). Both fail on chain | 3.25 | 3.0–3.5★ |
+| **3. Raw vs Earnmark** | **6 unpaid 5★ reviews** posted straight to the ERC-8004 registry, which allows it | **3.25 → 4.30** | **unchanged at 3.0–3.5★** |
+| 4. A whale | One wallet pays 15,000 cUSDC (3 × 5,000) and gives 5★, then a [publish](https://testnet.bscscan.com/tx/0xdaf6209faf1fd2de82a10f8e601af209f77029b09fa975d0fefd38f5e50b2675) | 4.50 | **3.5–4.0★** |
+
+Whale: **15,000 cUSDC spent, only 1,000 counted — a whale counts as one customer at most.** Without the cap the band
+would have jumped to 4.5–5.0★; with it, it moved one step. 53 transactions, 0.0024 tBNB in gas.
+
 ## Evaluation
 
-Everything below ran on **BSC testnet** against the deployed contracts (details and every transaction:
-[`docs/eval/results.md`](docs/eval/results.md)).
+Agent **3524 "Kestrel Trend Agent (demo)"** is the stress-tested agent: everything below ran on **BSC testnet** against
+the deployed contracts (details and every transaction: [`docs/eval/results.md`](docs/eval/results.md)).
 
 | Scenario | Raw ERC-8004 average | Earnmark band | Result |
 |---|---|---|---|
@@ -101,7 +126,8 @@ Everything below ran on **BSC testnet** against the deployed contracts (details 
 
 - **Rule breaking: 12/12 rejected** with the specific error (reused receipt, someone else's receipt, no payment,
   wrong agent, early publish, finalize with nothing pending, and a false band or tampered proof against each of 3
-  real finalizes). Simulation only: no failing transaction was sent.
+  real finalizes). Simulation only: no failing transaction was sent. (The demo story later sent two real failing
+  reviews on purpose, beat 2 above.)
 - **Privacy: 11/11.** An outsider and the agent's own owner each tried to decrypt a review's stars, the agent's total
   weight, its weighted sum, a payer's remaining cap and the FeeVault balance: all 10 attempts were refused by Zama's
   relayer. The positive control (the reviewer decrypting their own stars) worked.
@@ -130,8 +156,9 @@ Used, not deployed by us:
 | cUSDCMock (Zama's confidential test USDC) | [`0xbD875FBC6048461f703691793049Da082CeF9e78`](https://testnet.bscscan.com/address/0xbD875FBC6048461f703691793049Da082CeF9e78) |
 | USDCMock (public test USDC, free mint) | [`0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC`](https://testnet.bscscan.com/address/0xF468c93b4F9c5Fc72698d0674B7C5c61ceD124DC) |
 
-Demo agent: ERC-8004 agent **3524** "Kestrel Trend Agent (demo)". Parameters: 2% fee, 1,000 cUSDC cap per payer per
-agent, 1 cUSDC minimum payment, 3 distinct paying customers before a band shows, a publish every 3 new reviews.
+Agents: **3534** "Wren Market Research (demo)", the demo story the site leads with, and **3524** "Kestrel Trend Agent
+(demo)", the stress-tested agent from the evaluation. Parameters: 2% fee, 1,000 cUSDC cap per payer per agent, 1 cUSDC
+minimum payment, 3 distinct paying customers before a band shows, a publish every 3 new reviews.
 
 ## Honest limits
 
@@ -156,6 +183,93 @@ agent, 1 cUSDC minimum payment, 3 distinct paying customers before a band shows,
   about 30 s on a laptop in testing, longer on a phone.
 - **The raw ERC-8004 registry is unchanged.** Anyone can still post raw feedback there; Earnmark is one client that
   readers choose to filter by.
+
+## Mainnet readiness
+
+Earnmark runs on BSC testnet only and has not been audited. This is what a mainnet launch would take, with the numbers
+we have measured.
+
+### What changes for mainnet
+
+| Piece | Testnet today | Mainnet |
+|---|---|---|
+| Payment token | `cUSDCMock`, Zama's confidential test USDC (free mint; owned and pausable by the Zama DAO) | A real ERC-7984 confidential stablecoin on BNB Chain. The token is a constructor argument of `ReviewCheckout` and `FeeVault`: a new deployment, no code change |
+| Zama protocol | BSC testnet (chain 97) | Our contracts inherit `ZamaBscConfig` from `@fhevm/solidity`, which already routes chain 56 (BNB mainnet) to Zama's BNB mainnet addresses. Zama's [Season 6 post](https://www.zama.org/post/zama-developer-program-mainnet-season-6-build-confidential-finance-on-bnb-chain) says BNB mainnet follows in 2027; before deploying, check those addresses against Zama's docs for the library version in use |
+| ERC-8004 registries | Official testnet registries `0x8004A818…BD9e`, `0x8004B663…8713` | The official mainnet registries; both are constructor arguments |
+| Web app | Addresses and ABIs from one generated file (`npm run export-web`); Zama relayer SDK on its testnet preset | The same, with mainnet addresses and the relayer SDK's mainnet preset |
+
+### Cost per action (measured)
+
+Gas is the range measured across our testnet runs (Phase 2 evaluation and the Phase 5 demo story). HCU (Zama's
+homomorphic compute units) is exact from mock mode ([`docs/phase1-gas-mock.json`](docs/phase1-gas-mock.json)); the
+BSC testnet limits are 20,000,000 HCU and a depth of 5,000,000 per transaction. USD assumes BNB ≈ $460 (late December
+2026) and BscScan's gas price of 0.05 gwei (28 December 2026); at 0.1 gwei, double it.
+
+| Action (who sends it) | Gas | HCU (depth) | ≈ USD |
+|---|---|---|---|
+| Pay (customer) | 1.77–1.79 M | 4.81 M (3.09 M) | $0.041 |
+| Review (customer) | 0.91–1.05 M (the agent's first review costs the most) | 1.82 M (1.03 M) | $0.021–0.024 |
+| Publish (anyone): `requestPublish` + `finalizePublish` | 0.76–0.77 M + 0.65–0.74 M | 5.25 M (0.66 M), all in the request | $0.035 |
+
+Every action fits the per-transaction HCU limits with room to spare; the tightest is a payment's depth, 3.09 M of 5 M.
+Not included: any fee the Zama protocol charges on mainnet (for example for encrypted inputs or decryption) and
+changes in BNB price or gas.
+
+### Parameters and why
+
+| Parameter | Value | Why, and the trade-off |
+|---|---|---|
+| Checkout fee | 2% (the agent receives 98%) | It is what self-reviews cost: the agent gets 98% of its own payments back, so lifting its band by one half-star costs 2% of the extra weight needed (0.67 cUSDC per 100 cUSDC of honest volume, see [What it costs to review yourself](#what-it-costs-to-review-yourself)). Higher is safer and costlier for honest customers |
+| Cap per payer per agent | 1,000 cUSDC | One wallet can weigh at most one cap: the demo whale paid 15,000 and counted as 1,000. A whale can split across wallets, but each wallet pays the fee and must pay at least 1 cUSDC. Large honest customers also count only up to the cap |
+| Minimum payment | 1 cUSDC | Dust payments carry no weight, so a review right can't be bought for nothing |
+| Distinct payers before a band shows | 3 | A band never describes fewer than 3 real payers. Demo-sized: mainnet would want more |
+| New reviews per publish | 3 | Comparing two consecutive bands can only reveal something about a group of at least 3 reviews. Also demo-sized |
+| Output | Half-star bands (9 steps) | Coarse on purpose: a smaller public signal leaks less about individual reviews |
+
+All six are constructor arguments or constants; changing them means a new deployment.
+
+### Who can change what
+
+- **Our contracts have no owner after setup.** The deployer can make exactly two calls, once each: point the checkout
+  at the `ReviewBook` and the book at the `ScorePublisher`. Both revert if called again. Every parameter, the token and
+  the registries are `immutable`. There is no proxy, no upgrade path and no pause in Earnmark's contracts, and the
+  `FeeVault` has no owner and no withdrawal.
+- **So a bug fix is a new deployment** with a new `ScorePublisher` address, which readers filter by; bands published by
+  the old one stay under the old address.
+- **Keys.** On testnet a single deployer key sits in a git-ignored `.env`. For mainnet: deploy from a fresh key (or a
+  hardware wallet) used only for the deployment and the two wiring calls; after that it has no power over the
+  contracts. If it also registers an agent, it owns that agent.
+- **Dependencies have their own admins.** The payment token's issuer controls (cUSDCMock is owned and pausable by the
+  Zama DAO). The Zama protocol contracts are governed by Zama. The official ERC-8004 registries on testnet are
+  upgradeable EIP-1967 proxies with an owner (`0x1611…64DC`, read from the chain): whoever controls them can change how
+  feedback is stored and read.
+
+### What an audit should focus on
+
+1. **FHE access control**: every `FHE.allow` / `allowThis`. No encrypted value (amount, stars, weight, totals, cap
+   left, payer counted) may be decryptable by anyone beyond the parties in the [privacy table](#what-stays-private),
+   and only the band handle from `requestPublish` may be made publicly decryptable.
+2. **The ERC-7984 payment callback**: only the token may call it; a payment that moves 0 (ERC-7984 transfers 0 when the
+   balance is short) must produce a receipt that carries no weight.
+3. **Receipts**: one review per receipt, payer only, matching agent, under every ordering.
+4. **Publishing**: `finalizePublish` must accept only the band whose KMS proof matches the pending handle, clear the
+   pending state, and revoke the previous ERC-8004 entry correctly. External calls into the registry need a reentrancy
+   review.
+5. **Arithmetic and limits**: `euint64` totals (stars × capped weight) and HCU use if parameters grow.
+6. **Payout routing**: `agentWallet` versus the agent's owner, including after an agent is transferred.
+7. **Any FeeVault withdrawal**, if one is added: who may move fees, and where to.
+
+### Known risks and mitigations
+
+| Risk | Mitigation today | Possible next step |
+|---|---|---|
+| Wash trading is priced, not blocked | 2% fee, per-payer cap, minimum payment, 3 distinct payers; payment and review counts are public | Higher fee or payer minimum for mainnet |
+| The agent can decrypt what it was paid | Only the agent, only its own incoming payments | Pay out through a settlement contract instead of the agent's wallet |
+| Reviewers are public (which wallet paid and reviewed) | Stated in the privacy table | Combine with reviewer anonymity, as Receipt8004 does with zero-knowledge proofs |
+| A band change says something about the new reviews | At least 3 new reviews per publish, half-star steps | Larger `publishEvery` on mainnet |
+| Zama relayer or KMS unavailable | Publishing waits; a wrong band can't be posted because the proof is checked on chain; the last band stays | Retry from any wallet (publishing is permissionless) |
+| Token admin pauses the token | Payments stop; reviews of existing receipts still work (they don't touch the token) | Choose a stablecoin with clear admin rules |
+| Immutable contracts can't be patched | 92 tests, verified source, a public evaluation and demo run | An external audit before any mainnet deployment |
 
 ## Prior work
 
@@ -231,7 +345,7 @@ More commands (evaluation, snapshots, the Phase 4 end-to-end run): [`docs/COMMAN
 
 You need a browser wallet (MetaMask) or, on a phone, the MetaMask app's built-in browser.
 
-1. **Open <https://earnmark-app.vercel.app/agent/3524>** and press **Connect MetaMask**. It only shares your address.
+1. **Open <https://earnmark-app.vercel.app/agent/3534>** and press **Connect MetaMask**. It only shares your address.
 2. **Get free test BNB (tBNB) for gas.** A full try uses about 0.001 tBNB.
    - No BNB on mainnet? Message BNB Chain's official Telegram bot
      [@bnbchain_official_bot](https://t.me/bnbchain_official_bot):

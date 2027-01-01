@@ -3,7 +3,8 @@
 // The static sections are server components in StaticSections.tsx.
 import { useState } from 'react';
 
-import { ADDR, DEMO_AGENT_ID } from '@/generated/deployment';
+import { ADDR, DEMO_AGENT_ID, DEMO_AGENT_NAME, STRESS_AGENT_ID, STRESS_AGENT_NAME } from '@/generated/deployment';
+import { STORY } from '@/generated/story';
 import { addrUrl, txUrl } from '@/lib/chain';
 import { SEALED_AMOUNT } from '@/lib/copy';
 import { bandText, bandWords } from '@/lib/score';
@@ -62,10 +63,17 @@ export function LiveProof() {
           <h2 id="live-title" className="h2">
             Same agent. Two scores.
           </h2>
-          <p className="lede">Kestrel Trend Agent (demo), live on BSC testnet.</p>
+          <p className="lede">
+            {DEMO_AGENT_NAME}, agent #{DEMO_AGENT_ID.toString()} on BSC testnet. Its customers are demo wallets run by the Earnmark author.
+          </p>
         </div>
 
-        <div className={s.scores}>
+        <StoryHeadline />
+
+        <p className={s.nowLabel} data-reveal>
+          Where the two scores stand now, read live from the chain:
+        </p>
+        <div className={`${s.scores} ${s.scoresNow}`}>
           <article className={s.scoreCard} data-reveal>
             <h3 className={s.scoreLabel}>Raw ERC-8004 average</h3>
             <p className={`${s.scoreValue} tnum`}>
@@ -104,6 +112,19 @@ export function LiveProof() {
         <ProofCounters />
         <ProofFeed />
 
+        <p className={s.stress}>
+          Also on testnet: the stress-tested agent,{' '}
+          <a href={`/agent/${STRESS_AGENT_ID}`}>
+            #{STRESS_AGENT_ID.toString()} {STRESS_AGENT_NAME}
+          </a>
+          . It went through the full evaluation: a 20-wallet Sybil flood, a whale paying 60× the cap and a wash-trading test,
+          so its scores carry those tests.{' '}
+          <a href="https://github.com/Paulo-byt/earnmark/blob/main/docs/eval/results.md" target="_blank" rel="noreferrer">
+            Results
+            <span className="sr-only"> on GitHub (opens in a new tab)</span> ↗
+          </a>
+        </p>
+
         <p className={s.more}>
           <a className="btn btn-secondary" href={APP_HREF}>
             Try it with test money →
@@ -111,6 +132,60 @@ export function LiveProof() {
         </p>
       </div>
     </section>
+  );
+}
+
+const bandOrDash = (b: number) => bandText(b) ?? '—';
+
+/** The demo story's key moment, as recorded on testnet (STORY is generated from deployments/demo-story.json). */
+function StoryHeadline() {
+  const b3 = STORY.beat3;
+  const b4 = STORY.beat4;
+  return (
+    <figure className={s.story} data-reveal aria-labelledby="story-title">
+      <figcaption>
+        <p className={s.storyKicker}>
+          Recorded on BSC testnet · {STORY.date} · demo wallets
+        </p>
+        <p id="story-title" className={s.storyHeadline}>
+          {b3.unpaid} unpaid {b3.stars}★ reviews: raw average{' '}
+          <span className={s.nowrap}>
+            {b3.rawBefore.toFixed(2)} → {b3.rawAfter.toFixed(2)}
+          </span>
+          . Earnmark band: unchanged at <span className={s.nowrap}>{bandOrDash(b3.band)}★</span>.
+        </p>
+      </figcaption>
+      <div className={s.storyGrid}>
+        <div className={s.storyCol}>
+          <p className={s.scoreLabel}>Raw ERC-8004 average</p>
+          <p className={`${s.storyValue} tnum`}>
+            <span className={s.storyBefore}>{b3.rawBefore.toFixed(2)}</span>
+            <span aria-hidden="true"> → </span>
+            <span className="sr-only"> rose to </span>
+            {b3.rawAfter.toFixed(2)}
+          </p>
+          <p className={s.scoreNote}>Jumped. The registry takes feedback from any wallet, paid or not.</p>
+        </div>
+        <div className={`${s.storyCol} ${s.storyColVerified}`}>
+          <p className={s.scoreLabel}>Earnmark band</p>
+          <p className={`${s.storyValue} tnum`}>
+            {bandOrDash(b3.band)}
+            <span className={s.scoreUnit}> ★</span>
+          </p>
+          <p className={s.scoreNote}>Unchanged. None of those wallets paid, so none could leave an Earnmark review.</p>
+        </div>
+      </div>
+      <p className={s.storyMore}>
+        Two of them tried anyway, with someone else’s receipt and with a made-up one: both were refused on chain. Then a whale:{' '}
+        {b4.spentCusdc.toLocaleString('en-US')} cUSDC spent, only {b4.countedCusdc.toLocaleString('en-US')} counted — a whale counts as one
+        customer at most. Without the cap the band would have jumped to {bandOrDash(b4.bandWithoutCap)}★; with it, it moved one step, to{' '}
+        {bandOrDash(b4.bandAfter)}★.{' '}
+        <a href={STORY.runDoc} target="_blank" rel="noreferrer">
+          Every transaction
+          <span className="sr-only"> of the demo run, on GitHub (opens in a new tab)</span> ↗
+        </a>
+      </p>
+    </figure>
   );
 }
 
@@ -207,6 +282,17 @@ function ProofRow({ it }: { it: FeedItem }) {
     what = (
       <>
         Raw <span style={{ whiteSpace: 'nowrap' }}>ERC-8004</span> post · no payment
+      </>
+    );
+    who = it.who;
+    href = txUrl(it.tx);
+  } else if (it.kind === 'refused') {
+    status = 'Refused';
+    tone = s.toneBad;
+    what = (
+      <>
+        Earnmark review with {it.reason === 'not-payer' ? `someone else’s receipt (#${it.receiptId})` : 'a receipt that doesn’t exist'} · failed on
+        chain
       </>
     );
     who = it.who;

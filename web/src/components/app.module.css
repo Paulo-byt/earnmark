@@ -761,3 +761,19 @@
     width: 100%;
   }
 }
+
+/* a one-line note under the agent header: which agent this is (demo story or stress-tested) */
+.agentNote {
+  max-width: 78ch;
+  margin: 16px 0 0;
+  padding: 12px 16px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.agentNote strong {
+  color: var(--ink);
+}

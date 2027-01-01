@@ -1,6 +1,7 @@
 // Landing sections with no live data: rendered on the server only, so the browser doesn't hydrate them (less main-
 // thread work on phones). Live sections (marquee band, live proof) and the copy button stay client components.
-import { ADDR, DEMO_AGENT_ID, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
+import { ADDR, DEMO_AGENT_ID, PARAMS, STRESS_AGENT_ID, TAG1, TAG2 } from '@/generated/deployment';
+import { STORY } from '@/generated/story';
 import { WALKTHROUGH } from '@/generated/walkthrough';
 import { addrUrl, txUrl } from '@/lib/chain';
 import { FAUCET_BOT, FAUCET_BOT_URL, FAUCET_URL, JOURNEY_TBNB, SEALED_AMOUNT, STATS_SOURCE_URL, faucetBotMessage } from '@/lib/copy';
@@ -173,8 +174,8 @@ export function TryIt() {
               No wallet? Here’s a real run.
             </h3>
             <p className={s.runIntro}>
-              A brand-new wallet went through the app on {run.date}. Every step below is a real BSC testnet transaction you can open. The
-              amounts and stars stay sealed on chain.
+              A brand-new wallet went through the app on {run.date}, on the stress-tested agent #{STRESS_AGENT_ID.toString()}. Every step
+              below is a real BSC testnet transaction you can open. The amounts and stars stay sealed on chain.
             </p>
             <ol className={s.runList}>
               {run.steps.map((st) => (
@@ -196,6 +197,13 @@ export function TryIt() {
                 </li>
               ))}
             </ol>
+            <p className={s.runIntro}>
+              The full demo story on agent #{DEMO_AGENT_ID.toString()} (honest demo customers, refused fake reviews, a whale), transaction by
+              transaction:{' '}
+              <a href={STORY.runDoc} target="_blank" rel="noreferrer">
+                DEMO_RUN.md<span className="sr-only"> on GitHub (opens in a new tab)</span> ↗
+              </a>
+            </p>
           </aside>
         ) : (
           <aside className={s.runCard} aria-labelledby="run-title" data-reveal>
