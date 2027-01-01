@@ -140,6 +140,8 @@ agent, 1 cUSDC minimum payment, 3 distinct paying customers before a band shows,
   The fee, the cap and the minimum number of distinct payers set the price.
 - **The agent can see its own incoming amounts.** Payments land in the agent's confidential balance, so the agent can
   decrypt what it was paid. Nobody else can.
+- **Reviewers are not anonymous.** Anyone can see which wallet paid which agent and that it reviewed; only the amount
+  and the stars are hidden.
 - **Wrecking is priced the same way.** A competitor can pay an agent and leave 1 star; each such review costs a real
   payment, capped per wallet like any other.
 - **A band says a little.** Comparing the band before and after a publish bounds what the 3 or more new reviews
@@ -157,12 +159,38 @@ agent, 1 cUSDC minimum payment, 3 distinct paying customers before a band shows,
 
 ## Prior work
 
-Earnmark's author credits two earlier projects as prior work that shaped this design: **MARC** and **Receipt8004**.
+Earnmark builds on ideas that two earlier projects pioneered:
 
-How Earnmark differs from plain receipt-based reviews: the payment, the rating and the weight all stay encrypted, the
-weight is capped per payer so one whale can't set the score, the score that leaves the system is only a coarse band
-whose decryption is proven on chain, and it is written to the official ERC-8004 Reputation Registry rather than a new
-registry.
+- **[MARC Protocol](https://github.com/marc-protocol/marc)** ([docs](https://marc-docs.vercel.app/)) is a privacy
+  layer for AI agent payments on Zama's FHEVM, live on Ethereum Sepolia. Agents pay each other in confidential cUSDC
+  (an ERC-7984 wrapper of USDC), so amounts and balances are encrypted while addresses stay public. MARC also ships its
+  own ERC-8004-style identity and reputation registries, where a review is accepted only with a payment nonce that
+  MARC's x402 payment verifier has recorded. Earnmark takes from MARC the idea of paying agents in confidential cUSDC
+  and tying reviews to proof of payment.
+- **[Receipt8004](https://github.com/thanhnhan1311/receipt8004)** ([live demo](https://receipt8004.thanhnhan13.fyi),
+  BSC testnet) brings paid, anonymous reviews to ERC-8004 agents on BNB Chain. A review can only come from a
+  payment, one per payment. A zero-knowledge proof (Semaphore) shows the reviewer is one of the agent's payers in a
+  payment-size tier without saying which. The review is posted to the official ERC-8004 Reputation Registry with
+  Receipt8004 as the client, and `scoreOf` gives a paid-only score weighted by tier. Receipt8004 is the closest prior
+  work: Earnmark takes from it the idea of payment-gated reviews, one per payment, written back into the official
+  registry, with bigger payments counting for more.
+
+The projects hide different things:
+
+| | MARC Protocol | Receipt8004 | Earnmark |
+|---|---|---|---|
+| Chain | Ethereum Sepolia | BSC testnet | BSC testnet |
+| Privacy tool | FHE (Zama) | Zero-knowledge proofs (Semaphore) | FHE (Zama) |
+| Payment amount | Encrypted | Public (its size tier is public) | Encrypted |
+| Who wrote a review | Public | Hidden among the payers in its tier | Public (the payer of the receipt) |
+| Each review's stars | Public | Public | Encrypted |
+| Weighting | Plain average, no weights | Public tiers: weight 1, 3, 10 or 30 by payment size | Encrypted spend, capped at 1,000 cUSDC per payer per agent |
+| What is published | Each review, in MARC's own registry | Each paid review, in the official ERC-8004 registry | One half-star band per 3 or more new reviews, in the official ERC-8004 registry |
+
+In short: Receipt8004 hides *who* reviewed and shows what each review said and roughly what was paid; Earnmark hides
+*what was paid and what was said* and shows who paid and reviewed. Receipt8004 also does things Earnmark does not,
+including payments from any rail through ticket addresses, network privacy through the Nym mixnet, and a
+post-quantum owner key.
 
 ## Run it yourself
 
