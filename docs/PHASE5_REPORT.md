@@ -1,4 +1,4 @@
-# Phase 5 report: the demo story, video kit and submission drafts
+# Phase 5 report: the demo story and submission drafts
 
 Status: **done, except the steps only Paul can do** (video, X thread, form), listed at the end.
 
@@ -54,31 +54,7 @@ https://verified-spend-reviews.vercel.app.
   errors.
 - Tag `v1.0.1-demo` → `7f868b9`, pushed.
 
-## 4. Video kit (Step 4)
-
-`C:\Users\User\code\verified-spend-reviews\video-kit\` (git-ignored, except
-[`VIDEO_BRIEF.md`](../video-kit/VIDEO_BRIEF.md)):
-
-- **VIDEO_BRIEF.md**: the one-line pitch (leading with the difference from Receipt8004), the story in 6 beats with the
-  README's exact problem wording, every demo number with its source link, colour tokens in hex for both themes, fonts,
-  the seal ring text, motion notes taken from the site's code, what must never be shown, and a scene list that totals
-  **exactly 3:00** with a word budget per scene for Paul's narration.
-- **assets/** (23 files): wordmark, seal (empty, 3.0–3.5, 3.5–4.0) and favicon in light and dark, as SVG and 2x PNG,
-  plus `colour-tokens.json`. The light favicon is a variant made for the video; the site uses the dark one.
-- **screens/** (26 PNGs, all 1920×1080): hero, seal and feed, "Same agent. Two scores." after Beat 3 (with and
-  without the live cards), the event feed and the refused rows, the app page, wallet, pay and review steps, a receipt
-  close-up (all light and dark), and the Sourcify "Exact Match" page of each of the 4 contracts.
-  - App screens use a read-only stand-in wallet with demo wallet "ben"'s address: it refused every signature and
-    transaction (none were asked for), so nothing was sent or decrypted.
-  - The deployer's address is hidden wherever it appeared (agent page "Owner", Sourcify "Deployer").
-  - **Not captured:** BscScan pages (it serves a "Just a moment…" check to headless browsers; Sourcify shows the
-    same verification) and the star picker (every demo receipt is already used, so it can't be shown honestly from a
-    demo wallet). The brief says how to cover both.
-- **clips/** (4 silent MP4s, 1920×1080, 30 fps, H.264): the hero motion (10 s, light and dark: ring turning, rows
-  arriving, spark, stamp) and a slow camera move over the Beat 3 section (8 s, light and dark). Rendered frame by frame
-  on a stepped clock, so the timing matches the site.
-
-## 5. Submission drafts (Step 5)
+## 4. Submission drafts (Step 5)
 
 - [`docs/SUBMISSION.md`](SUBMISSION.md): name, tagline (77 characters), short description (280), full description
   (problem → solution → how FHE is used → what's on chain → results → limits, opening with the Receipt8004
@@ -93,7 +69,7 @@ https://verified-spend-reviews.vercel.app.
   (codebase, app website, X post, video pitch); for the Zama track a working BSC testnet deployment, code, docs, a
   3-minute video and an X thread or article. No team-size or open-source rule is stated.
 
-## 6. Mainnet readiness (extra ask)
+## 5. Mainnet readiness (extra ask)
 
 In the [README](../README.md#mainnet-readiness) and in SUBMISSION.md: what changes for mainnet, measured gas and HCU
 per action with rough USD, the parameter choices and why, who can change what, what an audit should focus on, and the
@@ -110,15 +86,13 @@ known risks with mitigations. Checked against the code and the chain while writi
 | Testnet spend this phase | 0.0023995546 tBNB (53 transactions, all in Step 2) |
 | Deployer balance now | 0.0164773595 tBNB |
 | Tests | 92 passing |
-| Commits | `5a6298f` (demo run), `7f868b9` (site, tagged `v1.0.1-demo`), `f1365c3` (submission, thread, brief), plus this report |
+| Commits | `5a6298f` (demo run), `7f868b9` (site, tagged `v1.0.1-demo`), `f1365c3` (submission, thread), plus this report |
 
 ## What Paul must do by hand
 
 1. **Look at the live site once**, on a phone and a laptop: https://earnmark-app.vercel.app (the "Same agent. Two
    scores." section) and https://earnmark-app.vercel.app/agent/3534. Tell Claude if any wording should change.
-2. **Make the video** in the Claude desktop app with the kit at
-   `C:\Users\User\code\verified-spend-reviews\video-kit\`: give that session `VIDEO_BRIEF.md` first. Record the
-   narration in your own voice. Keep it **3:00 or less**, intro and outro included.
+2. **Make the video** in the Claude desktop app. Record the narration in your own voice. Keep it **3:00 or less**, intro and outro included.
 3. *(Optional)* If you want the BscScan green tick in the video, screenshot the 4 contract pages yourself (links in
    SUBMISSION.md, "Contracts") and crop out the "Contract Creator" address.
 4. **Upload the video** (for example YouTube, "Unlisted" or "Public") and copy its link.

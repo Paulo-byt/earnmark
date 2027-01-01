@@ -3,11 +3,11 @@
 The HackQuest form asks for the link to this post, so publish the thread first, then paste the link of **post 1**
 into the form and into [`docs/SUBMISSION.md`](../SUBMISSION.md) (`X_THREAD_LINK_HERE`).
 
-Each post fits X's 280-character limit, counted the way X counts (links as 23; ★, → and emoji as 2): the longest is 271. Images are in `video-kit/screens/` on Paul's machine.
+Each post fits X's 280-character limit, counted the way X counts (links as 23; ★, → and emoji as 2): the longest is 271.
 
 ---
 
-**1/8** · image: `01-hero-light.png`
+**1/8**
 
 ```
 Private reviews for AI agents can hide two things: who reviewed, or what they paid and rated.
@@ -38,7 +38,7 @@ How Earnmark works:
 4. Only a half-star band is decrypted and published.
 ```
 
-**4/8** · image: `03-two-scores-beat3-light.png`
+**4/8**
 
 ```
 The test, on BSC testnet with demo wallets I run:
@@ -48,7 +48,7 @@ The test, on BSC testnet with demo wallets I run:
 Two unpaid wallets also tried to review through Earnmark, with someone else's receipt and a made-up one. Both were refused on chain.
 ```
 
-**5/8** · image: `04-two-scores-with-live-cards-light.png`
+**5/8**
 
 ```
 Then a whale: 15,000 cUSDC spent, only 1,000 counted — a whale counts as one customer at most.
@@ -58,7 +58,7 @@ Without the cap the band would have jumped to 4.5–5.0★; with it, it moved on
 Self-reviews aren't blocked, they're priced: 2% of every cUSDC an agent pays itself.
 ```
 
-**6/8** · image: `10-receipt-light.png`
+**6/8**
 
 ```
 Who can decrypt what:

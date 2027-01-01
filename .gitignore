@@ -79,7 +79,3 @@ __pycache__/
 .pnp.*
 pnpm-lock.yaml
 yarn.lock
-
-# --- video kit: local materials for the demo video; only the brief is committed ---
-video-kit/*
-!video-kit/VIDEO_BRIEF.md
