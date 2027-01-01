@@ -5,11 +5,55 @@ import { useBalance, useConnect, useConnection, useDisconnect, useSwitchChain } 
 
 import { CHAIN_ID } from '@/generated/deployment';
 import { addrUrl, explainError } from '@/lib/chain';
+import { FAUCET_BOT, FAUCET_BOT_URL, FAUCET_URL, JOURNEY_TBNB, faucetBotMessage } from '@/lib/copy';
 import { useZama } from '@/lib/zama';
 
 import s from './app.module.css';
 
-const FAUCET = 'https://www.bnbchain.org/en/testnet-faucet';
+/** How to get free tBNB, for someone who has none. The bot needs no mainnet BNB; the web faucet does. */
+function GetTestBnb({ address, balance }: { address: string; balance: number }) {
+  const [copied, setCopied] = useState(false);
+  const message = faucetBotMessage(address);
+  return (
+    <div className={`${s.msgNote} ${s.faucet}`} role="status">
+      <p>
+        {balance === 0 ? 'Your wallet has no tBNB yet.' : `Your wallet has ${balance.toFixed(5)} tBNB.`} You need a little test BNB (tBNB) for gas: a
+        full try uses about {JOURNEY_TBNB}. It’s free:
+      </p>
+      <ul>
+        <li>
+          <strong>No BNB on mainnet?</strong> Send BNB Chain’s official Telegram bot{' '}
+          <a href={FAUCET_BOT_URL} target="_blank" rel="noreferrer">
+            {FAUCET_BOT}
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>{' '}
+          this message: <code>{message}</code>{' '}
+          <button
+            type="button"
+            className="btn btn-quiet"
+            onClick={() =>
+              navigator.clipboard?.writeText(message).then(
+                () => setCopied(true),
+                () => setCopied(false),
+              )
+            }
+          >
+            {copied ? 'Copied' : 'Copy message'}
+          </button>
+          . It replies with a transaction hash.
+        </li>
+        <li>
+          <strong>Have 0.002 BNB on BSC mainnet in this address?</strong> Use the{' '}
+          <a href={FAUCET_URL} target="_blank" rel="noreferrer">
+            BNB Chain testnet faucet<span className="sr-only"> (opens in a new tab)</span>
+          </a>{' '}
+          (up to 0.3 tBNB a day).
+        </li>
+      </ul>
+      <p>Your balance above refreshes every 15 seconds.</p>
+    </div>
+  );
+}
 
 export function WalletPanel() {
   const { address, chainId, isConnected, isConnecting, isReconnecting } = useConnection();
@@ -40,7 +84,10 @@ export function WalletPanel() {
           {hasWallet === false ? (
             <p role="status">No browser wallet found in this browser. Install MetaMask, or on a phone open this page inside the MetaMask app’s browser.</p>
           ) : (
-            <p>Use MetaMask (or any browser wallet) on BNB Smart Chain testnet. Nothing is sent until you confirm in your wallet.</p>
+            <p>
+              Use MetaMask (or any browser wallet) on BNB Smart Chain testnet. Connecting only shares your address: it costs nothing and
+              sends nothing. New here? <a href="/#try">The 5-minute guide</a> walks you through it.
+            </p>
           )}
           <div className={s.actions}>
             {hasWallet === false ? (
@@ -96,7 +143,8 @@ export function WalletPanel() {
           {chainId !== CHAIN_ID ? (
             <div className={s.msgWarn} role="alert">
               <p>
-                Your wallet is on another network (chain {chainId}). Earnmark runs on BNB Smart Chain testnet (chain {CHAIN_ID}).
+                Your wallet is on another network (chain {chainId}). Earnmark runs on BNB Smart Chain testnet (chain {CHAIN_ID}). Your wallet
+                will ask to switch (or to add the network first, if it doesn’t know it yet). Both are free.
               </p>
               <button type="button" className="btn btn-primary" disabled={switching} onClick={() => switchChain({ chainId: CHAIN_ID })}>
                 {switching ? 'Switching… check your wallet' : 'Switch to BSC testnet'}
@@ -104,14 +152,8 @@ export function WalletPanel() {
               {switchError ? <p>Couldn’t switch: {explainError(switchError)}</p> : null}
             </div>
           ) : null}
-          {ready && balance.data && balance.data.value === 0n ? (
-            <p className={s.msgNote}>
-              You need a little tBNB to pay for gas. Get it free from the{' '}
-              <a href={FAUCET} target="_blank" rel="noreferrer">
-                BNB testnet faucet
-              </a>
-              , then come back.
-            </p>
+          {ready && balance.data && Number(formatEther(balance.data.value)) < JOURNEY_TBNB ? (
+            <GetTestBnb address={address!} balance={Number(formatEther(balance.data.value))} />
           ) : null}
           {sdkError ? (
             <p className={s.msgError} role="alert">

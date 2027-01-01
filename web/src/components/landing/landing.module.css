@@ -750,6 +750,111 @@
   color: var(--muted);
 }
 
+/* try it in 5 minutes */
+.tryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: start;
+}
+.tryList {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.tryItem {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 14px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hairline-strong);
+}
+.tryNum {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 1;
+}
+.tryTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.25;
+}
+.tryTime {
+  white-space: nowrap;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 15px;
+}
+.tryText {
+  margin: 0;
+  max-width: 34em;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.tryAfter {
+  margin: 8px 0 0;
+  padding-top: 18px;
+  max-width: 34em;
+  border-top: 1px solid var(--hairline-strong);
+  color: var(--muted);
+}
+.tryAfter strong {
+  color: var(--ink);
+}
+.tryCta {
+  margin: 24px 0 0;
+}
+.runCard {
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  padding: 24px 24px 20px;
+  min-width: 0;
+}
+.runTitle {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+}
+.runIntro {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+.runList {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.runList li {
+  display: grid;
+  gap: 2px;
+  padding: 12px 0;
+  border-top: 1px dashed var(--hairline-strong);
+  font-size: 15px;
+}
+.runStep {
+  font-weight: 700;
+}
+.runWallet,
+.runResult {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.runResult a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block: -12px;
+}
+
 /* integrators */
 .integrateGrid {
   display: grid;
@@ -855,6 +960,7 @@
     --seal: clamp(240px, 46vw, 320px);
   }
   .integrateGrid,
+  .tryGrid,
   .creditsGrid {
     grid-template-columns: minmax(0, 1fr); /* lets the code block scroll inside itself instead of widening the page */
     gap: 36px;
@@ -949,6 +1055,10 @@
   .privacyGrid,
   .limits {
     grid-template-columns: 1fr;
+  }
+  .tryItem {
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
   }
   .scoreCard {
     padding: 26px 22px 22px;

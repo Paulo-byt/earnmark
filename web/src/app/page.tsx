@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import { Landing } from '@/components/landing/Landing';
-import { Credits, How, Integrate, Limits, Privacy, Why } from '@/components/landing/StaticSections';
+import { Credits, How, Integrate, Limits, Privacy, TryIt, Why } from '@/components/landing/StaticSections';
 import { SCORE_SNAPSHOT } from '@/generated/activity';
 import { readScore, type Score } from '@/lib/score';
 
@@ -23,7 +23,7 @@ export default async function Home() {
   return (
     <Landing
       initialScore={initial}
-      slots={{ why: <Why />, how: <How />, privacy: <Privacy />, limits: <Limits />, integrate: <Integrate />, credits: <Credits /> }}
+      slots={{ why: <Why />, how: <How />, tryIt: <TryIt />, privacy: <Privacy />, limits: <Limits />, integrate: <Integrate />, credits: <Credits /> }}
     />
   );
 }

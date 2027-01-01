@@ -5,10 +5,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useId, useMemo, useState } from 'react';
 import type { Address, Hex } from 'viem';
 
-import { ADDR } from '@/generated/deployment';
+import { ADDR, PARAMS } from '@/generated/deployment';
 import { checkoutAbi, explainError, formatAmount, isZeroHandle, publicClient, reviewBookAbi } from '@/lib/chain';
 import { SEALED_AMOUNT } from '@/lib/copy';
-import { StepList, useSteps } from '@/lib/steps';
+import { StepList, callNotes, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { encryptOne, userDecrypt } from '@/lib/zama';
@@ -94,13 +94,15 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
   const { steps, reset, update, busy } = useSteps(labels);
   const groupId = useId();
   const done = steps.length > 0 && steps.every((x) => x.state === 'done');
+  const onRetry = (n: number) =>
+    setWork(`Zama’s network is still catching up with your last transaction; trying again every 10 s (try ${n + 1}, up to 2 minutes).`);
 
   async function decryptAmount() {
     if (!sdk) return;
     setError(null);
     setWork('Decrypting… sign the request in your wallet (free)');
     try {
-      setAmount(`${formatAmount((await userDecrypt(sdk, r.amount, ADDR.checkout)) as bigint)} cUSDC`);
+      setAmount(`${formatAmount((await userDecrypt(sdk, r.amount, ADDR.checkout, onRetry)) as bigint)} cUSDC`);
     } catch (e) {
       setError(explainError(e));
     } finally {
@@ -115,7 +117,7 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
     try {
       const handle = (await publicClient.readContract({ address: ADDR.reviewBook, abi: reviewBookAbi, functionName: 'scoreOf', args: [r.id] })) as Hex;
       if (isZeroHandle(handle)) setScore('no score stored');
-      else setScore(`${(await userDecrypt(sdk, handle, ADDR.reviewBook)).toString()} stars`);
+      else setScore(`${(await userDecrypt(sdk, handle, ADDR.reviewBook, onRetry)).toString()} stars`);
     } catch (e) {
       setError(explainError(e));
     } finally {
@@ -129,7 +131,7 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
     reset();
     let i = 0;
     try {
-      update(0, { state: 'working' });
+      update(0, { state: 'working', note: 'runs in your browser, no wallet prompt' });
       const enc = await encryptOne(sdk, 'euint8', BigInt(stars), ADDR.reviewBook, address);
       update(0, { state: 'done' });
       i = 1;
@@ -137,7 +139,7 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
       const rc = await sendCall(
         wallet,
         { address: ADDR.reviewBook, abi: reviewBookAbi, functionName: 'submitReview', args: [r.agentId, r.id, enc.handle, enc.inputProof] },
-        (hash) => update(1, { hash }),
+        callNotes(update, 1),
       );
       update(1, { state: 'done', hash: rc.transactionHash, note: 'review counted' });
       onDone();
@@ -209,10 +211,12 @@ function ReceiptRow({ r, pageAgent, onDone }: { r: Receipt; pageAgent: bigint; o
           <button type="button" className="btn btn-primary" onClick={submit} disabled={!!blocker || busy || done}>
             {busy ? 'Working… confirm in your wallet' : done ? 'Review sent' : 'Send sealed review'}
           </button>
+          {!done && !busy ? <p className={s.hint}>Your browser encrypts your stars, then your wallet asks you to confirm one transaction.</p> : null}
           <StepList steps={steps} />
           {done ? (
             <p className={`${s.msgOk} ${s.celebrate}`} role="status">
-              Review counted. It stays sealed; it shows only through the next published band.
+              Review counted. It stays sealed and shows only through the band. The band is re-published after every{' '}
+              {PARAMS.publishEvery.toString()} new reviews (step V), and it moves only if the spend-weighted average crosses a half-star line.
             </p>
           ) : null}
         </div>

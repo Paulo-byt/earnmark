@@ -417,6 +417,13 @@ html[data-motion='paused'] *::after {
   font-size: 13.5px;
   overflow-wrap: anywhere;
 }
+/* how long a working step has been running (never a silent spinner) */
+.step-time {
+  margin-left: 8px;
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 500;
+}
 .step-tx {
   display: inline-flex;
   align-items: center;

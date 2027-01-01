@@ -416,6 +416,56 @@
   font-weight: 700;
 }
 
+/* ---------- what the wallet will ask, said before it asks ---------- */
+.prompts {
+  max-width: 34em;
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 15px;
+}
+.prompts ol {
+  margin: 0;
+  padding-left: 20px;
+}
+.prompts li + li {
+  margin-top: 4px;
+}
+.prompts strong {
+  color: var(--ink);
+}
+.promptsTitle {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+.promptsNote {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+.faucet {
+  max-width: 34em;
+}
+.faucet > p {
+  margin: 0;
+}
+.faucet > p:last-child {
+  margin-top: 8px;
+}
+.faucet ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}
+.faucet li + li {
+  margin-top: 8px;
+}
+.faucet code {
+  overflow-wrap: anywhere;
+}
+
 /* ---------- messages (role=status / alert) ---------- */
 .msgNote,
 .msgWarn,

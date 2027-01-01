@@ -1,11 +1,15 @@
 // Landing sections with no live data: rendered on the server only, so the browser doesn't hydrate them (less main-
 // thread work on phones). Live sections (marquee band, live proof) and the copy button stay client components.
-import { ADDR, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
-import { addrUrl } from '@/lib/chain';
-import { SEALED_AMOUNT, STATS_SOURCE_URL } from '@/lib/copy';
+import { ADDR, DEMO_AGENT_ID, PARAMS, TAG1, TAG2 } from '@/generated/deployment';
+import { WALKTHROUGH } from '@/generated/walkthrough';
+import { addrUrl, txUrl } from '@/lib/chain';
+import { FAUCET_BOT, FAUCET_BOT_URL, FAUCET_URL, JOURNEY_TBNB, SEALED_AMOUNT, STATS_SOURCE_URL, faucetBotMessage } from '@/lib/copy';
 
 import s from './landing.module.css';
 import { CopyCode } from './Sections';
+
+// Same as site/Site.tsx APP_HREF; not imported from there because that file is a client module.
+const APP_HREF = `/agent/${DEMO_AGENT_ID}`;
 
 const ROMAN = ['I', 'II', 'III', 'IV'];
 const FEE_PCT = PARAMS.feeBps / 100;
@@ -83,6 +87,141 @@ export function How() {
             </li>
           ))}
         </ol>
+      </div>
+    </section>
+  );
+}
+
+// ------------------------------------------------------------------------------------------------ try it
+const TRY = [
+  {
+    t: 'Add a wallet',
+    time: '1 min',
+    d: (
+      <>
+        MetaMask in your browser, or on a phone open this site inside the MetaMask app’s browser. Press Connect: it only shares your address.
+      </>
+    ),
+  },
+  {
+    t: 'Get free test BNB',
+    time: '1–2 min',
+    d: (
+      <>
+        No BNB on mainnet? Message BNB Chain’s official Telegram bot{' '}
+        <a href={FAUCET_BOT_URL} target="_blank" rel="noreferrer">
+          {FAUCET_BOT}
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+
+        : “{faucetBotMessage('').trim()} <em>your address</em>”. With 0.002 BNB on mainnet, the{' '}
+        <a href={FAUCET_URL} target="_blank" rel="noreferrer">
+          web faucet<span className="sr-only"> (opens in a new tab)</span>
+        </a>{' '}
+        works too. A full try uses about {JOURNEY_TBNB} tBNB.
+      </>
+    ),
+  },
+  { t: 'Get test cUSDC', time: '1 min', d: <>In the app, step II. Your wallet asks three times: mint free test USDC, allow, and wrap it into encrypted cUSDC.</> },
+  { t: 'Pay the demo agent', time: '1 min', d: <>Step III. One free signature, then one payment. The amount is encrypted in your browser; you get a receipt.</> },
+  { t: 'Leave your review', time: '30 s', d: <>Step IV. Pick your stars and confirm one transaction. Nobody, not even the agent, sees your rating.</> },
+];
+
+const shortHash = (h: string) => `${h.slice(0, 8)}…${h.slice(-6)}`;
+
+export function TryIt() {
+  const run = WALKTHROUGH;
+  return (
+    <section id="try" className={s.section} data-zone="mid" aria-labelledby="try-title">
+      <div className={`page ${s.tryGrid}`}>
+        <div>
+          <div data-reveal>
+            <p className="eyebrow">Try it yourself</p>
+            <h2 id="try-title" className="h2">
+              Try it in 5 minutes, starting from an empty wallet.
+            </h2>
+          </div>
+          <ol className={s.tryList}>
+            {TRY.map((it, i) => (
+              <li key={it.t} className={s.tryItem} data-reveal style={{ ['--i' as string]: i }}>
+                <span className={s.tryNum} aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3 className={s.tryTitle}>
+                    {it.t} <span className={s.tryTime}>· about {it.time}</span>
+                  </h3>
+                  <p className={s.tryText}>{it.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className={s.tryAfter}>
+            <strong>When does the band change?</strong> After every {PARAMS.publishEvery.toString()} new reviews, anyone can publish (step V). The
+            band moves only if the spend-weighted average of all reviews crosses a half-star line, so one review may not move it. Everything is
+            test money on BSC testnet.
+          </p>
+          <p className={s.tryCta}>
+            <a className="btn btn-primary" href={APP_HREF}>
+              Open the app
+            </a>
+          </p>
+        </div>
+        {run ? (
+          <aside className={s.runCard} aria-labelledby="run-title" data-reveal>
+            <h3 id="run-title" className={s.runTitle}>
+              No wallet? Here’s a real run.
+            </h3>
+            <p className={s.runIntro}>
+              A brand-new wallet went through the app on {run.date}. Every step below is a real BSC testnet transaction you can open. The
+              amounts and stars stay sealed on chain.
+            </p>
+            <ol className={s.runList}>
+              {run.steps.map((st) => (
+                <li key={st.step}>
+                  <span className={s.runStep}>{st.step}</span>
+                  <span className={s.runWallet}>{st.wallet}</span>
+                  <span className={s.runResult}>
+                    {st.result}
+                    {st.tx ? (
+                      <>
+                        {' · '}
+                        <a className="tnum" href={txUrl(st.tx)} target="_blank" rel="noreferrer">
+                          {shortHash(st.tx)}
+                          <span className="sr-only"> on BscScan (opens in a new tab)</span> ↗
+                        </a>
+                      </>
+                    ) : null}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </aside>
+        ) : (
+          <aside className={s.runCard} aria-labelledby="run-title" data-reveal>
+            <h3 id="run-title" className={s.runTitle}>
+              No wallet? You can still check everything.
+            </h3>
+            <ul className={s.runList}>
+              <li>
+                <span className={s.runStep}>The live band</span>
+                <span className={s.runResult}>
+                  <a href="#live">Live score</a>: read from the ERC-8004 registry on BSC testnet as you load this page.
+                </span>
+              </li>
+              <li>
+                <span className={s.runStep}>Every real receipt and review</span>
+                <span className={s.runResult}>The feed under the live score links each one to BscScan. Amounts and stars show as sealed.</span>
+              </li>
+              <li>
+                <span className={s.runStep}>The app itself</span>
+                <span className={s.runResult}>
+                  <a href={APP_HREF}>Open it</a> without connecting: the score, the steps and the contracts are all there.
+                </span>
+              </li>
+            </ul>
+          </aside>
+        )}
       </div>
     </section>
   );

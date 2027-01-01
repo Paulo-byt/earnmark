@@ -85,6 +85,7 @@ export function MotionToggle({ className }: { className?: string }) {
 
 const LINKS = [
   { href: '#how', label: 'How it works' },
+  { href: '#try', label: 'Try it' },
   { href: '#live', label: 'Live score' },
   { href: '#why', label: 'Why it matters' },
 ];

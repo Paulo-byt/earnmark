@@ -7,12 +7,13 @@ import { decodeEventLog, encodeAbiParameters } from 'viem';
 
 import { ADDR, PARAMS } from '@/generated/deployment';
 import { checkoutAbi, cusdcAbi, explainError, formatAmount, isZeroHandle, parseAmount, payAbi, publicClient } from '@/lib/chain';
-import { StepList, useSteps } from '@/lib/steps';
+import { StepList, callNotes, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { encryptOne, userDecrypt } from '@/lib/zama';
 
 import s from './app.module.css';
+import { WalletPrompts } from './WalletPrompts';
 
 export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => void }) {
   const { address, wallet, sdk, blocker } = useReady();
@@ -41,9 +42,9 @@ export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => v
     try {
       // 1. A confidential transfer from a short balance silently moves 0 (no revert), which would create a
       //    worthless receipt and waste gas, so check first.
-      update(0, { state: 'working' });
+      update(0, { state: 'working', note: 'sign the free decryption request in your wallet (no gas)' });
       const balHandle = await publicClient.readContract({ address: ADDR.token, abi: cusdcAbi, functionName: 'confidentialBalanceOf', args: [address] });
-      const balance = isZeroHandle(balHandle) ? 0n : ((await userDecrypt(sdk, balHandle, ADDR.token)) as bigint);
+      const balance = isZeroHandle(balHandle) ? 0n : ((await userDecrypt(sdk, balHandle, ADDR.token, (n) => update(0, { note: `Zama’s network is still catching up; trying again every 10 s (try ${n + 1}, up to 2 minutes)` }))) as bigint);
       if (balance < amount) {
         update(0, { state: 'failed', note: `you have ${formatAmount(balance)} cUSDC` });
         setError(`Your encrypted balance (${formatAmount(balance)} cUSDC) is less than ${formatAmount(amount)} cUSDC. Get test cUSDC in step II first.`);
@@ -52,7 +53,7 @@ export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => v
       update(0, { state: 'done', note: `${formatAmount(balance)} cUSDC available` });
 
       i = 1;
-      update(1, { state: 'working', note: 'can take up to a minute on a phone' });
+      update(1, { state: 'working', note: 'runs in your browser, no wallet prompt: a few seconds on a laptop, up to a minute on a phone' });
       const t0 = Date.now();
       const enc = await encryptOne(sdk, 'euint64', amount, ADDR.token, address);
       update(1, { state: 'done', note: `took ${((Date.now() - t0) / 1000).toFixed(0)} s` });
@@ -63,7 +64,7 @@ export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => v
       const r = await sendCall(
         wallet,
         { address: ADDR.token, abi: payAbi, functionName: 'confidentialTransferAndCall', args: [ADDR.checkout, enc.handle, enc.inputProof, data] },
-        (hash) => update(2, { hash }),
+        callNotes(update, 2),
       );
       update(2, { state: 'done', hash: r.transactionHash });
 
@@ -105,6 +106,18 @@ export function PayPanel({ agentId, onDone }: { agentId: bigint; onDone: () => v
         is one review.
       </p>
       {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+      <WalletPrompts
+        items={[
+          <>
+            <strong>A free signature</strong> (no gas): lets Zama’s relayer decrypt your balance for you, to check you have enough. Asked
+            once per session.
+          </>,
+          <>
+            <strong>The payment</strong>: one transaction. Your browser encrypts the amount first, so the wallet shows no number.
+          </>,
+        ]}
+        note="Then your receipt appears in step IV. One receipt is one review."
+      />
       <div className={s.form}>
         <label htmlFor={inputId} className={s.label}>
           Amount to pay

@@ -6,12 +6,13 @@ import { useId, useMemo, useState } from 'react';
 
 import { ADDR } from '@/generated/deployment';
 import { cusdcAbi, explainError, formatAmount, isZeroHandle, parseAmount, publicClient, usdcAbi } from '@/lib/chain';
-import { StepList, useSteps } from '@/lib/steps';
+import { StepList, callNotes, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { userDecrypt } from '@/lib/zama';
 
 import s from './app.module.css';
+import { WalletPrompts } from './WalletPrompts';
 
 const MAX_MINT = 1_000_000n * 10n ** 6n; // USDCMock caps one mint at 1,000,000 tokens
 
@@ -23,6 +24,7 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
   const { steps, reset, update, busy } = useSteps(labels);
   const [decrypted, setDecrypted] = useState<string | null>(null);
   const [decrypting, setDecrypting] = useState(false);
+  const [retry, setRetry] = useState(0);
   const inputId = useId();
   const hintId = useId();
 
@@ -44,7 +46,7 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
     let i = 0;
     try {
       update(0, { state: 'working' });
-      const r0 = await sendCall(wallet, { address: ADDR.usdcMock, abi: usdcAbi, functionName: 'mint', args: [address, amount] }, (hash) => update(0, { hash }));
+      const r0 = await sendCall(wallet, { address: ADDR.usdcMock, abi: usdcAbi, functionName: 'mint', args: [address, amount] }, callNotes(update, 0));
       update(0, { state: 'done', hash: r0.transactionHash });
 
       i = 1;
@@ -53,13 +55,13 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
       if (allowance >= amount) {
         update(1, { state: 'skipped', note: 'already allowed' });
       } else {
-        const r1 = await sendCall(wallet, { address: ADDR.usdcMock, abi: usdcAbi, functionName: 'approve', args: [ADDR.token, amount] }, (hash) => update(1, { hash }));
+        const r1 = await sendCall(wallet, { address: ADDR.usdcMock, abi: usdcAbi, functionName: 'approve', args: [ADDR.token, amount] }, callNotes(update, 1));
         update(1, { state: 'done', hash: r1.transactionHash });
       }
 
       i = 2;
       update(2, { state: 'working' });
-      const r2 = await sendCall(wallet, { address: ADDR.token, abi: cusdcAbi, functionName: 'wrap', args: [address, amount] }, (hash) => update(2, { hash }));
+      const r2 = await sendCall(wallet, { address: ADDR.token, abi: cusdcAbi, functionName: 'wrap', args: [address, amount] }, callNotes(update, 2));
       update(2, { state: 'done', hash: r2.transactionHash, note: `${formatAmount(amount)} cUSDC added to your encrypted balance` });
       onDone();
     } catch (e) {
@@ -76,11 +78,12 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
     try {
       const handle = await publicClient.readContract({ address: ADDR.token, abi: cusdcAbi, functionName: 'confidentialBalanceOf', args: [address] });
       if (isZeroHandle(handle)) setDecrypted('0 cUSDC (no encrypted balance yet)');
-      else setDecrypted(`${formatAmount((await userDecrypt(sdk, handle, ADDR.token)) as bigint)} cUSDC`);
+      else setDecrypted(`${formatAmount((await userDecrypt(sdk, handle, ADDR.token, (n) => setRetry(n))) as bigint)} cUSDC`);
     } catch (e) {
       setError(`Couldn’t decrypt your balance: ${explainError(e)}`);
     } finally {
       setDecrypting(false);
+      setRetry(0);
     }
   }
 
@@ -99,6 +102,20 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
         wallet: <span className="tnum">{usdc.data !== undefined ? formatAmount(usdc.data) : address ? '…' : '—'}</span>.
       </p>
       {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+      <WalletPrompts
+        items={[
+          <>
+            <strong>Mint</strong>: creates free test USDC in your wallet.
+          </>,
+          <>
+            <strong>Allow</strong>: lets the cUSDC contract take that USDC. Skipped if you’ve already allowed enough.
+          </>,
+          <>
+            <strong>Wrap</strong>: turns it into encrypted cUSDC. From here on, only you can see the amount.
+          </>,
+        ]}
+        note="Each is a normal transaction costing a tiny amount of tBNB, confirmed in a few seconds."
+      />
       <div className={s.form}>
         <label htmlFor={inputId} className={s.label}>
           Amount to mint
@@ -143,6 +160,13 @@ export function GetCusdc({ version, onDone }: { version: number; onDone: () => v
           </span>
         ) : null}
       </div>
+      {decrypting ? (
+        <p className={s.working} role="status">
+          {retry
+            ? `Zama’s network is still catching up with your last transaction; trying again every 10 s (try ${retry + 1}, up to 2 minutes).`
+            : 'Your wallet asks for a free signature (no gas), then Zama’s relayer decrypts your balance for you only. Usually a few seconds.'}
+        </p>
+      ) : null}
       {error ? (
         <p className={s.msgError} role="alert">
           {error}

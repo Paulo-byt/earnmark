@@ -8,12 +8,13 @@ import { decodeEventLog, type Hex } from 'viem';
 
 import { ADDR, PARAMS } from '@/generated/deployment';
 import { bandRange, explainError, isZeroHandle, publicClient, reviewBookAbi, scorePublisherAbi } from '@/lib/chain';
-import { StepList, useSteps } from '@/lib/steps';
+import { StepList, callNotes, useSteps } from '@/lib/steps';
 import { sendCall } from '@/lib/tx';
 import { useReady } from '@/lib/useReady';
 import { publicDecrypt } from '@/lib/zama';
 
 import s from './app.module.css';
+import { WalletPrompts } from './WalletPrompts';
 
 async function readState(agentId: bigint) {
   const [reviewCount, lastPublished, pending] = await Promise.all([
@@ -52,14 +53,16 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
       if (!isZeroHandle(handle)) {
         update(0, { state: 'skipped', note: 'a request was already pending; finalizing that one' });
       } else {
-        const r = await sendCall(wallet, { address: ADDR.scorePublisher, abi: scorePublisherAbi, functionName: 'requestPublish', args: [agentId] }, (hash) => update(0, { hash }));
+        const r = await sendCall(wallet, { address: ADDR.scorePublisher, abi: scorePublisherAbi, functionName: 'requestPublish', args: [agentId] }, callNotes(update, 0));
         handle = (await readState(agentId)).pending;
         update(0, { state: 'done', hash: r.transactionHash });
       }
 
       i = 1;
-      update(1, { state: 'working' });
-      const { value, proof } = await publicDecrypt(sdk, handle, (n, why) => update(1, { note: `attempt ${n} not ready yet (${why.slice(0, 80)}); retrying in 15 s` }));
+      update(1, { state: 'working', note: 'no wallet prompt: Zama’s network decrypts only the band (usually under a minute, up to 5)' });
+      const { value, proof } = await publicDecrypt(sdk, handle, (n) =>
+        update(1, { note: `not ready yet; asking again every 15 s (try ${n + 1}, up to 5 minutes). Keep this tab open.` }),
+      );
       const band = Number(value);
       update(1, { state: 'done', note: `band = ${band}` });
 
@@ -68,7 +71,7 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
       const r = await sendCall(
         wallet,
         { address: ADDR.scorePublisher, abi: scorePublisherAbi, functionName: 'finalizePublish', args: [agentId, band, proof] },
-        (hash) => update(2, { hash }),
+        callNotes(update, 2),
       );
       const names = r.logs
         .filter((l) => l.address.toLowerCase() === ADDR.scorePublisher.toLowerCase())
@@ -138,6 +141,19 @@ export function PublishPanel({ agentId, version, onDone }: { agentId: bigint; ve
         </div>
       )}
       {blocker ? <p className={s.msgNote}>{blocker}</p> : null}
+      <WalletPrompts
+        title="Publishing asks your wallet twice:"
+        items={[
+          <>
+            <strong>Request</strong>: the contract computes the new band, still encrypted, and marks only the band for decryption.
+          </>,
+          <>
+            <strong>Finalize</strong>: after Zama’s network returns the band with a proof (usually under a minute, up to 5), the contract
+            checks the proof and posts the band to the ERC-8004 registry.
+          </>,
+        ]}
+        note="The band changes only if the spend-weighted average of all reviews lands in a different half-star step."
+      />
       <div className={s.actions}>
         <button type="button" className="btn btn-primary" onClick={run} disabled={!!blocker || busy || !canRun}>
           {busy ? 'Working… keep this tab open' : 'Publish band'}

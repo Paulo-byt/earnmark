@@ -11,7 +11,7 @@ import s from './landing.module.css';
 import { LiveProof, Marquee } from './Sections';
 
 /** Server-rendered sections, passed in from the page so the browser doesn't hydrate them. */
-export type StaticSlots = { why: ReactNode; how: ReactNode; privacy: ReactNode; limits: ReactNode; integrate: ReactNode; credits: ReactNode };
+export type StaticSlots = { why: ReactNode; how: ReactNode; tryIt: ReactNode; privacy: ReactNode; limits: ReactNode; integrate: ReactNode; credits: ReactNode };
 
 /**
  * Scroll layer. Effects follow the scroll and never take it over (LP-1).
@@ -77,6 +77,7 @@ export function Landing({ initialScore, slots }: { initialScore: Score; slots: S
           <Marquee />
           {slots.why}
           {slots.how}
+          {slots.tryIt}
           <LiveProof />
           {slots.privacy}
           {slots.limits}
